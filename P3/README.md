@@ -1,6 +1,9 @@
 # P3 · 推理次数的边际收益受共同偏差限制
 
-后续实验用四个平移视图恢复原图 HPS 分差，固定视图组合比较均值、偏差校正、高斯和经验偏移。[分差恢复实验](hps_margin_recovery/report.md)
+后续先导与跨任务试验已归档入本目录：
+- **HPS 分差恢复（TransDiff 校准反推边界）**：用四个 3% 平移视图恢复隐藏的原图 HPS 分差，固定 70 组视图组合比较原始均值、偏差校正、高斯与经验偏移。[分差恢复报告](hps_margin_recovery/report.md) · [冻结协议](hps_margin_recovery/protocol.md)
+- **同场景多曝光米制深度**：在 Middlebury 27 布景 / 17 场景簇上比较短曝光与参考曝光下的平移 TTA，并在留出场景检验亮度阈值启停规则。[同场景曝光报告](depth_exposure/report.md) · [协议](depth_exposure/protocol.md)
+- **低照度与正常照度语义分割**：在 LLRGBD-real 100 对图上评估翻转与 Gamma 提亮 TTA，并用增强前后的预测分歧定位原图错误。[语义分割报告](segmentation_lighting/report.md) · [跨任务实验与理论路线](../doc/TTA跨任务实验.md)
 
 **状态：完成。** 已在单张 NVIDIA L4 上完成预算、幅度、留出策略、第二评分器和米制深度复验。原始评分、计时、深度误差矩与校验和均已归档，现有结果可在 CPU 上复算。[实验报告](report.md) · [预算曲线](results/budget_curves.png) · [冻结协议](protocol.md)
 
