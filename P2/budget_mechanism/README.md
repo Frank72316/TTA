@@ -14,7 +14,7 @@ python -B P2/budget_mechanism/verify.py
 
 实际 Windows 命令将上面的 `python` 换为 `py`。分析和绘图只在当前实验目录写出 CSV、PNG 和报告。历史输入在 [translation](../translation/README.md) 下。逐图缓存 `scores.csv` 有 6,656 行，本次选取 O、B、C 共 4,608 行，按 pair_id、side、view 查找；从 param 读取因子，并核对文本、token、图像 ID、人工赢家和原生 FP16 精度。`pairs_frozen.csv` 保留原始 A/B 对应关系。
 
-[reference.csv](reference.csv) 是上一份关系表中 n=256、keep=B、replace=C 的两个预算行的相关字段快照，原表 SHA-256 为 `7852597136a49807c548ec1b17eb63ce07d8a8fb358405cbe6295394354724a9`。如本地有 `P2/method_relations/cached_relations.csv`，脚本还会逐字段校对快照。原始分数和清单的哈希由独立复核脚本验证。
+[reference.csv](reference.csv) 是上一份关系表中 n=256、keep=B、replace=C 的两个预算行的相关字段快照，原表 SHA-256 为 `7852597136a49807c548ec1b17eb63ce07d8a8fb358405cbe6295394354724a9`。该历史工作目录 `P2/method_relations/cached_relations.csv` 未纳入本仓库，默认直接使用随包提交的 `reference.csv` 快照；若本地保留该文件，脚本还会额外逐字段校对快照。原始分数和清单的哈希由独立复核脚本验证。
 
 ## 对照表怎么读
 

@@ -2668,35 +2668,35 @@
     "P2/translation/transitions.csv": "e0239bfb85f9ba611667dadffa9c18aba48011331b10c82e6463eeda9256d49e",
     "P1/baseline/README.md": "24630f361b39925851a0fbb0ba09da720142b47a2a15c5526ceafc7063dfd638",
     "P1/baseline/report.md": "781114bafdac8cec0fd102c42cddcb339c12d5041a56351101182d0e5dadc098",
-    "P1/prompts/README.md": "d1683323bb62e88530c63d617b953b5bf30604cee59c52ac0483325ca3207307",
+    "P1/prompts/README.md": "2a99a4c8913779a2fde356eab387366a5777bc6ee77ad7837ab7308dabcc2e3c",
     "P1/prompts/report.md": "43066a1f7389c3c64840e53d22ea1ec69d55cd0c183a697ea95d4f84df66b28d",
     "P1/decomposition/README.md": "a85071669c6b4377c21983142e772c8952cc0d7ea9fb26f8cf04c2995d2279fc",
     "P1/decomposition/report.md": "8eef389fe7db07464ca95dc17e83a8089e83e818bbfd6ab0ed73f9aa54079fc7",
     "P1/pairing/README.md": "6470451bcccd88b470b9b79ade1b40ae1373f18363d8f53133c3fbc17cb429e7",
     "P1/pairing/report.md": "05ec15f28ae01768b14db4ae16af166cafdc57053e504b22068ddb91a6c4a921",
-    "P2/README.md": "ea61a75c69f872f322489ecfbb03eaab3f2bb8bd364fd33b1f9d8a6567744eb7",
+    "P2/README.md": "36cd539f3f24de31c8fa3b2af2db7345dc94e5c272be8f76a6b03b3dcefbfcc4",
     "P2/report.md": "f43166045678bc1283645299528e4a00fb7fd6b82e36fb227a5c25c0ae36137e",
-    "P2/translation/README.md": "7be228d4585b6859bf4b2eaeec67cae6371ca0aff997e0008aae84c2a7a7fb69",
-    "P2/translation/report.md": "3da0fbf9b0f65e78f4c2ea55fe3a02c5052d97ca57c3aec79b0eb0b72e35ee63"
+    "P2/translation/README.md": "80dcf62e7414c3816d708b0d2edf91d6d13b915d96bb7790cc90625cdd817ba2",
+    "P2/translation/report.md": "fb233863f95710fa15c8324d6b3d80dcac2282d2d3627f692d30e788c01ce440"
   },
   "input_files": {
     "P1/baseline": [
-      "P1/baseline/analyze.py",
       "P1/baseline/fetch.py",
-      "P1/baseline/layout_provenance.py",
       "P1/baseline/pilot_io.py",
       "P1/baseline/prepare.py",
-      "P1/baseline/score.py"
+      "P1/baseline/layout_provenance.py",
+      "P1/baseline/score.py",
+      "P1/baseline/analyze.py"
     ],
     "P1/prompts": [
-      "P1/prompts/analyze.py",
-      "P1/prompts/blind.py",
-      "P1/prompts/common.py",
-      "P1/prompts/figures.py",
-      "P1/prompts/freeze.py",
       "P1/prompts/import_annotations.py",
-      "P1/prompts/report.py",
+      "P1/prompts/common.py",
+      "P1/prompts/blind.py",
       "P1/prompts/score_new.py",
+      "P1/prompts/analyze.py",
+      "P1/prompts/freeze.py",
+      "P1/prompts/figures.py",
+      "P1/prompts/report.py",
       "P1/prompts/verify.py"
     ],
     "P1/decomposition": [
@@ -2708,22 +2708,22 @@
       "P1/pairing/present.py"
     ],
     "P2": [
-      "P2/analyze_p2.py",
-      "P2/display_p2.py",
-      "P2/make_report.py",
       "P2/score_p2.py",
-      "P2/study.py",
+      "P2/analyze_p2.py",
+      "P2/views.py",
+      "P2/display_p2.py",
       "P2/verify_p2.py",
-      "P2/views.py"
+      "P2/study.py",
+      "P2/make_report.py"
     ],
     "P2/translation": [
-      "P2/translation/analyze.py",
       "P2/translation/common.py",
-      "P2/translation/figures.py",
-      "P2/translation/freeze.py",
       "P2/translation/old_cases.py",
-      "P2/translation/report.py",
       "P2/translation/score_translation.py",
+      "P2/translation/analyze.py",
+      "P2/translation/freeze.py",
+      "P2/translation/figures.py",
+      "P2/translation/report.py",
       "P2/translation/verify.py"
     ]
   }

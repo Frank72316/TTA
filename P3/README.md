@@ -80,7 +80,7 @@ python -B P3/analyze_study.py --runs P3/runtime/gpu --out P3/runtime/gpu/summary
 
 ## 米制深度复验
 
-使用 [NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html) 的 RGB 与米制深度，读取[已打包的 Eigen 测试划分](https://docs.ultralytics.com/datasets/depth/nyu-depth-v2)。Depth Anything V2 Metric Indoor Small 模型权重固定至脚本中的版本。每次基于对齐后的整帧共同可见区域测算，误差矩独立保存，可在 CPU 上复算预算曲线，无需保存或重跑预测图。
+使用 [NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html) 的 RGB 与米制深度，读取[已打包的 Eigen 测试划分](https://docs.ultralytics.com/datasets/depth/nyu-depth-v2)。Depth Anything V2 Metric Indoor Small 模型权重固定至脚本中的版本。每次基于对齐后的整帧共同可见区域测算，误差矩独立保存，可在 CPU 上复算预算曲线，无需保存或重跑预测图。（注：本首轮 64 帧按单帧随机切分为 32 开发帧与 32 留出帧，两者共享 4 个相同拍摄场景；严格的跨场景无交集划分见下方 `depth_pairing_scene_holdout`。）
 
 ```bash
 mkdir -p P3/runtime/depth
@@ -91,3 +91,27 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 P1/baseline/.venv/bin/python -Bu P3/dep
 # 取回 depth_moments.json 与 depth_environment.json 后只做 CPU 复算
 python -B P3/depth.py --out P3/runtime/depth/results
 ```
+
+## 深度采样、配对与遮挡边界子实验（`depth_*`）
+
+在完成单卡预算主实验后，`P3/` 在多卡环境（RTX 4090）上进一步围绕 NYU Depth V2 与 Middlebury 立体遮挡数据集开展了 12 项深度机制实验，分为两条证据链（注：这批实验仍在线性米制深度空间算术聚合，尚未开展 P4 跨聚合空间对照；部分脚本复跑像素级校验需访问生成该批缓存的服务器目录，汇总与逐场 CSV 已全部归档入库）：
+
+### 1. NYU Depth V2 自适应调度、正反向平移配对与网格相位
+| 子目录 | 样本与划分 | 核心问题与主要结论 | 入口 |
+|---|---|---|---|
+| [depth_adaptive_budget](depth_adaptive_budget/README.md) | 128 帧 / 95 场景 | 按 O/F 翻转分歧追加左右平移预算：较随机半数帧省 0.003304 m² `[−0.000609, +0.006492]`（跨零不显著） | [报告](depth_adaptive_budget/report.md) |
+| [depth_bias_regions](depth_bias_regions/README.md) | 128 帧（离线分解） | 2→4 视图收益分解：全帧均值平移 +0.002799 m²、空间项 +0.001176 m²，各区间均跨零 | [报告](depth_bias_regions/report.md) · [协议](depth_bias_regions/protocol.md) |
+| [depth_translation_pairing](depth_translation_pairing/README.md) | 128 帧开发集 | K=3 下反向平移（LR/RL）对比同向（LL/RR）：反向少错 +0.001000 m² `[+0.000703, +0.001363]`，但相对单次原图 O 跨零 | [报告](depth_translation_pairing/report.md) · [协议](depth_translation_pairing/protocol.md) |
+| [depth_order_pairing](depth_order_pairing/README.md) | 128 帧（13,763 区域对） | 区域均深差与远近排序：开发集反向降低区域差 MSE（+0.000745 m²）并微增排序正确率 +0.0651 pp | [报告](depth_order_pairing/report.md) · [协议](depth_order_pairing/protocol.md) |
+| [depth_pairing_scene_holdout](depth_pairing_scene_holdout/README.md) | **84 独立场景 / 218 帧留出** | 严格场景级留出复验：连续误差反向优势复现（+0.001088 m² `[+0.000390, +0.002255]`），远近排序未复现（+0.0193 pp 跨零），且 3 视图点估计略逊于单次原图 O | [报告](depth_pairing_scene_holdout/report.md) · [协议](depth_pairing_scene_holdout/protocol.md) |
+| [depth_patch_phase](depth_patch_phase/README.md) | 32 场景 × 1 帧 | ViT 14 像素网格相位（`mod 14`）调节检验：同余数与异余数组间差 +2.155×10⁻³ m²（32/32 同向），异余数组自身跨零 | [报告](depth_patch_phase/report.md) · [协议](depth_patch_phase/protocol.md) |
+
+### 2. Middlebury 遮挡边界局部放大与跳变误差归因链
+| 子目录 | 样本与划分 | 核心问题与主要结论 | 入口 |
+|---|---|---|---|
+| [depth_occlusion_tta](depth_occlusion_tta/README.md) | Middlebury 2014（23 场） | 四角 60% 放大裁窗融合（中位尺度对齐）：边界等权净收益 −3.6 mm `[−20.8, +12.7]`，呈“远侧改善 +54.2 mm、近侧恶化 −61.4 mm”撕裂 | [报告](depth_occlusion_tta/report.md) · [协议](depth_occlusion_tta/protocol.md) |
+| [depth_occlusion_context](depth_occlusion_context/README.md) | 2014（23 场）+ **2005/06（27 场/17 簇留出）** | 给裁窗补真实周边外圈（R）：2014 近侧改善 +36.7 mm，但 2005/06 留出未复现（+7.5 mm `[−4.3, +19.4]`），且落差 MAE 恶化 31.3 mm | [报告](depth_occlusion_context/report.md) · [协议](depth_occlusion_context/protocol.md) |
+| [depth_jump_assignment](depth_jump_assignment/README.md) | 50 场回顾性分解 | 场内重配分解：2005/06 落差恶化主因是全场常数抬高（−27.3 mm），原边界位置匹配收益在 2014 为 +17.3 mm、在 2005/06 全场跨零（+4.0 mm） | [报告](depth_jump_assignment/report.md) |
+| [depth_jump_conditional_assignment](depth_jump_conditional_assignment/README.md) | 50 场（495 档） | 控制扫描轴向与基线落差五分位后的档内置换：剩余局部位置对应收益在 2014 为 +13.61 mm、2005/06 为 +3.50 mm `[+0.33, +7.34]` | [报告](depth_jump_conditional_assignment/report.md) · [协议](depth_jump_conditional_assignment/protocol.md) |
+| [depth_jump_detail_intervention](depth_jump_detail_intervention/README.md) | 50 场核心低通干预 | 原生高频核心（H）对比低通核心（L）：位置收益差 `ΔP` 两批均跨零（证伪高频细节假说）；2005/06 上低通落差 MAE 反低 54.18 mm | [报告](depth_jump_detail_intervention/report.md) · [协议](depth_jump_detail_intervention/protocol.md) |
+| [depth_jump_value_rank](depth_jump_value_rank/README.md) | 50 场分位重配归因 | 数值平移 vs 边界排序分解：2005/06 上低通 54.18 mm 优势的 91.9%（+49.78 mm）仅来自每档均值平移，排序贡献跨零（+1.27 mm），且两批符号相反 | [报告](depth_jump_value_rank/report.md) · [协议](depth_jump_value_rank/protocol.md) |

@@ -63,7 +63,7 @@ sha256sum ../baseline/*.csv ../baseline/*.md ../baseline/*.py ../baseline/*.json
 
 [评审者离线包](human_eval/participant.zip) 仅包含盲评页面、图片和空白表。解压后打开 index.html 即可。
 
-向评审者分发 human_eval/index.html、同级 assets/ 与 annotations_blank.csv。mapping_private.csv 单独保管。直接用浏览器打开 index.html，判断提示词与左右图的匹配程度，选择“左更好”“右更好”“难以区分”。点击“导出标注 CSV”保存。页面可在支持 localStorage 的浏览器中保留本机进度；多位评审者使用独立浏览器配置或设备，各自导出一份 CSV。手填时保留全部 question_id，choice 可写 left、right、tie，中文选项也可导入；未回答留空。
+向评审者分发时**仅发送** [评审者离线包](human_eval/participant.zip)（或单独提取 `human_eval/index.html`、同级 `assets/` 与 `annotations_blank.csv`），切勿将整个 Git 仓库或同目录下的私有映射表 `mapping_private.csv` 一并交给评审者，以免泄露候选侧别与条件映射。直接用浏览器打开 `index.html`，判断提示词与左右图的匹配程度，选择“左更好”“右更好”“难以区分”。点击“导出标注 CSV”保存。页面可在支持 localStorage 的浏览器中保留本机进度；多位评审者使用独立浏览器配置或设备，各自导出一份 CSV。手填时保留全部 question_id，choice 可写 left、right、tie，中文选项也可导入；未回答留空。
 
 ```bash
 # 检查空白模板，无真实标注时应返回 0/64

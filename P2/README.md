@@ -2,9 +2,38 @@
 
 [中文报告](report.md) · [策略对比图](figures/strategies.png) · [策略汇总](strategy_summary.csv) · [混合与单类的配对比较](mix_comparisons.csv)
 
-本目录对应飞书 P2。在 64 对图上发现平移既能补错也会改错后，我们在 [translation/](translation/README.md) 的 256 个新提示词上进行了独立复验。两批样本分别报告，主要策略均固定每图三次评分。
+本目录对应飞书 P2 及围绕图像偏好评分展开的机制与线索控制实验。在 64 对图上发现平移既能补错也会改错后，我们在 [translation/](translation/README.md) 的 256 个新提示词上进行了独立复验，并在 [third_view_value/](third_view_value/README.md) 的 400 对独立测试集上检验了第三视图的边际价值与替代性；其余子目录进一步拆解光度/几何/压缩机制，以及空间方位（COCO）与细粒度部位颜色（CUB）的局部线索控制。
 
-从仓库根目录进入 `P2`。本实验读取 P1/baseline 的冻结抽样清单、验证集图像及 P0 分数，使用其公开 HPS 权重和已验证的推理环境。研究对象为原始提示词下人对原图对的偏好。模型在生成的变换视图上评分，策略最后仍在两张原图间选择。
+## 子实验总览
+
+除根目录的 64 对发现实验外，`P2/` 包含以下 15 个独立子目录（注意：`translation` 冻结的 256 对在后续多项机制剖析中被复用为 `dev256`，COCO 64 对与 CUB 96 对也在对应控制链中复用；真正未参与前期探索的独立终验为 `third_view_value` 的 400 对测试集）：
+
+### 1. ImageRewardDB 互补性、预算与变换机制
+| 子目录 | 样本 | 核心问题与主要结论 | 入口 |
+|---|---|---|---|
+| [translation](translation/README.md) | 256 对复验 | K=3 下 BT 对比 BC：BT 补 7 对光度盲区错例（TT 均可补），但净差 −0.146 pp `[−1.465, +1.270]` | [报告](translation/report.md) · [协议](translation/protocol.md) |
+| [third_view_value](third_view_value/README.md) | **400 对独立 test** | K=2（O+C）省去第 3 视图 B 的非劣效检验达标（+0.109 pp，单侧上界 <0.5 pp，省时 27.8%）；所有 TTA 点估计均低于单次原图 O（69.00%） | [报告](third_view_value/report.md) · [协议](third_view_value/protocol.md) |
+| [budget_mechanism](budget_mechanism/README.md) | 256 对（离线） | K=3→5 参数池扩展与原图权重分解：证明两纯策略均错时半池混合成功率 ≤50% | [报告](budget_mechanism/report.md) |
+| [photometric_pairing](photometric_pairing/README.md) | 256 对（离线） | 光度正负反向配对 vs 同向配对：配方分差方差降 ~88%，但抹平跨零纠错使选对率反降 | [报告](photometric_pairing/report.md) · [协议](photometric_pairing/protocol.md) |
+| [composed_vs_separate](composed_vs_separate/README.md) | 256 对 | K=2 下亮度与平移同图叠加（O+BT）vs 分开（B+T）：差 +0.049 pp `[−0.342, +0.439]` | [报告](composed_vs_separate/report.md) |
+| [geometry_specificity](geometry_specificity/README.md) | 64 对校准 + 256 对 | 平移（T）对比中心缩放（S）：K=9 下 TS−T 为 −0.688 pp `[−1.615, −0.022]`，混合未优于单用平移 | [报告](geometry_specificity/report.md) |
+| [translation_padding](translation_padding/README.md) | 256 对 | 3% 平移中复制补边（edge）对比反射补边（reflect）：差 −0.293 pp `[−1.074, +0.393]` | [报告](translation_padding/report.md) · [协议](translation_padding/protocol.md) |
+| [compression_phase](compression_phase/README.md) | 64 对校准 + 256 对 | JPEG Q85 8×8 网格四相位偏移：5/256 对跨零换赢家，总体减原图 −0.293 pp `[−1.758, +1.172]` | [报告](compression_phase/report.md) · [协议](compression_phase/protocol.md) |
+
+### 2. 空间方位与细粒度部位线索控制（跨数据集 P1/P4 扩展）
+| 子目录 | 样本 | 核心问题与主要结论 | 入口 |
+|---|---|---|---|
+| [prompt_aware_flip](prompt_aware_flip/README.md) | COCO 64 对 | 水平翻图同步交换 `left/right`：双题全对仅 0/64（原图 1/64），HPS 全图对左右关系盲视 | [报告](prompt_aware_flip/report.md) |
+| [direction_evidence](direction_evidence/README.md) | COCO 64 对（离线） | 同图相反方位提示词分差配对分配：正确率 30/64（46.88%，p=0.708），等同随机猜测 | [报告](direction_evidence/report.md) |
+| [spatial_crop_tta](spatial_crop_tta/README.md) | COCO 64 对 | 竖切左右半图 + 单名词反对称评分规则：正确率升至 52/64（81.25%），较全图镜像 +50.0 pp | [报告](spatial_crop_tta/report.md) |
+| [crop_noun_controls](crop_noun_controls/README.md) | COCO 64 对 | 半图名词替换控制：真名词减未标注替代词净高 +35.94 pp `[+20.31, +51.56]`，确认证据来自目标名词 | [报告](crop_noun_controls/report.md) · [协议](crop_noun_controls/protocol.md) |
+| [within_image_partition](within_image_partition/README.md) | COCO 64 张（48 对） | 同画布灰遮挡分界线从“两物体同侧”移至“分开”：真词相对替代词差中之差 +0.03632 `[+0.02224, +0.05068]` | [报告](within_image_partition/report.md) · [协议](within_image_partition/protocol.md) |
+| [part_conditioned_tta](part_conditioned_tta/README.md) | CUB 96 对（192 题） | 问鸟冠/翅膀颜色时看对应部位窗 vs 交换窗：99/192 vs 95/192（+2.08 pp `[−8.42, +13.16]`，跨零不显著） | [报告](part_conditioned_tta/report.md) · [协议](part_conditioned_tta/protocol.md) |
+| [part_color_word_control](part_color_word_control/README.md) | CUB 96 对（192 题） | 部位窗加回颜色词的有向分差交互：对应减交换增量 +0.003301 `[+0.000659, +0.006429]`，但二元选对率仍近 50% | [报告](part_color_word_control/report.md) · [协议](part_color_word_control/protocol.md) |
+
+---
+
+以下说明适用于 `P2/` 根目录的 64 对发现实验。从仓库根目录进入 `P2`。本实验读取 P1/baseline 的冻结抽样清单、验证集图像及 P0 分数，使用其公开 HPS 权重和已验证的推理环境。研究对象为原始提示词下人对原图对的偏好。模型在生成的变换视图上评分，策略最后仍在两张原图间选择。
 
 ## 输出
 

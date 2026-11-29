@@ -8,7 +8,7 @@
 
 主机 ASUS4090x8，Ubuntu 22.04.5，Python 3.10.20、NumPy 1.26.4、SciPy 1.15.3。正式 CPU 程序在 2026-11-28 22:57:24–22:57:48（北京时间）执行，墙钟 23.41 s，峰值常驻内存 966,032 KiB。时间只包括包内全量程序；独立复算另行执行。原始脚本 SHA-256 为 `4c9275f5fd25764161acd83f50609122be7f21698191ad5228bd6ddcb824bd7d`，随附 zip 为 `1958acbb443d30dcb15b104bc4f5c59c715db135ba17f6f9c60d81f2c64444e5`。在正式读取前已核对 zip 校验、随包四份输入 CSV、上游提交中的代码和表格、远端同名文件。[上游文件哈希](source_sha256.txt)
 
-以下为 Asus 上从解压目录执行的正式命令。原结果已存在，另一次重跑请将 OUT 改为新的空目录。仓库内的 edge_cache.py 与压缩包脚本字节相同，也可从本目录运行。
+以下为 Asus 上从解压目录执行的正式命令（注：原始交付压缩包解压出的临时子目录 `package/input_sha256.txt` 及像素缓存位于 Asus 数据目录，未随 Git 仓库提交；在当前仓库只需运行 `sha256sum -c source_sha256.txt` 校验上游代码与表格，或见下方 CSV 离线重建说明）。原结果已存在，另一次重跑请将 OUT 改为新的空目录。仓库内的 edge_cache.py 与压缩包脚本字节相同，也可从本目录运行。
 
 ```bash
 cd /home/shenc/tta_depth_adaptive/P3/depth_jump_assignment
