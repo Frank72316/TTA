@@ -1,0 +1,588 @@
+{
+  "development": {
+    "pairs_sha256": "7b06fc4d4c766fe70b41bfe434f90ab92d25b16e2b734a3f5af9e2d6da0095fe",
+    "scores_sha256": "8f14f9c9d9a46af92fd35d9351c58a672fb4bf335ac1aadd1bf1f5e5b406f817",
+    "amplitude_pct": 3,
+    "scorer": "hps",
+    "environment_sha256": "02a181f801f8accf8d7074b94b8020fb967303e723bcc426888d84b7d0b420ce",
+    "model": "HPS v2.1 ViT-H-14",
+    "weights": [
+      [
+        "xswu/HPSv2",
+        "697403c78157020a1ae59d23f111aa58ced35b0a",
+        "HPS_v2.1_compressed.pt",
+        "c57a38fb4a2f7e7c15bf00da2ea377cdf165448b4dd1052a484c215a998c9837"
+      ],
+      [
+        "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+        "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+        "open_clip_pytorch_model.bin",
+        "9a78ef8e8c73fd0df621682e7a8e8eb36c6916cb3c16b291a082ecd52ab79cc4"
+      ]
+    ],
+    "preprocess": "Compose(\n    <function _convert_to_rgb_or_rgba>\n    ToTensor()\n    ResizeMaxSize()\n    MaskAwareNormalize(\n  (normalize): Normalize(mean=(0.48145466, 0.4578275, 0.40821073), std=(0.26862954, 0.26130258, 0.27577711))\n)\n)"
+  },
+  "holdout": {
+    "pairs_sha256": "02d52fda6da180e5d52a9aa536260a777ae2f3f278759b09a39aaba85915f593",
+    "scores_sha256": "9a1c894973a5a95feeb360e32cbed226fc26930a8530f0af2495b80e1cef2f83",
+    "amplitude_pct": 3,
+    "scorer": "hps",
+    "environment_sha256": "e976d5d25a1d060b3f1bae09b24f30f85e67ebbb4c342c6b32023cf5c88075ad",
+    "model": "HPS v2.1 ViT-H-14",
+    "weights": [
+      [
+        "xswu/HPSv2",
+        "697403c78157020a1ae59d23f111aa58ced35b0a",
+        "HPS_v2.1_compressed.pt",
+        "c57a38fb4a2f7e7c15bf00da2ea377cdf165448b4dd1052a484c215a998c9837"
+      ],
+      [
+        "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+        "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+        "open_clip_pytorch_model.bin",
+        "9a78ef8e8c73fd0df621682e7a8e8eb36c6916cb3c16b291a082ecd52ab79cc4"
+      ]
+    ],
+    "preprocess": "Compose(\n    <function _convert_to_rgb_or_rgba>\n    ToTensor()\n    ResizeMaxSize()\n    MaskAwareNormalize(\n  (normalize): Normalize(mean=(0.48145466, 0.4578275, 0.40821073), std=(0.26862954, 0.26130258, 0.27577711))\n)\n)"
+  },
+  "pairs": 88,
+  "views_per_image": 4,
+  "combinations_per_pair": 70,
+  "calibration": {
+    "initial_scale": 0.007216536265289103,
+    "trials": [
+      {
+        "factor": 0.125,
+        "bandwidth": 0.0009020670331611379,
+        "tune_mae": 0.0056257059977340654
+      },
+      {
+        "factor": 0.25,
+        "bandwidth": 0.0018041340663222758,
+        "tune_mae": 0.005545570379998691
+      },
+      {
+        "factor": 0.5,
+        "bandwidth": 0.0036082681326445516,
+        "tune_mae": 0.005297322986768008
+      },
+      {
+        "factor": 1,
+        "bandwidth": 0.007216536265289103,
+        "tune_mae": 0.00504049466573547
+      },
+      {
+        "factor": 2,
+        "bandwidth": 0.014433072530578206,
+        "tune_mae": 0.0049599110745631265
+      }
+    ],
+    "selected": {
+      "factor": 2,
+      "bandwidth": 0.014433072530578206,
+      "tune_mae": 0.0049599110745631265
+    },
+    "fit_pair_ids": [
+      "N168",
+      "N125",
+      "N051",
+      "N256",
+      "N227",
+      "N163",
+      "N140",
+      "N096",
+      "N063",
+      "N231",
+      "N178",
+      "N139",
+      "N068",
+      "N021",
+      "N013",
+      "N150",
+      "N002",
+      "N073",
+      "N184",
+      "N254",
+      "N210",
+      "N183",
+      "N238",
+      "N166",
+      "N010",
+      "N213",
+      "N103",
+      "N119",
+      "N025",
+      "N118",
+      "N023",
+      "N215",
+      "N053",
+      "N186",
+      "N175",
+      "N108",
+      "N050",
+      "N189",
+      "N164",
+      "N052",
+      "N252",
+      "N048",
+      "N193",
+      "N087",
+      "N131",
+      "N248",
+      "N180",
+      "N154",
+      "N095",
+      "N211",
+      "N188",
+      "N019",
+      "N056",
+      "N104",
+      "N200",
+      "N123",
+      "N160",
+      "N242",
+      "N005",
+      "N127",
+      "N214",
+      "N044",
+      "N004",
+      "N203",
+      "N130",
+      "N255",
+      "N190",
+      "N071",
+      "N224",
+      "N074",
+      "N195",
+      "N033",
+      "N066",
+      "N153",
+      "N045",
+      "N159",
+      "N121",
+      "N084",
+      "N173",
+      "N177",
+      "N174",
+      "N008",
+      "N022",
+      "N038",
+      "N167",
+      "N185",
+      "N161",
+      "N145",
+      "N234",
+      "N114",
+      "N124",
+      "N253",
+      "N037",
+      "N172",
+      "N206",
+      "N129",
+      "N171",
+      "N014",
+      "N208",
+      "N192",
+      "N086",
+      "N060",
+      "N138",
+      "N057",
+      "N199",
+      "N067",
+      "N223",
+      "N212",
+      "N249",
+      "N181",
+      "N009",
+      "N032",
+      "N233",
+      "N176",
+      "N182",
+      "N126",
+      "N062",
+      "N110",
+      "N016",
+      "N117",
+      "N196",
+      "N040",
+      "N054",
+      "N024",
+      "N220",
+      "N093",
+      "N230",
+      "N049",
+      "N202",
+      "N146",
+      "N134",
+      "N239",
+      "N133",
+      "N075",
+      "N116",
+      "N006",
+      "N077",
+      "N228",
+      "N216",
+      "N079",
+      "N085",
+      "N229",
+      "N151",
+      "N158",
+      "N244",
+      "N058",
+      "N128",
+      "N236",
+      "N144",
+      "N135",
+      "N205",
+      "N191",
+      "N115",
+      "N028",
+      "N072",
+      "N149",
+      "N251",
+      "N245",
+      "N113",
+      "N157",
+      "N247",
+      "N137",
+      "N235",
+      "N041",
+      "N221",
+      "N090",
+      "N141",
+      "N105",
+      "N222",
+      "N100",
+      "N059",
+      "N034",
+      "N250",
+      "N197",
+      "N232",
+      "N078",
+      "N047",
+      "N015",
+      "N243",
+      "N165",
+      "N143",
+      "N091",
+      "N101",
+      "N039",
+      "N031",
+      "N219",
+      "N055",
+      "N209",
+      "N217",
+      "N080",
+      "N081",
+      "N003"
+    ],
+    "tuning_pair_ids": [
+      "N207",
+      "N201",
+      "N148",
+      "N136",
+      "N043",
+      "N089",
+      "N001",
+      "N155",
+      "N152",
+      "N162",
+      "N036",
+      "N007",
+      "N083",
+      "N017",
+      "N237",
+      "N109",
+      "N122",
+      "N240",
+      "N111",
+      "N030",
+      "N198",
+      "N070",
+      "N156",
+      "N094",
+      "N099",
+      "N061",
+      "N194",
+      "N098",
+      "N241",
+      "N179",
+      "N020",
+      "N169",
+      "N142",
+      "N029",
+      "N042",
+      "N107",
+      "N106",
+      "N035",
+      "N225",
+      "N218",
+      "N011",
+      "N065",
+      "N097",
+      "N102",
+      "N027",
+      "N204",
+      "N170",
+      "N187",
+      "N226",
+      "N147",
+      "N076",
+      "N246",
+      "N082",
+      "N064",
+      "N012",
+      "N088",
+      "N018",
+      "N120",
+      "N092",
+      "N112",
+      "N026",
+      "N069",
+      "N132",
+      "N046"
+    ]
+  },
+  "offsets": {
+    "Tleft": {
+      "mean": -0.00013446807861328125,
+      "std": 0.007314782657950377
+    },
+    "Tright": {
+      "mean": 0.0002720355987548828,
+      "std": 0.00735986650112573
+    },
+    "Tup": {
+      "mean": 0.0005271434783935547,
+      "std": 0.007652002421542488
+    },
+    "Tdown": {
+      "mean": 0.0005342960357666016,
+      "std": 0.008288161326559422
+    },
+    "Tup_left": {
+      "mean": 0.0001239776611328125,
+      "std": 0.008353681636138583
+    },
+    "Tup_right": {
+      "mean": -0.00020122528076171875,
+      "std": 0.008161914928037587
+    },
+    "Tdown_left": {
+      "mean": 6.0558319091796875e-05,
+      "std": 0.008686041368606297
+    },
+    "Tdown_right": {
+      "mean": 0.0005543231964111328,
+      "std": 0.008566936401961496
+    }
+  },
+  "holdout_metrics": {
+    "raw_mean": {
+      "mae": 0.005032219824852881,
+      "original_agreement_pct": 97.40259740259741,
+      "human_accuracy_pct": 68.19805194805194,
+      "tie_pct": 0.0487012987012987
+    },
+    "calibrated_mean": {
+      "mae": 0.005044262130539139,
+      "original_agreement_pct": 97.5974025974026,
+      "human_accuracy_pct": 68.18181818181819,
+      "tie_pct": 0.0
+    },
+    "gaussian": {
+      "mae": 0.0050412848511899745,
+      "original_agreement_pct": 96.3474025974026,
+      "human_accuracy_pct": 67.28896103896103,
+      "tie_pct": 2.11038961038961
+    },
+    "empirical": {
+      "mae": 0.005054557014165586,
+      "original_agreement_pct": 96.28246753246752,
+      "human_accuracy_pct": 67.22402597402598,
+      "tie_pct": 2.0454545454545454
+    },
+    "original": {
+      "mae": 0.0,
+      "original_agreement_pct": 100.0,
+      "human_accuracy_pct": 69.31818181818181,
+      "tie_pct": 0.0
+    }
+  },
+  "contrasts": [
+    {
+      "method": "calibrated_mean",
+      "baseline": "raw_mean",
+      "metric": "mae",
+      "delta": 1.2042305686257066e-05,
+      "ci95": [
+        -2.7601189621083198e-05,
+        5.161187091431058e-05
+      ]
+    },
+    {
+      "method": "calibrated_mean",
+      "baseline": "raw_mean",
+      "metric": "original_agreement_pct",
+      "delta": 0.194805194805195,
+      "ci95": [
+        4.037174635000569e-16,
+        0.45454545454545453
+      ]
+    },
+    {
+      "method": "calibrated_mean",
+      "baseline": "raw_mean",
+      "metric": "human_accuracy_pct",
+      "delta": -0.016233766233766156,
+      "ci95": [
+        -0.24350649350649337,
+        0.17857142857142866
+      ]
+    },
+    {
+      "method": "gaussian",
+      "baseline": "raw_mean",
+      "metric": "mae",
+      "delta": 9.065026337093102e-06,
+      "ci95": [
+        -5.158328057923838e-05,
+        6.933075205600077e-05
+      ]
+    },
+    {
+      "method": "gaussian",
+      "baseline": "raw_mean",
+      "metric": "original_agreement_pct",
+      "delta": -1.0551948051948052,
+      "ci95": [
+        -2.1103896103896105,
+        -0.24350649350649348
+      ]
+    },
+    {
+      "method": "gaussian",
+      "baseline": "raw_mean",
+      "metric": "human_accuracy_pct",
+      "delta": -0.9090909090909091,
+      "ci95": [
+        -1.8506493506493507,
+        -0.17857142857142855
+      ]
+    },
+    {
+      "method": "empirical",
+      "baseline": "raw_mean",
+      "metric": "mae",
+      "delta": 2.2337189312704005e-05,
+      "ci95": [
+        -2.9292963918948936e-05,
+        7.174587513255044e-05
+      ]
+    },
+    {
+      "method": "empirical",
+      "baseline": "raw_mean",
+      "metric": "original_agreement_pct",
+      "delta": -1.1201298701298703,
+      "ci95": [
+        -2.2077922077922083,
+        -0.2597402597402597
+      ]
+    },
+    {
+      "method": "empirical",
+      "baseline": "raw_mean",
+      "metric": "human_accuracy_pct",
+      "delta": -0.9740259740259739,
+      "ci95": [
+        -1.9480519480519478,
+        -0.1948051948051948
+      ]
+    },
+    {
+      "method": "empirical",
+      "baseline": "gaussian",
+      "metric": "mae",
+      "delta": 1.3272162975610906e-05,
+      "ci95": [
+        -3.339973573028325e-05,
+        5.940504917753194e-05
+      ]
+    },
+    {
+      "method": "empirical",
+      "baseline": "gaussian",
+      "metric": "original_agreement_pct",
+      "delta": -0.06493506493506511,
+      "ci95": [
+        -0.29220779220779247,
+        0.16233766233766234
+      ]
+    },
+    {
+      "method": "empirical",
+      "baseline": "gaussian",
+      "metric": "human_accuracy_pct",
+      "delta": -0.06493506493506497,
+      "ci95": [
+        -0.2110389610389611,
+        0.06493506493506487
+      ]
+    },
+    {
+      "method": "raw_mean",
+      "baseline": "original",
+      "metric": "human_accuracy_pct",
+      "delta": -1.12012987012987,
+      "ci95": [
+        -4.383116883116883,
+        1.1363636363636362
+      ]
+    },
+    {
+      "method": "calibrated_mean",
+      "baseline": "original",
+      "metric": "human_accuracy_pct",
+      "delta": -1.1363636363636365,
+      "ci95": [
+        -4.318181818181818,
+        0.9740259740259741
+      ]
+    },
+    {
+      "method": "gaussian",
+      "baseline": "original",
+      "metric": "human_accuracy_pct",
+      "delta": -2.029220779220779,
+      "ci95": [
+        -5.373376623376623,
+        0.11363636363636363
+      ]
+    },
+    {
+      "method": "empirical",
+      "baseline": "original",
+      "metric": "human_accuracy_pct",
+      "delta": -2.094155844155844,
+      "ci95": [
+        -5.454545454545454,
+        0.12987012987012986
+      ]
+    }
+  ],
+  "finer_grid": {
+    "gaussian": {
+      "sign_changed_pct": 1.0714285714285714,
+      "mae_delta": -6.150229351587952e-06,
+      "original_agreement_pct_delta": 0.6331168831168834,
+      "human_accuracy_pct_delta": 0.40584415584415595
+    },
+    "empirical": {
+      "sign_changed_pct": 0.9415584415584415,
+      "mae_delta": -2.6534836307392848e-05,
+      "original_agreement_pct_delta": 0.5844155844155847,
+      "human_accuracy_pct_delta": 0.4220779220779222
+    }
+  }
+}
