@@ -17,7 +17,6 @@ from budget import (
     BUDGETS, DIAGONAL, FULL_DIRECTIONS, P2, PILOT, REPLICATION, SIDES,
     digest, load_pairs, write_csv, write_json,
 )
-from score import WEIGHTS, select_gpu
 
 sys.path.insert(0, str(P2))
 AXES = {"Tleft": (-1, 0), "Tright": (1, 0), "Tup": (0, -1), "Tdown": (0, 1)}
@@ -90,6 +89,8 @@ def score_pair(pair, model, tokenizer, transform, torch, args):
 
 
 def run(args):
+    from score import WEIGHTS, select_gpu
+
     pairs = load_pairs(args.pairs)
     replication_env = json.loads((REPLICATION / "environment.json").read_text())
     baseline_env = json.loads((PILOT / "environment.json").read_text())

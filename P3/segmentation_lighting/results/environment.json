@@ -1,0 +1,23 @@
+{
+  "archive_sha256": "55557aaa4f761c8c4c606e9e2ca90872cbda729ce05738c8ea8218c24cbb4ed0",
+  "model_source_sha256": "926250539a6b087dcd55a0445bcc71d185f78ab1eb8c87a5dcf1dc704a668e2c",
+  "checkpoint_sha256": "08c2b7a318b7b3f43843c3875ee8cee5b77cce446e84bc7683a6123bce30dddf",
+  "script_sha256": "d0222c26f35be27be6971384d0a3306fa9990ab78a4f4914b96e9f56c1dd6c39",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "pillow": "12.0.0",
+  "threads": 8,
+  "conditions": [
+    "low",
+    "normal"
+  ],
+  "policies": [
+    "original",
+    "flip",
+    "gamma"
+  ],
+  "image_size": [
+    320,
+    240
+  ]
+}

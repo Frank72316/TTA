@@ -1,0 +1,30 @@
+[
+  {
+    "policy": "flip",
+    "baseline_low_miou": 47.57139968423746,
+    "baseline_normal_miou": 23.10062775585068,
+    "low_miou": 47.99024021778499,
+    "normal_miou": 23.884057020307797,
+    "low_gain_pp": 0.4188405335475238,
+    "normal_gain_pp": 0.7834292644571157,
+    "low_minus_normal_gain_pp": -0.3645887309095919,
+    "pair_bootstrap_ci95_pp": [
+      -1.4229192189758713,
+      0.6836327032543675
+    ]
+  },
+  {
+    "policy": "gamma",
+    "baseline_low_miou": 47.57139968423746,
+    "baseline_normal_miou": 23.10062775585068,
+    "low_miou": 44.35406956867467,
+    "normal_miou": 18.86395443515093,
+    "low_gain_pp": -3.2173301155627954,
+    "normal_gain_pp": -4.236673320699751,
+    "low_minus_normal_gain_pp": 1.0193432051369555,
+    "pair_bootstrap_ci95_pp": [
+      -0.3927866432359134,
+      2.6872171529515847
+    ]
+  }
+]
