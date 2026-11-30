@@ -15,6 +15,7 @@ from run import (DISTRIBUTIONS, ESTIMATORS, METRICS, MODELS, cluster_weights, co
 PART_POSITIONS = ("left", "center", "right")
 HOLDOUT_FOLD = 1
 PRIMARY = ("same_part_raw_mean", "heterogeneous_raw_mean")
+ARTIFACTS = ("environment.json", "legacy_scores.csv", "same_part_scores.csv", "same_part_geometry.csv")
 
 
 def load_scores(path, names_for_query, original_inputs, legacy):
@@ -49,6 +50,8 @@ def margin_array(scores, metadata, names_for_query):
 def load_full_run(path, metadata):
     environment = json.loads((path / "environment.json").read_text(encoding="utf-8"))
     timing = json.loads((path / "run.json").read_text(encoding="utf-8"))
+    if timing.get("artifact_sha256") != {name: digest(path / name) for name in ARTIFACTS}:
+        raise ValueError("GPU results failed the completed run's artifact hashes")
     historical = json.loads((SOURCE / "environment.json").read_text(encoding="utf-8"))
     if (environment["backend"] != "rocm" or not environment["hip"]
             or any(environment[key] != historical[key] for key in ("weights", "preprocess", "scorer_sha",
@@ -61,6 +64,10 @@ def load_full_run(path, metadata):
     legacy = read_unique("scores.csv", ("image_id", "view", "query"))
     old = load_scores(path / "legacy_scores.csv", old_names, inputs, legacy)
     new = load_scores(path / "same_part_scores.csv", new_names, inputs, legacy)
+    expected_run = {"pairs": sorted({row["pair_id"] for row in metadata}), "photos": len(inputs),
+                    "legacy_scores": len(old), "same_part_scores": len(new)}
+    if any(timing[key] != value for key, value in expected_run.items()):
+        raise ValueError("GPU run metadata does not cover the full frozen sample")
     for (image, view, query), row in new.items():
         if view == f"{query}_center" and any(row[key] != old[image, query, query][key]
                                              for key in ("tensor_sha256", "score")):
@@ -142,8 +149,7 @@ def main():
         "holdout_pairs": len(identities) // len(QUERIES), "holdout_species": len({r["species"] for r in identities}),
         "views_per_question_per_image": len(VIEWS), "coverage": 1.0,
         "frozen_input_sha256": manifest,
-        "scored_input_sha256": {name: digest(args.input / name) for name in (
-            "environment.json", "run.json", "legacy_scores.csv", "same_part_scores.csv")},
+        "scored_input_sha256": {**timing["artifact_sha256"], "run.json": digest(args.input / "run.json")},
         "scorer": environment, "inference": timing, "bandwidths": bandwidths, **result,
     })
 

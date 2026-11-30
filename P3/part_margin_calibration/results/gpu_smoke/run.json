@@ -1,0 +1,44 @@
+{
+  "pairs": [
+    "C001",
+    "C002"
+  ],
+  "photos": 4,
+  "legacy_scores": 32,
+  "same_part_scores": 24,
+  "tensor_matches": 0,
+  "token_matches": 32,
+  "max_abs_score_delta": 0.0001220703125,
+  "legacy_margins": 16,
+  "same_legacy_orders": 16,
+  "max_abs_margin_delta": 0.0001220703125,
+  "max_abs_original_margin_delta": 0.0001220703125,
+  "same_original_orders": 4,
+  "original_reference_unique_visual": 4,
+  "original_reference_visual_seconds": 5.574422900001082,
+  "old_window_both_queries_unique_visual": 12,
+  "old_window_both_queries_visual_seconds": 0.3744150999991689,
+  "same_part_both_queries_unique_visual": 24,
+  "same_part_both_queries_visual_seconds": 0.7669983999949181,
+  "same_part_unique_visual_by_query": {
+    "crown": 12,
+    "wing": 12
+  },
+  "same_part_visual_seconds_by_query": {
+    "crown": 0.38465119999636954,
+    "wing": 0.3823471999985486
+  },
+  "actual_combined_unique_visual_with_reference": 32,
+  "text_forwards": 4,
+  "same_part_windows_with_padding": 0,
+  "peak_allocated_cuda_bytes": 5983395840,
+  "inference_seconds": 7.091548899999907,
+  "unique_visual_seconds": 6.466616999996404,
+  "wall_seconds": 58.92286840000088,
+  "artifact_sha256": {
+    "environment.json": "c9163c92d70cbdc56f5680b4694e26384b89e5b42597259bd9ee9f6a0e7b4306",
+    "legacy_scores.csv": "12219740bcee5e8148c077d4dcc567dce5e7d16b97b5750073b7d581093f3632",
+    "same_part_scores.csv": "6916f1dc40d603fec5f58be0cf23b972669ee89cc7a486b8220764f0b045c8d2",
+    "same_part_geometry.csv": "9b45b491d0d160c0262809cb5d49f844b7b93a2bb522acb75cdcc0650bcd41cb"
+  }
+}

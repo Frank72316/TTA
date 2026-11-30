@@ -1,0 +1,36 @@
+{
+  "device": "AMD Radeon RX 9060 XT",
+  "backend": "rocm",
+  "hip": "7.2.53211-158bd99533",
+  "cuda": null,
+  "vram_bytes": 17095983104,
+  "python": "3.12.14",
+  "torch": "2.9.1+rocm7.2.1",
+  "torchvision": "0.24.1+rocm7.2.1",
+  "pillow": "12.3.0",
+  "numpy": "2.4.6",
+  "precision": "fp16",
+  "image_batch": 1,
+  "text_batch": 1,
+  "source_revision": "866735ecaae999fa714bd9edfa05aa2672669ee3",
+  "weights": [
+    [
+      "xswu/HPSv2",
+      "697403c78157020a1ae59d23f111aa58ced35b0a",
+      "HPS_v2.1_compressed.pt",
+      "c57a38fb4a2f7e7c15bf00da2ea377cdf165448b4dd1052a484c215a998c9837"
+    ],
+    [
+      "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+      "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+      "open_clip_pytorch_model.bin",
+      "9a78ef8e8c73fd0df621682e7a8e8eb36c6916cb3c16b291a082ecd52ab79cc4"
+    ]
+  ],
+  "scorer_sha": "82262f03a50eb9118634a36a4a6bb7760d0aaf93fcaf1c0962e0814d29d61ec7",
+  "preprocess": "Compose(\n    <function _convert_to_rgb_or_rgba>\n    ToTensor()\n    ResizeMaxSize()\n    MaskAwareNormalize(\n  (normalize): Normalize(mean=(0.48145466, 0.4578275, 0.40821073), std=(0.26862954, 0.26130258, 0.27577711))\n)\n)",
+  "inputs_sha256": "396194098d8013c693b12eb2b85d895384defcca200ed8474b02e91f23754556",
+  "legacy_scores_sha256": "37526f73ffa876a76cf055db0c0b33c610c3a3d2b0fda151c3ed35914be4cf91",
+  "runner_sha256": "cd2964dfd02ae119b389b6979c6ce7076888138c7277fe2b8ef1701131df132f",
+  "geometry_sha256": "4f17b750451e96451035eba6fed33a3ead63cfa240731e9a4260ac64b4a65467"
+}

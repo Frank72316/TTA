@@ -1,0 +1,17 @@
+image_id,view,channels,changed_channels,total_abs_delta,max_abs_delta
+10327,original,150528,3,3,1
+10327,crown,150528,0,0,0
+10327,wing,150528,1,1,1
+10327,center,150528,2,2,1
+10361,original,150528,0,0,0
+10361,crown,150528,3,3,1
+10361,wing,150528,2,2,1
+10361,center,150528,1,1,1
+5165,original,150528,1,1,1
+5165,crown,150528,3,3,1
+5165,wing,150528,0,0,0
+5165,center,150528,1,1,1
+5197,original,150528,0,0,0
+5197,crown,150528,1,1,1
+5197,wing,150528,4,4,1
+5197,center,150528,2,2,1
