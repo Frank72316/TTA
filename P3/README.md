@@ -1,7 +1,7 @@
 # P3 · 推理次数的边际收益受共同偏差限制
 
 后续先导与跨任务试验已归档入本目录：
-- **CUB 部位条件分差恢复**。用同样三个裁窗恢复冠、翼题的原图 HPS 分差，五折按物种留出。原始三窗均值的恢复 MAE 最低。[实验报告](part_margin_calibration/report.md) · [复算入口](part_margin_calibration/README.md)
+- **CUB 部位条件分差恢复**。归档异质三窗按物种五折留出，并在 RX 9060 XT 上对比同部位三窗。异质三窗原始均值的恢复 MAE 最低，同部位窗的属性准确率差区间跨零。[实验报告](part_margin_calibration/report.md) · [复算入口](part_margin_calibration/README.md)
 - **HPS 分差恢复（TransDiff 校准反推边界）**：用四个 3% 平移视图恢复隐藏的原图 HPS 分差，固定 70 组视图组合比较原始均值、偏差校正、高斯与经验偏移。[分差恢复报告](hps_margin_recovery/report.md) · [冻结协议](hps_margin_recovery/protocol.md)
 - **同场景多曝光米制深度**：在 Middlebury 27 布景 / 17 场景簇上比较短曝光与参考曝光下的平移 TTA，并在留出场景检验亮度阈值启停规则。[同场景曝光报告](depth_exposure/report.md) · [协议](depth_exposure/protocol.md)
 - **低照度与正常照度语义分割**：在 LLRGBD-real 100 对图上评估翻转与 Gamma 提亮 TTA，并用增强前后的预测分歧定位原图错误。[语义分割报告](segmentation_lighting/report.md) · [跨任务实验与理论路线](../doc/TTA跨任务实验.md)

@@ -6,7 +6,9 @@
 
 **CUB 细粒度 TTA 已完成原始三窗复算。** 96 对图按 76 个物种做五折留出。原始三窗均值的恢复 MAE 为 0.027680。经验校准加入冠／翼题型后，MAE 差为 +0.000298，物种整簇配对 95% 区间为 [−0.000055, +0.000743]。这是对归档三种异质窗的回顾性比较。冠、翼题分别只有 3、43 对至少有两个旧窗同时包含 A/B 所问关键点。[实验报告](P3/part_margin_calibration/report.md) · [复算入口](P3/part_margin_calibration/README.md)
 
-**下一步是比较同部位新窗。** 三个新窗共享所问关键点，先用 C001/C002 核验 RX 9060 XT 上的旧窗和同部位新窗，再用同一后端重算原图与两套三窗，并以排除先导物种的外折 1 作确认。[同部位三窗协议](P3/part_margin_calibration/same_part_protocol.md)
+**AMD 同部位三窗已完成。** C001/C002 通过旧窗排序核验，并在 RX 9060 XT 上重算 96 对的原图和两套三窗。冻结外折 1 的 18 对、15 个物种上，同部位三窗原始均值的恢复 MAE 从 0.027196 升至 0.032930，配对差的 95% 区间为 [+0.001132, +0.011512]。属性严格选对从 16/36 升至 19/36，区间跨零。两题合用的视觉前向数由每图 3 次变为 6 次。[确认报告](P3/part_margin_calibration/report.md#amd-同部位三窗确认) · [GPU 验收](P3/part_margin_calibration/gpu.md)
+
+若按属性判断继续补采，先增加独立物种和可核验的部位证据，并将自动定位成本纳入预算。当前结果支持把异质三窗原始均值保留为恢复基线。跨任务错误定位和真实光照核验仍见本文末尾的待验证问题。
 
 实验原始输入、设备验收与跨任务扩展路线见[设计交接](doc/细粒度TTA实验交接.md)与其[打印版](doc/细粒度TTA实验交接.pdf)。[文献调研](doc/TTA细粒度建模文献调研.md)保留 TransDiff 原文依据和可见性清点。
 
@@ -27,7 +29,7 @@
 
 ## Git 状态与复算
 
-- CUB 实验使用 `codex/part-margin-calibration`，包含冻结协议与五折离线结果。运行数据和模型存入 Git 忽略的 `runtime/`。
+- CUB 实验使用 `codex/part-margin-calibration`，包含五折离线结果、AMD 先导验收、全量评分和物种留出确认。原始 JPEG、模型与依赖存入 Git 忽略的 `runtime/`。
 - `codex/hps-margin-recovery` 分支（`5108913` 冻结协议、`4da0886` 代码/结果/报告）已快进合并入 `main`，`P3/hps_margin_recovery/` 现位于主分支。
 - 本轮归档的深度曝光（`P3/depth_exposure/`）、语义分割（`P3/segmentation_lighting/`）、`P3/score_gpu.py` 延迟导入修复、更新后的研究文档（`doc/`、`README.md`、`P3/README.md`）以及本文均已合入 `main`。
 - HPS 两份结果文件已通过重复运行的逐字节比对；深度汇总与留出决策、分割汇总均可通过归档数据在 CPU 上离线复算。原始归档及权重放在各自被 Git 忽略的 `runtime/` 目录。
@@ -39,6 +41,7 @@ python -B P3/depth_exposure/run.py analyze
 python -B P3/segmentation_lighting/run.py analyze
 python -B P3/hps_margin_recovery/run.py --out P3/hps_margin_recovery/runtime/recompute
 python -B P3/part_margin_calibration/run.py --out P3/part_margin_calibration/runtime/recompute
+python -B P3/part_margin_calibration/compare_views.py --input P3/part_margin_calibration/results/gpu_full --out P3/part_margin_calibration/runtime/same_part_recompute
 ```
 
 ## 待验证的问题

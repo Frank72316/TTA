@@ -1,0 +1,2825 @@
+{
+  "holdout_fold": 1,
+  "holdout_questions": 36,
+  "holdout_pairs": 18,
+  "holdout_species": 15,
+  "views_per_question_per_image": 3,
+  "coverage": 1.0,
+  "frozen_input_sha256": {
+    "P2/part_conditioned_tta/pairs.csv": "40e08a81833c70c80ef27aa73e3d86bd3bff12db8d3b005fafcaeae8b616a4f9",
+    "P2/part_conditioned_tta/scores.csv": "37526f73ffa876a76cf055db0c0b33c610c3a3d2b0fda151c3ed35914be4cf91",
+    "P2/part_conditioned_tta/geometry.csv": "57915c7834f9da9a238fc8e9b9220380b6f2e756ffc61069d78aa2b68c378e58",
+    "P2/part_conditioned_tta/inputs.csv": "396194098d8013c693b12eb2b85d895384defcca200ed8474b02e91f23754556",
+    "P2/part_conditioned_tta/environment.json": "81999f4cca07c6a85828e9ac88e6f547223840982fa155631a42594ef82347d5",
+    "P2/part_conditioned_tta/data_audit.json": "12a663f91bb56646f752bac84de4b1ff3fb6297b6b8cdd8d690ea8075df41298"
+  },
+  "scored_input_sha256": {
+    "environment.json": "c9163c92d70cbdc56f5680b4694e26384b89e5b42597259bd9ee9f6a0e7b4306",
+    "legacy_scores.csv": "97b0ebfde6711df81639c04a05969eb2d93f9821c16fab1777204f812203594a",
+    "same_part_scores.csv": "0197e8de456b104fba45f7408335e9ccfea7086a5b9a006bbb44b938dbb0af3c",
+    "same_part_geometry.csv": "8e23150c101f966ffec3e086dbd3c621c2a30241b3d0039806cbf24945c4b02f",
+    "run.json": "d5ccf1fffe21362d3886217b4047477c72f51eb078abda6e800cffe7e28ef745"
+  },
+  "scorer": {
+    "device": "AMD Radeon RX 9060 XT",
+    "backend": "rocm",
+    "hip": "7.2.53211-158bd99533",
+    "cuda": null,
+    "vram_bytes": 17095983104,
+    "python": "3.12.14",
+    "torch": "2.9.1+rocm7.2.1",
+    "torchvision": "0.24.1+rocm7.2.1",
+    "pillow": "12.3.0",
+    "numpy": "2.4.6",
+    "precision": "fp16",
+    "image_batch": 1,
+    "text_batch": 1,
+    "source_revision": "866735ecaae999fa714bd9edfa05aa2672669ee3",
+    "weights": [
+      [
+        "xswu/HPSv2",
+        "697403c78157020a1ae59d23f111aa58ced35b0a",
+        "HPS_v2.1_compressed.pt",
+        "c57a38fb4a2f7e7c15bf00da2ea377cdf165448b4dd1052a484c215a998c9837"
+      ],
+      [
+        "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+        "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+        "open_clip_pytorch_model.bin",
+        "9a78ef8e8c73fd0df621682e7a8e8eb36c6916cb3c16b291a082ecd52ab79cc4"
+      ]
+    ],
+    "scorer_sha": "82262f03a50eb9118634a36a4a6bb7760d0aaf93fcaf1c0962e0814d29d61ec7",
+    "preprocess": "Compose(\n    <function _convert_to_rgb_or_rgba>\n    ToTensor()\n    ResizeMaxSize()\n    MaskAwareNormalize(\n  (normalize): Normalize(mean=(0.48145466, 0.4578275, 0.40821073), std=(0.26862954, 0.26130258, 0.27577711))\n)\n)",
+    "inputs_sha256": "396194098d8013c693b12eb2b85d895384defcca200ed8474b02e91f23754556",
+    "legacy_scores_sha256": "37526f73ffa876a76cf055db0c0b33c610c3a3d2b0fda151c3ed35914be4cf91",
+    "runner_sha256": "cd2964dfd02ae119b389b6979c6ce7076888138c7277fe2b8ef1701131df132f",
+    "geometry_sha256": "4f17b750451e96451035eba6fed33a3ead63cfa240731e9a4260ac64b4a65467"
+  },
+  "inference": {
+    "pairs": [
+      "C001",
+      "C002",
+      "C003",
+      "C004",
+      "C005",
+      "C006",
+      "C007",
+      "C008",
+      "C009",
+      "C010",
+      "C011",
+      "C012",
+      "C013",
+      "C014",
+      "C015",
+      "C016",
+      "C017",
+      "C018",
+      "C019",
+      "C020",
+      "C021",
+      "C022",
+      "C023",
+      "C024",
+      "C025",
+      "C026",
+      "C027",
+      "C028",
+      "C029",
+      "C030",
+      "C031",
+      "C032",
+      "C033",
+      "C034",
+      "C035",
+      "C036",
+      "C037",
+      "C038",
+      "C039",
+      "C040",
+      "C041",
+      "C042",
+      "C043",
+      "C044",
+      "C045",
+      "C046",
+      "C047",
+      "C048",
+      "C049",
+      "C050",
+      "C051",
+      "C052",
+      "C053",
+      "C054",
+      "C055",
+      "C056",
+      "C057",
+      "C058",
+      "C059",
+      "C060",
+      "C061",
+      "C062",
+      "C063",
+      "C064",
+      "C065",
+      "C066",
+      "C067",
+      "C068",
+      "C069",
+      "C070",
+      "C071",
+      "C072",
+      "C073",
+      "C074",
+      "C075",
+      "C076",
+      "C077",
+      "C078",
+      "C079",
+      "C080",
+      "C081",
+      "C082",
+      "C083",
+      "C084",
+      "C085",
+      "C086",
+      "C087",
+      "C088",
+      "C089",
+      "C090",
+      "C091",
+      "C092",
+      "C093",
+      "C094",
+      "C095",
+      "C096"
+    ],
+    "photos": 192,
+    "legacy_scores": 1536,
+    "same_part_scores": 1152,
+    "tensor_matches": 0,
+    "token_matches": 1536,
+    "max_abs_score_delta": 0.000244140625,
+    "legacy_margins": 768,
+    "same_legacy_orders": 764,
+    "max_abs_margin_delta": 0.00048828125,
+    "max_abs_original_margin_delta": 0.00048828125,
+    "same_original_orders": 191,
+    "original_reference_unique_visual": 192,
+    "original_reference_visual_seconds": 7.7262387999981,
+    "old_window_both_queries_unique_visual": 576,
+    "old_window_both_queries_visual_seconds": 17.754793499980224,
+    "same_part_both_queries_unique_visual": 1152,
+    "same_part_both_queries_visual_seconds": 35.472361500012994,
+    "same_part_unique_visual_by_query": {
+      "crown": 576,
+      "wing": 576
+    },
+    "same_part_visual_seconds_by_query": {
+      "crown": 17.74421390002317,
+      "wing": 17.728147599989825
+    },
+    "actual_combined_unique_visual_with_reference": 1535,
+    "text_forwards": 18,
+    "same_part_windows_with_padding": 84,
+    "peak_allocated_cuda_bytes": 5989609472,
+    "inference_seconds": 53.77480220000143,
+    "unique_visual_seconds": 49.100234399997134,
+    "wall_seconds": 107.14123260000088,
+    "artifact_sha256": {
+      "environment.json": "c9163c92d70cbdc56f5680b4694e26384b89e5b42597259bd9ee9f6a0e7b4306",
+      "legacy_scores.csv": "97b0ebfde6711df81639c04a05969eb2d93f9821c16fab1777204f812203594a",
+      "same_part_scores.csv": "0197e8de456b104fba45f7408335e9ccfea7086a5b9a006bbb44b938dbb0af3c",
+      "same_part_geometry.csv": "8e23150c101f966ffec3e086dbd3c621c2a30241b3d0039806cbf24945c4b02f"
+    }
+  },
+  "bandwidths": {
+    "heterogeneous": {
+      "scale": 0.037259044604799854,
+      "trials": [
+        {
+          "factor": 0.125,
+          "bandwidth": 0.004657380575599982,
+          "view_empirical_mae": 0.027453463111798533,
+          "view_query_empirical_mae": 0.030015296320652807,
+          "mean_mae": 0.02873437971622567
+        },
+        {
+          "factor": 0.25,
+          "bandwidth": 0.009314761151199964,
+          "view_empirical_mae": 0.027206912665687106,
+          "view_query_empirical_mae": 0.02873926156996805,
+          "mean_mae": 0.027973087117827578
+        },
+        {
+          "factor": 0.5,
+          "bandwidth": 0.018629522302399927,
+          "view_empirical_mae": 0.027859415091149965,
+          "view_query_empirical_mae": 0.028039409445295677,
+          "mean_mae": 0.02794941226822282
+        },
+        {
+          "factor": 1,
+          "bandwidth": 0.037259044604799854,
+          "view_empirical_mae": 0.02825726072098711,
+          "view_query_empirical_mae": 0.027902412677131873,
+          "mean_mae": 0.02807983669905949
+        },
+        {
+          "factor": 2,
+          "bandwidth": 0.07451808920959971,
+          "view_empirical_mae": 0.02776012873774997,
+          "view_query_empirical_mae": 0.0281149767816052,
+          "mean_mae": 0.027937552759677586
+        }
+      ],
+      "selected": {
+        "factor": 2,
+        "bandwidth": 0.07451808920959971,
+        "view_empirical_mae": 0.02776012873774997,
+        "view_query_empirical_mae": 0.0281149767816052,
+        "mean_mae": 0.027937552759677586
+      }
+    },
+    "same_part": {
+      "scale": 0.03730428934627502,
+      "trials": [
+        {
+          "factor": 0.125,
+          "bandwidth": 0.0046630361682843775,
+          "view_empirical_mae": 0.030757157110529128,
+          "view_query_empirical_mae": 0.030181318129100812,
+          "mean_mae": 0.03046923761981497
+        },
+        {
+          "factor": 0.25,
+          "bandwidth": 0.009326072336568755,
+          "view_empirical_mae": 0.029668899886779558,
+          "view_query_empirical_mae": 0.03038570155341313,
+          "mean_mae": 0.030027300720096343
+        },
+        {
+          "factor": 0.5,
+          "bandwidth": 0.01865214467313751,
+          "view_empirical_mae": 0.02869792295784025,
+          "view_query_empirical_mae": 0.02900224986155971,
+          "mean_mae": 0.02885008640969998
+        },
+        {
+          "factor": 1,
+          "bandwidth": 0.03730428934627502,
+          "view_empirical_mae": 0.02829427522853679,
+          "view_query_empirical_mae": 0.028471914701614285,
+          "mean_mae": 0.028383094965075538
+        },
+        {
+          "factor": 2,
+          "bandwidth": 0.07460857869255004,
+          "view_empirical_mae": 0.029890949228126434,
+          "view_query_empirical_mae": 0.02870954870188786,
+          "mean_mae": 0.029300248965007148
+        }
+      ],
+      "selected": {
+        "factor": 1,
+        "bandwidth": 0.03730428934627502,
+        "view_empirical_mae": 0.02829427522853679,
+        "view_query_empirical_mae": 0.028471914701614285,
+        "mean_mae": 0.028383094965075538
+      }
+    }
+  },
+  "protocol_grid": {
+    "metrics": {
+      "heterogeneous_raw_mean": {
+        "mae": 0.02719624837239584,
+        "original_agreement_pct": 55.55555555555556,
+        "attribute_accuracy_pct": 44.44444444444444,
+        "tie_pct": 0.0
+      },
+      "heterogeneous_view_calibrated_mean": {
+        "mae": 0.027369826154717922,
+        "original_agreement_pct": 55.55555555555556,
+        "attribute_accuracy_pct": 44.44444444444444,
+        "tie_pct": 0.0
+      },
+      "heterogeneous_view_gaussian": {
+        "mae": 0.029737631676273833,
+        "original_agreement_pct": 33.333333333333336,
+        "attribute_accuracy_pct": 36.111111111111114,
+        "tie_pct": 27.77777777777778
+      },
+      "heterogeneous_view_empirical": {
+        "mae": 0.029737631676273833,
+        "original_agreement_pct": 33.333333333333336,
+        "attribute_accuracy_pct": 36.111111111111114,
+        "tie_pct": 27.77777777777778
+      },
+      "heterogeneous_view_query_calibrated_mean": {
+        "mae": 0.02739503286276561,
+        "original_agreement_pct": 55.55555555555556,
+        "attribute_accuracy_pct": 44.44444444444444,
+        "tie_pct": 0.0
+      },
+      "heterogeneous_view_query_gaussian": {
+        "mae": 0.028909652907278278,
+        "original_agreement_pct": 36.111111111111114,
+        "attribute_accuracy_pct": 33.333333333333336,
+        "tie_pct": 27.77777777777778
+      },
+      "heterogeneous_view_query_empirical": {
+        "mae": 0.029323642291776055,
+        "original_agreement_pct": 33.333333333333336,
+        "attribute_accuracy_pct": 33.333333333333336,
+        "tie_pct": 30.555555555555557
+      },
+      "same_part_raw_mean": {
+        "mae": 0.03293016221788194,
+        "original_agreement_pct": 47.22222222222222,
+        "attribute_accuracy_pct": 52.77777777777778,
+        "tie_pct": 0.0
+      },
+      "same_part_view_calibrated_mean": {
+        "mae": 0.032689876139786626,
+        "original_agreement_pct": 47.22222222222222,
+        "attribute_accuracy_pct": 52.77777777777778,
+        "tie_pct": 0.0
+      },
+      "same_part_view_gaussian": {
+        "mae": 0.03286620500541168,
+        "original_agreement_pct": 36.111111111111114,
+        "attribute_accuracy_pct": 44.44444444444444,
+        "tie_pct": 16.666666666666668
+      },
+      "same_part_view_empirical": {
+        "mae": 0.03281761718026085,
+        "original_agreement_pct": 38.888888888888886,
+        "attribute_accuracy_pct": 47.22222222222222,
+        "tie_pct": 11.11111111111111
+      },
+      "same_part_view_query_calibrated_mean": {
+        "mae": 0.032978416508079596,
+        "original_agreement_pct": 47.22222222222222,
+        "attribute_accuracy_pct": 52.77777777777778,
+        "tie_pct": 0.0
+      },
+      "same_part_view_query_gaussian": {
+        "mae": 0.03283173856679459,
+        "original_agreement_pct": 44.44444444444444,
+        "attribute_accuracy_pct": 52.77777777777778,
+        "tie_pct": 11.11111111111111
+      },
+      "same_part_view_query_empirical": {
+        "mae": 0.03345347672256584,
+        "original_agreement_pct": 38.888888888888886,
+        "attribute_accuracy_pct": 47.22222222222222,
+        "tie_pct": 13.88888888888889
+      },
+      "original": {
+        "mae": 0.0,
+        "original_agreement_pct": 100.0,
+        "attribute_accuracy_pct": 50.0,
+        "tie_pct": 0.0
+      }
+    },
+    "paired_contrasts": [
+      {
+        "method": "same_part_raw_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.00573391384548611,
+        "ci95": [
+          0.0011319841657366069,
+          0.011511566764429994
+        ]
+      },
+      {
+        "method": "same_part_raw_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -25.0,
+          7.894736842105264
+        ]
+      },
+      {
+        "method": "same_part_raw_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          -6.666666666666667,
+          23.684210526315788
+        ]
+      },
+      {
+        "method": "same_part_raw_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "mae",
+        "delta": 0.005320049985068704,
+        "ci95": [
+          0.0006755816436755173,
+          0.010978873642681233
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "original_agreement_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -25.0,
+          7.894736842105264
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          -6.666666666666667,
+          23.684210526315788
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "mae",
+        "delta": 0.0031285733291378393,
+        "ci95": [
+          -0.0012428995963402563,
+          0.007960273583986507
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          -14.713235294117641,
+          17.647058823529413
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          -2.941176470588236,
+          20.0
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "tie_pct",
+        "delta": -11.11111111111111,
+        "ci95": [
+          -31.25,
+          7.142857142857142
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "mae",
+        "delta": 0.0030799855039870074,
+        "ci95": [
+          -0.0009621477436520464,
+          0.007766281224074764
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "original_agreement_pct",
+        "delta": 5.555555555555555,
+        "ci95": [
+          -8.333333333333332,
+          18.421052631578945
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "attribute_accuracy_pct",
+        "delta": 11.11111111111111,
+        "ci95": [
+          -4.440892098500626e-16,
+          23.529411764705884
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "tie_pct",
+        "delta": -16.666666666666668,
+        "ci95": [
+          -35.294117647058826,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_query_calibrated_mean",
+        "metric": "mae",
+        "delta": 0.005583383645313984,
+        "ci95": [
+          0.0011812708413230912,
+          0.010999942509117526
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_query_calibrated_mean",
+        "metric": "original_agreement_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -25.0,
+          7.894736842105264
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_query_calibrated_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          -6.666666666666667,
+          23.684210526315788
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_query_calibrated_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "mae",
+        "delta": 0.003922085659516308,
+        "ci95": [
+          0.000601052688758838,
+          0.007861586091465474
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          -3.3333333333333335,
+          21.742527173912993
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 19.444444444444443,
+        "ci95": [
+          5.555555555555555,
+          36.37121212121201
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "tie_pct",
+        "delta": -16.666666666666668,
+        "ci95": [
+          -31.578947368421048,
+          -5.263157894736841
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "heterogeneous_view_query_empirical",
+        "metric": "mae",
+        "delta": 0.004129834430789782,
+        "ci95": [
+          0.00042484353144128535,
+          0.008316407493833507
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "heterogeneous_view_query_empirical",
+        "metric": "original_agreement_pct",
+        "delta": 5.555555555555555,
+        "ci95": [
+          -8.333333333333332,
+          18.421052631578945
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "heterogeneous_view_query_empirical",
+        "metric": "attribute_accuracy_pct",
+        "delta": 13.88888888888889,
+        "ci95": [
+          0.0,
+          28.571428571428573
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "heterogeneous_view_query_empirical",
+        "metric": "tie_pct",
+        "delta": -16.666666666666668,
+        "ci95": [
+          -33.333333333333336,
+          -2.5
+        ]
+      },
+      {
+        "method": "heterogeneous_view_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.00017357778232208535,
+        "ci95": [
+          -7.120768229166479e-05,
+          0.0004292458210915238
+        ]
+      },
+      {
+        "method": "heterogeneous_view_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.002541383303878002,
+        "ci95": [
+          0.0009582528437787092,
+          0.004491891064465945
+        ]
+      },
+      {
+        "method": "heterogeneous_view_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -22.22222222222222,
+        "ci95": [
+          -40.00000000000001,
+          -9.090909090909092
+        ]
+      },
+      {
+        "method": "heterogeneous_view_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -21.875,
+          2.941176470588235
+        ]
+      },
+      {
+        "method": "heterogeneous_view_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 27.77777777777778,
+        "ci95": [
+          13.157894736842103,
+          46.875
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.002541383303878002,
+        "ci95": [
+          0.0009582528437787092,
+          0.004491891064465945
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -22.22222222222222,
+        "ci95": [
+          -40.00000000000001,
+          -9.090909090909092
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -21.875,
+          2.941176470588235
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 27.77777777777778,
+        "ci95": [
+          13.157894736842103,
+          46.875
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.00019878449036977687,
+        "ci95": [
+          -4.7486278972281866e-05,
+          0.00046175769251635945
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.0017134045348824504,
+        "ci95": [
+          -0.00011884034249707192,
+          0.003950799845871525
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -19.444444444444443,
+        "ci95": [
+          -36.66666666666667,
+          -6.818181818181818
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -11.11111111111111,
+        "ci95": [
+          -23.529411764705884,
+          4.440892098500626e-16
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 27.77777777777778,
+        "ci95": [
+          13.328947368421057,
+          44.44444444444444
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.002127393919380226,
+        "ci95": [
+          0.0005213981908893476,
+          0.004259961676231296
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -22.22222222222222,
+        "ci95": [
+          -40.00000000000001,
+          -9.090909090909092
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -11.11111111111111,
+        "ci95": [
+          -23.529411764705884,
+          4.440892098500626e-16
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 30.555555555555557,
+        "ci95": [
+          16.666666666666664,
+          47.05882352941177
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "mae",
+        "delta": 2.5206708047691498e-05,
+        "ci95": [
+          -7.65319180578003e-20,
+          8.50726396609578e-05
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "mae",
+        "delta": -0.0008279787689955524,
+        "ci95": [
+          -0.001961002347621045,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          0.0,
+          9.375
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -7.894736842105263,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          -8.823529411764707,
+          7.5
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "mae",
+        "delta": -0.00041398938449777625,
+        "ci95": [
+          -0.0011766014085726271,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "attribute_accuracy_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -7.894736842105263,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "tie_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          0.0,
+          7.894736842105263
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "mae",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "mae",
+        "delta": 0.00041398938449777614,
+        "ci95": [
+          0.0,
+          0.0013972141726799944
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -9.375,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "tie_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          0.0,
+          9.375
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": -0.00024028607809532202,
+        "ci95": [
+          -0.000566462406026112,
+          4.664581385772877e-05
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": -6.39572124702693e-05,
+        "ci95": [
+          -0.0009718843877959214,
+          0.0007813474250255621
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -11.11111111111111,
+        "ci95": [
+          -21.052631578947366,
+          -2.7777777777777777
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -17.64705882352941,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 16.666666666666668,
+        "ci95": [
+          6.25,
+          28.125
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": -0.00011254503762110109,
+        "ci95": [
+          -0.0009033876643248759,
+          0.0006804870361980606
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -17.64705882352941,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -13.157894736842104,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 11.11111111111111,
+        "ci95": [
+          2.7777777777777777,
+          21.428571428571427
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": 4.825429019765019e-05,
+        "ci95": [
+          -0.0006789518771884428,
+          0.0007473799499154798
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": -9.842365108735202e-05,
+        "ci95": [
+          -0.0014656752938870506,
+          0.0011972657850200066
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -9.375,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 11.11111111111111,
+        "ci95": [
+          2.7777777777777777,
+          21.052631578947366
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": 0.000523314504683898,
+        "ci95": [
+          -0.00048321366771600117,
+          0.0014462316920685894
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -17.64705882352941,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -13.157894736842104,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 13.88888888888889,
+        "ci95": [
+          5.0,
+          25.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_view_calibrated_mean",
+        "metric": "mae",
+        "delta": 0.0002885403682929722,
+        "ci95": [
+          -0.0003527473000919122,
+          0.0008980204175402197
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_view_calibrated_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_view_calibrated_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_view_calibrated_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_view_gaussian",
+        "metric": "mae",
+        "delta": -3.446643861708273e-05,
+        "ci95": [
+          -0.001305650127119626,
+          0.0013800657502970612
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_view_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          0.0,
+          17.64705882352941
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_view_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          0.0,
+          17.64705882352941
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_view_gaussian",
+        "metric": "tie_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -16.666666666666664,
+          4.767857142857056
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_empirical",
+        "metric": "mae",
+        "delta": 0.000635859542304999,
+        "ci95": [
+          -0.0005238595855317672,
+          0.0016918584177199835
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_empirical",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_empirical",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_empirical",
+        "metric": "tie_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          0.0,
+          9.375
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_view_gaussian",
+        "metric": "mae",
+        "delta": -4.8587825150831697e-05,
+        "ci95": [
+          -0.001453572153779999,
+          0.0013421456667120318
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_view_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          0.0,
+          9.375
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_view_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          0.0,
+          9.375
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_view_gaussian",
+        "metric": "tie_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -13.88888888888889,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_query_gaussian",
+        "metric": "mae",
+        "delta": 0.0006217381557712499,
+        "ci95": [
+          -0.00041449210384750116,
+          0.0016320626588995318
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_query_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -13.157894736842104,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_query_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -13.157894736842104,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_query_gaussian",
+        "metric": "tie_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          -5.88235294117647,
+          11.919642857142641
+        ]
+      }
+    ],
+    "primary": {
+      "method": "same_part_raw_mean",
+      "baseline": "heterogeneous_raw_mean",
+      "metric": "mae",
+      "delta": 0.00573391384548611,
+      "ci95": [
+        0.0011319841657366069,
+        0.011511566764429994
+      ]
+    }
+  },
+  "finer_grid": {
+    "metrics": {
+      "heterogeneous_raw_mean": {
+        "mae": 0.02719624837239584,
+        "original_agreement_pct": 55.55555555555556,
+        "attribute_accuracy_pct": 44.44444444444444,
+        "tie_pct": 0.0
+      },
+      "heterogeneous_view_calibrated_mean": {
+        "mae": 0.027369826154717922,
+        "original_agreement_pct": 55.55555555555556,
+        "attribute_accuracy_pct": 44.44444444444444,
+        "tie_pct": 0.0
+      },
+      "heterogeneous_view_gaussian": {
+        "mae": 0.02766151638736384,
+        "original_agreement_pct": 47.22222222222222,
+        "attribute_accuracy_pct": 41.666666666666664,
+        "tie_pct": 8.333333333333334
+      },
+      "heterogeneous_view_empirical": {
+        "mae": 0.027868511079612728,
+        "original_agreement_pct": 44.44444444444444,
+        "attribute_accuracy_pct": 41.666666666666664,
+        "tie_pct": 13.88888888888889
+      },
+      "heterogeneous_view_query_calibrated_mean": {
+        "mae": 0.02739503286276561,
+        "original_agreement_pct": 55.55555555555556,
+        "attribute_accuracy_pct": 44.44444444444444,
+        "tie_pct": 0.0
+      },
+      "heterogeneous_view_query_gaussian": {
+        "mae": 0.027661516387363843,
+        "original_agreement_pct": 47.22222222222222,
+        "attribute_accuracy_pct": 41.666666666666664,
+        "tie_pct": 11.11111111111111
+      },
+      "heterogeneous_view_query_empirical": {
+        "mae": 0.027589542058063844,
+        "original_agreement_pct": 47.22222222222222,
+        "attribute_accuracy_pct": 41.666666666666664,
+        "tie_pct": 11.11111111111111
+      },
+      "same_part_raw_mean": {
+        "mae": 0.03293016221788194,
+        "original_agreement_pct": 47.22222222222222,
+        "attribute_accuracy_pct": 52.77777777777778,
+        "tie_pct": 0.0
+      },
+      "same_part_view_calibrated_mean": {
+        "mae": 0.032689876139786626,
+        "original_agreement_pct": 47.22222222222222,
+        "attribute_accuracy_pct": 52.77777777777778,
+        "tie_pct": 0.0
+      },
+      "same_part_view_gaussian": {
+        "mae": 0.032624492514870845,
+        "original_agreement_pct": 47.22222222222222,
+        "attribute_accuracy_pct": 52.77777777777778,
+        "tie_pct": 2.7777777777777777
+      },
+      "same_part_view_empirical": {
+        "mae": 0.033113862152262995,
+        "original_agreement_pct": 41.666666666666664,
+        "attribute_accuracy_pct": 47.22222222222222,
+        "tie_pct": 5.555555555555555
+      },
+      "same_part_view_query_calibrated_mean": {
+        "mae": 0.032978416508079596,
+        "original_agreement_pct": 47.22222222222222,
+        "attribute_accuracy_pct": 52.77777777777778,
+        "tie_pct": 0.0
+      },
+      "same_part_view_query_gaussian": {
+        "mae": 0.03283173856679458,
+        "original_agreement_pct": 44.44444444444444,
+        "attribute_accuracy_pct": 52.77777777777778,
+        "tie_pct": 8.333333333333334
+      },
+      "same_part_view_query_empirical": {
+        "mae": 0.03283173856679459,
+        "original_agreement_pct": 44.44444444444444,
+        "attribute_accuracy_pct": 52.77777777777778,
+        "tie_pct": 2.7777777777777777
+      },
+      "original": {
+        "mae": 0.0,
+        "original_agreement_pct": 100.0,
+        "attribute_accuracy_pct": 50.0,
+        "tie_pct": 0.0
+      }
+    },
+    "paired_contrasts": [
+      {
+        "method": "same_part_raw_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.00573391384548611,
+        "ci95": [
+          0.0011319841657366069,
+          0.011511566764429994
+        ]
+      },
+      {
+        "method": "same_part_raw_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -25.0,
+          7.894736842105264
+        ]
+      },
+      {
+        "method": "same_part_raw_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          -6.666666666666667,
+          23.684210526315788
+        ]
+      },
+      {
+        "method": "same_part_raw_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "mae",
+        "delta": 0.005320049985068704,
+        "ci95": [
+          0.0006755816436755173,
+          0.010978873642681233
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "original_agreement_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -25.0,
+          7.894736842105264
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          -6.666666666666667,
+          23.684210526315788
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "mae",
+        "delta": 0.004962976127507002,
+        "ci95": [
+          0.0008510986607332691,
+          0.009769513934774599
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          -12.5,
+          13.636363636363635
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 11.11111111111111,
+        "ci95": [
+          -2.7818627450980364,
+          25.0
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "tie_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -13.88888888888889,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "mae",
+        "delta": 0.0052453510726502665,
+        "ci95": [
+          0.0011381857258092227,
+          0.010002694178252032
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "original_agreement_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -15.625,
+          8.823529411764707
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "attribute_accuracy_pct",
+        "delta": 5.555555555555555,
+        "ci95": [
+          -8.333333333333332,
+          18.421052631578945
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "tie_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -25.0,
+          5.882352941176471
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_query_calibrated_mean",
+        "metric": "mae",
+        "delta": 0.005583383645313984,
+        "ci95": [
+          0.0011812708413230912,
+          0.010999942509117526
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_query_calibrated_mean",
+        "metric": "original_agreement_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -25.0,
+          7.894736842105264
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_query_calibrated_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          -6.666666666666667,
+          23.684210526315788
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_query_calibrated_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "mae",
+        "delta": 0.005170222179430752,
+        "ci95": [
+          0.0010790684673023401,
+          0.009636384512211585
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -17.64705882352941,
+          11.904761904761903
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 11.11111111111111,
+        "ci95": [
+          -2.7818627450980364,
+          25.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "tie_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -12.5,
+          6.25
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "heterogeneous_view_query_empirical",
+        "metric": "mae",
+        "delta": 0.005242196508730748,
+        "ci95": [
+          0.0011901234684282423,
+          0.009915418462279637
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "heterogeneous_view_query_empirical",
+        "metric": "original_agreement_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -17.64705882352941,
+          11.904761904761903
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "heterogeneous_view_query_empirical",
+        "metric": "attribute_accuracy_pct",
+        "delta": 11.11111111111111,
+        "ci95": [
+          -2.7818627450980364,
+          25.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "heterogeneous_view_query_empirical",
+        "metric": "tie_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -19.444444444444443,
+          2.941176470588235
+        ]
+      },
+      {
+        "method": "heterogeneous_view_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.00017357778232208535,
+        "ci95": [
+          -7.120768229166479e-05,
+          0.0004292458210915238
+        ]
+      },
+      {
+        "method": "heterogeneous_view_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.0004652680149680071,
+        "ci95": [
+          -0.0005324529835986501,
+          0.0017791023665256712
+        ]
+      },
+      {
+        "method": "heterogeneous_view_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -18.75,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -12.5,
+          6.25
+        ]
+      },
+      {
+        "method": "heterogeneous_view_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          0.0,
+          18.75
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.000672262707216895,
+        "ci95": [
+          -0.00022645383763148812,
+          0.002032098993223314
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -11.11111111111111,
+        "ci95": [
+          -26.470588235294116,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -12.5,
+          6.25
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 13.88888888888889,
+        "ci95": [
+          2.7777777777777777,
+          28.125
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.00019878449036977687,
+        "ci95": [
+          -4.7486278972281866e-05,
+          0.00046175769251635945
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.00046526801496800694,
+        "ci95": [
+          -0.0005773558419863386,
+          0.001878196192223671
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -18.75,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -12.5,
+          6.25
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 11.11111111111111,
+        "ci95": [
+          2.7777777777777777,
+          20.59984520123822
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "mae",
+        "delta": 0.000393293685668011,
+        "ci95": [
+          -0.000663550669832382,
+          0.0018079126919959717
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -8.333333333333334,
+        "ci95": [
+          -18.75,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -12.5,
+          6.25
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_raw_mean",
+        "metric": "tie_pct",
+        "delta": 11.11111111111111,
+        "ci95": [
+          2.7777777777777777,
+          20.59984520123822
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "mae",
+        "delta": 2.5206708047691498e-05,
+        "ci95": [
+          -7.65319180578003e-20,
+          8.50726396609578e-05
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_calibrated_mean",
+        "baseline": "heterogeneous_view_calibrated_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "mae",
+        "delta": -2.409338161078899e-19,
+        "ci95": [
+          -0.0007844009390484179,
+          0.0008279787689955517
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_gaussian",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "tie_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          0.0,
+          8.333333333333332
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "mae",
+        "delta": -0.0002789690215488841,
+        "ci95": [
+          -0.0009719274275955441,
+          0.0003922004695242087
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "original_agreement_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          0.0,
+          9.375
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_empirical",
+        "metric": "tie_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -9.375,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "mae",
+        "delta": 0.00020699469224888802,
+        "ci95": [
+          -0.0004139893844977761,
+          0.0009805011738105223
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -9.375,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_empirical",
+        "baseline": "heterogeneous_view_gaussian",
+        "metric": "tie_pct",
+        "delta": 5.555555555555555,
+        "ci95": [
+          0.0,
+          13.157894736842104
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "mae",
+        "delta": -7.197432929999585e-05,
+        "ci95": [
+          -0.000242913361387486,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "heterogeneous_view_query_empirical",
+        "baseline": "heterogeneous_view_query_gaussian",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": -0.00024028607809532202,
+        "ci95": [
+          -0.000566462406026112,
+          4.664581385772877e-05
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": -0.0003056697030111016,
+        "ci95": [
+          -0.0006348547005847758,
+          1.7745688271655364e-05
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          0.0,
+          9.375
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": 0.00018369993438105086,
+        "ci95": [
+          -0.00022786824768609125,
+          0.0005794218613360907
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -13.157894736842104,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -13.157894736842104,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 5.555555555555555,
+        "ci95": [
+          0.0,
+          13.157894736842104
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": 4.825429019765019e-05,
+        "ci95": [
+          -0.0006789518771884428,
+          0.0007473799499154798
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": -9.842365108735158e-05,
+        "ci95": [
+          -0.0010927707781146388,
+          0.0008352806437603827
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -9.375,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 8.333333333333334,
+        "ci95": [
+          0.0,
+          17.64705882352941
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "mae",
+        "delta": -9.842365108735154e-05,
+        "ci95": [
+          -0.0005958364284285097,
+          0.00040938007480631266
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "original_agreement_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -9.375,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_raw_mean",
+        "metric": "tie_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          0.0,
+          9.375
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_view_calibrated_mean",
+        "metric": "mae",
+        "delta": 0.0002885403682929722,
+        "ci95": [
+          -0.0003527473000919122,
+          0.0008980204175402197
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_view_calibrated_mean",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_view_calibrated_mean",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_calibrated_mean",
+        "baseline": "same_part_view_calibrated_mean",
+        "metric": "tie_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_view_gaussian",
+        "metric": "mae",
+        "delta": 0.00020724605192375004,
+        "ci95": [
+          -0.0007460857869255006,
+          0.0010658368384650007
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_view_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -9.375,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_view_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_gaussian",
+        "baseline": "same_part_view_gaussian",
+        "metric": "tie_pct",
+        "delta": 5.555555555555555,
+        "ci95": [
+          -5.5555555555555545,
+          15.789473684210526
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_empirical",
+        "metric": "mae",
+        "delta": -0.0002821235854684024,
+        "ci95": [
+          -0.0008881973653875003,
+          0.0003107462073622076
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_empirical",
+        "metric": "original_agreement_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          -6.25,
+          11.764705882352942
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_empirical",
+        "metric": "attribute_accuracy_pct",
+        "delta": 5.555555555555555,
+        "ci95": [
+          0.0,
+          13.157894736842104
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_empirical",
+        "metric": "tie_pct",
+        "delta": -2.7777777777777777,
+        "ci95": [
+          -11.764705882352942,
+          6.25
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_view_gaussian",
+        "metric": "mae",
+        "delta": 0.0004893696373921524,
+        "ci95": [
+          4.884569060551372e-05,
+          0.0009265936752237495
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_view_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -13.157894736842104,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_view_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -13.157894736842104,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_empirical",
+        "baseline": "same_part_view_gaussian",
+        "metric": "tie_pct",
+        "delta": 2.7777777777777777,
+        "ci95": [
+          -6.25,
+          11.764705882352942
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_query_gaussian",
+        "metric": "mae",
+        "delta": 4.818676322157797e-20,
+        "ci95": [
+          -0.00067825980629591,
+          0.000746085786925501
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_query_gaussian",
+        "metric": "original_agreement_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_query_gaussian",
+        "metric": "attribute_accuracy_pct",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "same_part_view_query_empirical",
+        "baseline": "same_part_view_query_gaussian",
+        "metric": "tie_pct",
+        "delta": -5.555555555555555,
+        "ci95": [
+          -13.157894736842104,
+          0.0
+        ]
+      }
+    ],
+    "primary": {
+      "method": "same_part_raw_mean",
+      "baseline": "heterogeneous_raw_mean",
+      "metric": "mae",
+      "delta": 0.00573391384548611,
+      "ci95": [
+        0.0011319841657366069,
+        0.011511566764429994
+      ]
+    }
+  }
+}
