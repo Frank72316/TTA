@@ -1,0 +1,12 @@
+{
+  "frames": 95,
+  "frozen_sites": 13965,
+  "groups": {
+    "flat": 3935,
+    "middle": 6869,
+    "invalid": 2604,
+    "jump": 557
+  },
+  "tested_sites": 4492,
+  "paired_scenes": 86
+}

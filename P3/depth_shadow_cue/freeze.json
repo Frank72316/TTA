@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-30T17:45:39.824593+00:00",
+  "base": "12889f23d0696bfd73a958265639cf6fdae2aa62",
+  "archive": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "inputs": {
+    "protocol.md": "e7dc215c25e16a5732740769ba920c5ebbb472eb4fb8297a51809e8b49aeb1a3",
+    "frames.csv": "79dff5af8d6022654bed5687dd13df4490f6e46850d097fd6b0adb4624e534d1",
+    "points.csv": "e66341ddc3ef874436e4c63cb6153359aa41faee3ffb522871644af2b497d05d",
+    "experiment.py": "d164055d5acfc6c118174c0ed4a6c958a3fc36ecbdee09783cc22ddeb3909883"
+  }
+}
