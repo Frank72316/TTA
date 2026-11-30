@@ -58,19 +58,23 @@ def distribution_estimates(observed, shifts, bandwidth, method, grid_divisor=5):
     lo = int(np.floor(centers.min() / step))
     hi = int(np.ceil(centers.max() / step))
     grid = np.arange(lo, hi + 1) * step
-    if method == "empirical":
-        scaled = (grid[None, :, None] - centers[:, None, :]) / bandwidth
-        support = np.exp(-0.5 * np.square(scaled)).mean(axis=-1)
-    elif method == "gaussian":
-        sigma = np.sqrt(shifts.var(axis=0) + bandwidth**2)[:, None]
-        scaled = (grid - centers.mean(axis=1)[:, None]) / sigma
-        support = (bandwidth / sigma) * np.exp(-0.5 * np.square(scaled))
-    else:
-        raise ValueError(f"Unknown distribution method: {method}")
+    support = distribution_support(grid, centers, shifts.var(axis=0), bandwidth, method)
     # The shared grid can extend beyond a particular subset's support region.
     # Each selected view's curve is monotone outside that region, so the
     # additional grid points cannot change the subset's maximizer.
     return grid[support[SUBSETS].sum(axis=1).argmax(axis=-1)]
+
+
+def distribution_support(grid, centers, variance, bandwidth, method):
+    """Evaluate per-view empirical or moment-matched support on a shared grid."""
+    if method == "empirical":
+        scaled = (grid[:, None] - centers[..., None, :]) / bandwidth
+        return np.exp(-0.5 * np.square(scaled)).mean(axis=-1)
+    if method == "gaussian":
+        sigma = np.sqrt(variance + bandwidth**2)[..., None]
+        scaled = (grid - centers.mean(axis=-1)[..., None]) / sigma
+        return (bandwidth / sigma) * np.exp(-0.5 * np.square(scaled))
+    raise ValueError(f"Unknown distribution method: {method}")
 
 
 def recover(observed, shifts, bandwidth, method, grid_divisor=5):
