@@ -1,0 +1,33 @@
+{
+  "inputs_sha256": "396194098d8013c693b12eb2b85d895384defcca200ed8474b02e91f23754556",
+  "legacy_geometry_sha256": "57915c7834f9da9a238fc8e9b9220380b6f2e756ffc61069d78aa2b68c378e58",
+  "horizontal_offsets_of_side": {
+    "left": -0.15,
+    "center": 0.0,
+    "right": 0.15
+  },
+  "by_part": {
+    "crown": {
+      "pairs": 96,
+      "photos": 192,
+      "windows": 576,
+      "keypoint_windows": 576,
+      "pairs_with_all_six_keypoints": 96,
+      "photos_with_duplicate_boxes": 0,
+      "padded_windows": 84,
+      "max_padding_fraction": 0.31818181818181823,
+      "central_boxes_matching_legacy": 192
+    },
+    "wing": {
+      "pairs": 96,
+      "photos": 192,
+      "windows": 576,
+      "keypoint_windows": 576,
+      "pairs_with_all_six_keypoints": 96,
+      "photos_with_duplicate_boxes": 0,
+      "padded_windows": 0,
+      "max_padding_fraction": 0.0,
+      "central_boxes_matching_legacy": 192
+    }
+  }
+}

@@ -76,12 +76,12 @@ def select_bandwidth(observed, reference, queries, fit, tune):
     return selected["bandwidth"], {"scale": scale, "trials": trials, "selected": selected}
 
 
-def group_rows(fold, stage, offsets, queries):
+def group_rows(fold, stage, offsets, queries, views=VIEWS):
     pooled, groups = offsets
     rows = []
     for query, shifts in (("all", pooled), *groups.items()):
         eligible = len(queries) if query == "all" else int(np.count_nonzero(queries == query))
-        for view, values in zip(VIEWS, shifts, strict=True):
+        for view, values in zip(views, shifts, strict=True):
             rows.append({"outer_fold": fold, "stage": stage, "view": view, "query_group": query,
                          "eligible_questions": eligible, "used_questions": len(values),
                          "pooled_fallback": int(query != "all" and eligible < MIN_GROUP),
