@@ -1,12 +1,18 @@
 # TTA 研究交接
 
-2026-11-29（当前最新接续入口；早期 P1–P3 阶段汇总见 [tta_project_handoff/P3交接报告.md](tta_project_handoff/P3交接报告.md)）
+2026-11-30 · 当前接续入口。早期阶段见 [P3 交接报告](tta_project_handoff/P3交接报告.md)。
 
 ## 从这里接续
 
+**CUB 细粒度 TTA 已完成原始三窗复算。** 96 对图按 76 个物种做五折留出。原始三窗均值的恢复 MAE 为 0.027680。经验校准加入冠／翼题型后，MAE 差为 +0.000298，物种整簇配对 95% 区间为 [−0.000055, +0.000743]。这是对归档三种异质窗的回顾性比较。冠、翼题分别只有 3、43 对至少有两个旧窗同时包含 A/B 所问关键点。[实验报告](P3/part_margin_calibration/report.md) · [复算入口](P3/part_margin_calibration/README.md)
+
+**下一步是比较同部位新窗。** 三个新窗共享所问关键点，先用 C001/C002 核验 RX 9060 XT 上的旧窗和同部位新窗，再用同一后端重算原图与两套三窗，并以排除先导物种的外折 1 作确认。[同部位三窗协议](P3/part_margin_calibration/same_part_protocol.md)
+
+实验原始输入、设备验收与跨任务扩展路线见[设计交接](doc/细粒度TTA实验交接.md)与其[打印版](doc/细粒度TTA实验交接.pdf)。[文献调研](doc/TTA细粒度建模文献调研.md)保留 TransDiff 原文依据和可见性清点。
+
 研究问题是同一种测试时增强（TTA）在什么场景下能改善任务表现，以及增强视图的预测分歧能否定位原图错误。分开记录两个目标。**恢复原图模型输出**用原图分数或预测作为参照，**改善任务表现**用人工偏好、深度真值或语义标注作为参照。统一理论叙事与跨任务优先级见 [doc/TTA跨任务实验.md](doc/TTA跨任务实验.md) 与 [doc/TTA idea.md](doc/TTA%20idea.md)。
 
-最新完成的是 HPS v2.1 分差恢复。上一轮从 TransDiff 借用了「先校准各变换的分数偏移，再聚合候选分数的支持度」这一思路。实验用 256 对开发图校准，在 88 对独立提示词图上隐藏原图分差。四个 3% 平移视图的组合在各方法间完全匹配，每对枚举 70 种组合，统计以图对为单位。
+在此前的 HPS v2.1 平移分差恢复中，从 TransDiff 借用了「先校准各变换的分数偏移，再聚合候选分数的支持度」这一思路。实验用 256 对开发图校准，在 88 对独立提示词图上隐藏原图分差。四个 3% 平移视图的组合在各方法间完全匹配，每对枚举 70 种组合，统计以图对为单位。
 
 经验偏移相对匹配高斯的恢复 MAE 差为 **+0.0000133**，配对 95% 区间 **[−0.0000334, +0.0000594]**。网格步长减半后，微小的 MAE 差异反转。人工偏好严格选对率点估计为单次原图 **69.32%**、四视图原始均值 **68.20%**、经验偏移 **67.22%**。结果适用于普通平移和全局偏移校准，尚待检验的条件包括受损输入与按场景校准。[HPS 实验报告](P3/hps_margin_recovery/report.md) · [冻结协议](P3/hps_margin_recovery/protocol.md)
 
@@ -21,6 +27,7 @@
 
 ## Git 状态与复算
 
+- CUB 实验使用 `codex/part-margin-calibration`，包含冻结协议与五折离线结果。运行数据和模型存入 Git 忽略的 `runtime/`。
 - `codex/hps-margin-recovery` 分支（`5108913` 冻结协议、`4da0886` 代码/结果/报告）已快进合并入 `main`，`P3/hps_margin_recovery/` 现位于主分支。
 - 本轮归档的深度曝光（`P3/depth_exposure/`）、语义分割（`P3/segmentation_lighting/`）、`P3/score_gpu.py` 延迟导入修复、更新后的研究文档（`doc/`、`README.md`、`P3/README.md`）以及本文均已合入 `main`。
 - HPS 两份结果文件已通过重复运行的逐字节比对；深度汇总与留出决策、分割汇总均可通过归档数据在 CPU 上离线复算。原始归档及权重放在各自被 Git 忽略的 `runtime/` 目录。
@@ -31,6 +38,7 @@
 python -B P3/depth_exposure/run.py analyze
 python -B P3/segmentation_lighting/run.py analyze
 python -B P3/hps_margin_recovery/run.py --out P3/hps_margin_recovery/runtime/recompute
+python -B P3/part_margin_calibration/run.py --out P3/part_margin_calibration/runtime/recompute
 ```
 
 ## 待验证的问题
