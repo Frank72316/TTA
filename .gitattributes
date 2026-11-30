@@ -1,3 +1,5 @@
 # Frozen CSV files, scripts and manifests are verified by byte-level hashes.
 * -text
 *.pdf binary
+# Preserve the Windows pilot exports byte-for-byte, including their CRLF line endings.
+P3/segmentation_lighting/results/risk_pilot/* whitespace=trailing-space,space-before-tab,cr-at-eol

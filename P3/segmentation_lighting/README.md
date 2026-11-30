@@ -12,3 +12,15 @@ python -B P3/segmentation_lighting/run.py analyze
 ```
 
 离线复算使用 `results/confusions.json` 中的逐图混淆矩阵，无需模型和数据归档。逐图像素转移和原图错误统计保存在 `results/per_image.csv`。
+
+## 两视图错误定位先导
+
+这项先导固定原图预测作为误差目标。100 对低照/正常图分别运行 O、Flip 和 Gamma，按全图、真值边界和内部分层。每图按像素风险排序后取 AURC，再对图等权。低照固定两视图原类支持度的 AURC 为 0.16596，原图熵为 0.17447；95% 区间按图配对，房间独立性未知。[先导汇总](results/risk_pilot/summary.json) · [逐图结果](results/risk_pilot/per_image.csv) · [外部确认设计](../../doc/下一轮双轨实验细则.md)
+
+从仓库根目录执行下面的命令，可在 CPU 上用逐图表核对汇总中的全部指标和已登记配对区间。初次 AMD 推理和归档 CPU 推理的低照分歧像素计数相差 7，原始计数均保存在汇总中。
+
+```bash
+python -B P3/segmentation_lighting/replay_risk_pilot.py
+```
+
+重推脚本位于 [risk_pilot.py](risk_pilot.py)。在具有对应 PyTorch GPU 环境、模型与原始归档的机器上从仓库根目录运行，脚本会核实三个输入的哈希，新输出写入本实验的 runtime/risk_replay/。
