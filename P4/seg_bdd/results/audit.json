@@ -1,0 +1,311 @@
+{
+  "archive_provenance": {
+    "attributes": {
+      "archive_name": "bdd100k_det_20_labels_trainval.zip",
+      "bytes": 55446848,
+      "md5": "b86a3e1b7edbcad421b7dad2b3987c94",
+      "original_tar_member": "BDD100K/Detection 2020 Labels/bdd100k_det_20_labels_trainval.zip",
+      "sha256": "0629a0eb442a3311c852753d348a71bbf7637ff82e91595840551acf294651c3"
+    },
+    "labels": {
+      "archive_name": "bdd100k_sem_seg_labels_trainval.zip",
+      "bytes": 418487449,
+      "md5": "9a2968dde3345eeb689cffb1e26f9c78",
+      "original_tar_member": "BDD100K/Segmentation/bdd100k_sem_seg_labels_trainval.zip",
+      "sha256": "5279ddcf12c90b343668b5bbc01cfb39a92d2d337f32108c8ed2d363fa859d36"
+    },
+    "legacy_attributes": {
+      "archive_name": "bdd100k_labels_release.zip",
+      "bytes": 111500269,
+      "md5": "e21be3e7d6a07ee439faf61e769667e4",
+      "original_tar_member": "BDD100K/Labels/bdd100k_labels_release.zip",
+      "sha256": "761088213f6717909f80863fbecd90fa7e357eff4ca9a39b01994ddae947d03c"
+    },
+    "rgb": {
+      "archive_name": "bdd100k_images_10k.zip",
+      "bytes": 1104339758,
+      "md5": "08f26aecceda982568063d3d5873378e",
+      "original_tar_member": "BDD100K/10K Images/bdd100k_images_10k.zip",
+      "sha256": "11202cde5268a564ddb4beb8a60757b3063be40adbf80a17c2229217682e7df2"
+    }
+  },
+  "cluster_basis": [
+    "eight_hex_filename_prefix_proxy",
+    "exact_decoded_rgb_equality"
+  ],
+  "dataset": "BDD100K",
+  "exact_duplicate_rows": 1,
+  "inputs_sha256": "c26dd4d073ac452e40cc2c5acc3d852c04cc877022772291f5439af388dccfca",
+  "inventory_sha256": "96907afe2ddc52aba1fb0dd373b61bbeaf2112c6287b5508ccebcc41da5221a1",
+  "metadata_joint_counts": {
+    "train": [
+      {
+        "frames": 3574,
+        "source_weather": "",
+        "timeofday": ""
+      },
+      {
+        "frames": 132,
+        "source_weather": "clear",
+        "timeofday": "dawn/dusk"
+      },
+      {
+        "frames": 1,
+        "source_weather": "foggy",
+        "timeofday": "dawn/dusk"
+      },
+      {
+        "frames": 99,
+        "source_weather": "overcast",
+        "timeofday": "dawn/dusk"
+      },
+      {
+        "frames": 50,
+        "source_weather": "partly cloudy",
+        "timeofday": "dawn/dusk"
+      },
+      {
+        "frames": 30,
+        "source_weather": "rainy",
+        "timeofday": "dawn/dusk"
+      },
+      {
+        "frames": 35,
+        "source_weather": "snowy",
+        "timeofday": "dawn/dusk"
+      },
+      {
+        "frames": 32,
+        "source_weather": "undefined",
+        "timeofday": "dawn/dusk"
+      },
+      {
+        "frames": 954,
+        "source_weather": "clear",
+        "timeofday": "daytime"
+      },
+      {
+        "frames": 1,
+        "source_weather": "foggy",
+        "timeofday": "daytime"
+      },
+      {
+        "frames": 616,
+        "source_weather": "overcast",
+        "timeofday": "daytime"
+      },
+      {
+        "frames": 340,
+        "source_weather": "partly cloudy",
+        "timeofday": "daytime"
+      },
+      {
+        "frames": 210,
+        "source_weather": "rainy",
+        "timeofday": "daytime"
+      },
+      {
+        "frames": 228,
+        "source_weather": "snowy",
+        "timeofday": "daytime"
+      },
+      {
+        "frames": 553,
+        "source_weather": "undefined",
+        "timeofday": "daytime"
+      },
+      {
+        "frames": 111,
+        "source_weather": "clear",
+        "timeofday": "night"
+      },
+      {
+        "frames": 1,
+        "source_weather": "partly cloudy",
+        "timeofday": "night"
+      },
+      {
+        "frames": 12,
+        "source_weather": "rainy",
+        "timeofday": "night"
+      },
+      {
+        "frames": 11,
+        "source_weather": "snowy",
+        "timeofday": "night"
+      },
+      {
+        "frames": 2,
+        "source_weather": "undefined",
+        "timeofday": "night"
+      },
+      {
+        "frames": 1,
+        "source_weather": "rainy",
+        "timeofday": "undefined"
+      },
+      {
+        "frames": 7,
+        "source_weather": "undefined",
+        "timeofday": "undefined"
+      }
+    ],
+    "val": [
+      {
+        "frames": 1000,
+        "source_weather": "",
+        "timeofday": ""
+      }
+    ]
+  },
+  "metadata_sources_agree": true,
+  "official_split_crossing_clusters": [
+    "8082ea05",
+    "80985724",
+    "80c62ee8",
+    "80d30cb7",
+    "830c6cb2",
+    "840d9237",
+    "84c4f7f3",
+    "84cad8e7",
+    "84cb906a",
+    "87354346",
+    "893c1b9f",
+    "8a86a183",
+    "8ac5ec86",
+    "8b1b78f5",
+    "8dc160b2",
+    "8e0572f0",
+    "90ea4f91",
+    "9275c992",
+    "933d5fea",
+    "957e6dd4",
+    "96009a72",
+    "96da1b19",
+    "979d176c",
+    "9aeeef4a",
+    "9b0e122c",
+    "9b970e47",
+    "9f442f32",
+    "a085eb52",
+    "a0ea324c",
+    "a463a36f",
+    "a5242a75",
+    "a706da19",
+    "a92b522c",
+    "a9c77142",
+    "aa60b8fc"
+  ],
+  "official_split_crossing_identical_pixels": [],
+  "official_split_crossing_prefixes": [
+    "8082ea05",
+    "80985724",
+    "80c62ee8",
+    "80d30cb7",
+    "830c6cb2",
+    "840d9237",
+    "84c4f7f3",
+    "84cad8e7",
+    "84cb906a",
+    "87354346",
+    "893c1b9f",
+    "8a86a183",
+    "8ac5ec86",
+    "8b1b78f5",
+    "8dc160b2",
+    "8e0572f0",
+    "90ea4f91",
+    "9275c992",
+    "933d5fea",
+    "957e6dd4",
+    "96009a72",
+    "96da1b19",
+    "979d176c",
+    "9aeeef4a",
+    "9b0e122c",
+    "9b970e47",
+    "9f442f32",
+    "a085eb52",
+    "a0ea324c",
+    "a463a36f",
+    "a5242a75",
+    "a706da19",
+    "a92b522c",
+    "a9c77142",
+    "aa60b8fc"
+  ],
+  "official_split_inventory": {
+    "train": {
+      "attributes_matched": 3426,
+      "attributes_missing": 3574,
+      "clusters": 6100,
+      "frames": 7000,
+      "prefixes": 6100,
+      "selection_counts": {
+        "missing_frame_attributes": 3574,
+        "non_adverse": 2191,
+        "selected_train": 430,
+        "selected_val": 212,
+        "undefined_weather_or_time": 593
+      }
+    },
+    "val": {
+      "attributes_matched": 0,
+      "attributes_missing": 1000,
+      "clusters": 710,
+      "frames": 1000,
+      "prefixes": 710,
+      "selection_counts": {
+        "official_val_outside_custom_split": 1000
+      }
+    }
+  },
+  "original_tar": {
+    "archive_name": "BDD100K.tar.gz",
+    "bytes": 67667079388
+  },
+  "scope": "custom adverse prefix-cluster holdout within official semantic train",
+  "sequence_metadata": {
+    "train": {
+      "frameIndex": 7000,
+      "frameIndex_nonnull": 0,
+      "videoName": 7000,
+      "videoName_nonnull": 0
+    },
+    "val": {
+      "frameIndex": 1000,
+      "frameIndex_nonnull": 0,
+      "videoName": 1000,
+      "videoName_nonnull": 0
+    }
+  },
+  "split_allocation": "rank each cluster by SHA-256 of seed:dominant weather:cluster; take a rounded third per dominant weather, at least one",
+  "split_counts": {
+    "train": {
+      "clusters": 411,
+      "frames": 430,
+      "largest_cluster_fraction": 0.009302325581395349,
+      "largest_cluster_frames": 4,
+      "weather_frames": {
+        "fog": 1,
+        "night": 91,
+        "rain": 161,
+        "snow": 177
+      }
+    },
+    "val": {
+      "clusters": 207,
+      "frames": 212,
+      "largest_cluster_fraction": 0.009433962264150943,
+      "largest_cluster_frames": 2,
+      "weather_frames": {
+        "fog": 1,
+        "night": 46,
+        "rain": 79,
+        "snow": 86
+      }
+    }
+  },
+  "split_manifest_sha256": "0233db9d052c226701b4cabe5d7bf39879a57c75648aa480e44f9a3bc896afa4",
+  "split_seed": 20261130
+}

@@ -1,0 +1,21 @@
+{
+  "artifact_sha256": {
+    "curves.csv": "e44f8949c8411101cd86f4549cd7376d938c5d4379469d0f8288a7b841ca53ce",
+    "failures.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "frames.json": "1e6233ee304f9b7de06beb1f92b192c5ed48aa2566ff058c0aa720de6aea96d4",
+    "per_cluster.csv": "32e26e286d87c56867762a52d2dc63bf533dc39621f422c280471309e248c5c6",
+    "per_image.csv": "f8fb359383bd50fb27aff9b2f7e759d303ccc507a7178547a593a18a9a46b261",
+    "summary.json": "5fa64c2e11ff039703212f0909fb26f36a968e53141930f991c46614affa6683"
+  },
+  "cluster_rows": 31065,
+  "command": "python -B -m P4.seg_acdc.evaluate replay --out P4/seg_bdd/runtime/results",
+  "float_absolute_tolerance": 1e-08,
+  "float_relative_tolerance": 0,
+  "group_bytes": 736883274,
+  "group_checksum_ledger_sha256": "8a74b44c3b78b9446b2d6a0cd21efe2d8352d774e0606238cf5789c62364bd9f",
+  "groups": 212,
+  "image_risk_rows": 15870,
+  "integer_pixel_counts": "exact",
+  "replayed": true,
+  "strata": 25
+}

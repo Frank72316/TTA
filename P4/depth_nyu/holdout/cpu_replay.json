@@ -1,0 +1,21 @@
+{
+  "artifact_sha256": {
+    "curves.csv": "68bcef181ff56089af61bb588002d9b34d95a179d658e99d1312383e5339ab16",
+    "failures.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "frames.json": "65d2a2a0f6d0cb7451d4f32e205ea90622c09e63252f6b154c287663453dff29",
+    "per_cluster.csv": "db1b05ce117b7b08300536e3c9bf93cfe67b81347095d079248d143b201b67db",
+    "per_image.csv": "5bb5338a2817e99ac4940b9b5b010486a2d184a4b3a4160791578aac2aca47c5",
+    "summary.json": "3619b80ec4082f13ba9854d7c4e1e6d715029fef8e2afbc8721a7da28a590bf6"
+  },
+  "cluster_rows": 7056,
+  "command": "python -B -m P4.depth_nyu.evaluate replay --out P4/depth_nyu/runtime/results",
+  "float_absolute_tolerance": 1e-08,
+  "float_relative_tolerance": 0,
+  "group_bytes": 9299308000,
+  "group_checksum_ledger_sha256": "a8f959cf078b0ec3e6f17bdbc8770a7bb49da22f5f3137476a34119c7ea37699",
+  "groups": 218,
+  "image_risk_rows": 18312,
+  "integer_pixel_counts": "exact",
+  "replayed": true,
+  "strata": 12
+}

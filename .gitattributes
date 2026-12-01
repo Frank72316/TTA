@@ -3,3 +3,5 @@
 *.pdf binary
 # Preserve the Windows pilot exports byte-for-byte, including their CRLF line endings.
 P3/segmentation_lighting/results/risk_pilot/* whitespace=trailing-space,space-before-tab,cr-at-eol
+# Preserve hashed P4 artifacts, including CRLF from Windows evaluation.
+P4/** whitespace=trailing-space,space-before-tab,cr-at-eol

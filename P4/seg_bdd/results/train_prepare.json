@@ -1,0 +1,84 @@
+{
+  "identity": {
+    "dataset": "BDD100K",
+    "audit_sha256": "564035bf0419e07f129fc3a2a76abb3f174acf053567af06ef260d6eb8ab7414",
+    "manifest_sha256": "0233db9d052c226701b4cabe5d7bf39879a57c75648aa480e44f9a3bc896afa4",
+    "model": {
+      "repository": "nvidia/segformer-b5-finetuned-cityscapes-1024-1024",
+      "revision": "2c6f153e4c23c229e2fa2b188eb250607e030cd8",
+      "host": "https://huggingface.co",
+      "files": {
+        "config.json": "ae4f8cf860df088dc5565a45dd8b309b140bfc6a14ac51f403a4bc6b1e992b24",
+        "preprocessor_config.json": "697d92c83640ee381065f575ebdaef42d00d44483a827b92265026c0173dcbbf",
+        "pytorch_model.bin": "bdefc7b5bf4b548d347e6bcbe3ab1a0ff4370047211ae9e56c9e53dfb1f78033"
+      },
+      "mirrors": {
+        "modelscope": {
+          "host": "https://www.modelscope.cn/models",
+          "repository": "nv-community/segformer-b5-finetuned-cityscapes-1024-1024",
+          "revision": "70dcfadd3e3ade93dcee48cc5124754546c06c00"
+        }
+      }
+    },
+    "preprocess": {
+      "image_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "image_std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "rgb_scale": 255.0,
+      "gamma": 0.6,
+      "source_sha256": "798910418bece1fb095a686b2ed66e24d9562ee6cbc8e176a175af519160c37d",
+      "short_edge": 768,
+      "resize": "Pillow bilinear, preserve aspect ratio, positive half-up rounding",
+      "views": [
+        "O",
+        "F",
+        "G"
+      ],
+      "flip": "horizontal reversal of resized grid; reverse logits before native resize",
+      "gamma_order": "after resize and RGB scaling, before channel normalization",
+      "padding": "none; network whole frame",
+      "alignment": "bilinear logits directly to native grid, align_corners=False, then softmax",
+      "dtype": "float32",
+      "tf32": false,
+      "attention": "eager"
+    },
+    "smoke_sha256": "adcece5be14ffa5a2e161f0000cb1ad4f657e09509677d2a702a80730489d9c6",
+    "environment": {
+      "cuda": null,
+      "device": "cuda:0",
+      "device_name": "AMD Radeon RX 9060 XT",
+      "hip": "7.2.53211-158bd99533",
+      "numpy": "2.4.6",
+      "pillow": "12.3.0",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "python": "3.12.14",
+      "torch": "2.9.1+rocm7.2.1",
+      "torch_threads": 4,
+      "transformers": "4.46.0"
+    },
+    "evaluation_files_sha256": {
+      "P4/assessment.py": "15f08b75ca8ad30afc3bc1c1604f1245735bdc7f2f9efec93d353782377a6aa6",
+      "P4/baseline.py": "b24e74c9235aaaf9bc665ae533b7f39c91d4794663049401434d4e76096cde02",
+      "P4/risk.py": "dd9f2e973c849e933a8c18e4f7b30ba82e930ed88f90d8289ec0c24b2133fbfc",
+      "P4/seg_acdc/evaluate.py": "fdb5016f6b107c776ce85540dc6f8217ffdf6f6e572fe1cd75fff0efd058f49a",
+      "doc/下一轮双轨实验细则.md": "6d404a8bd18e0de814e0d8dc515e3a55514b0cfcd9af6dd1d562d0e1ea95b63f",
+      "P4/seg_bdd/protocol.md": "26749733687f7e0c8ce846a5da4df1c87b5256e13789051932e38f23c5249087"
+    }
+  },
+  "frames": 430,
+  "cache_hits": 0,
+  "new_network_calls": 1290,
+  "warmup_network_calls": 1,
+  "wall_seconds_new_frames": 1995.0914114000007,
+  "cache_and_input_io_seconds": 183.2655664999329,
+  "cache_bytes": 21806728040,
+  "failures": [],
+  "prediction_files_sha256": "6430da6680786de0e6577b7042f48d2966b4285a8f1c80910c0e82e3da999ab8"
+}

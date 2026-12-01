@@ -1,0 +1,57 @@
+{
+  "geometry_common_pixels": 36126720,
+  "original_tensor_comparisons": 128,
+  "original_tensor_hash_differences": [],
+  "original_tensor_hash_matches": 128,
+  "original_tensor_source": "P3/depth_translation_pairing/view_audit.csv",
+  "prediction_above_10_m": 273887,
+  "prediction_below_floor": 0,
+  "prediction_nonfinite": 0,
+  "processor_grids_hw": [
+    [
+      518,
+      686
+    ]
+  ],
+  "smoke_to_development_repeats": [
+    {
+      "frame": "nyu_0020",
+      "input_tensor_hash_identical": true,
+      "prediction_hash_identical": true,
+      "view": "original"
+    },
+    {
+      "frame": "nyu_0020",
+      "input_tensor_hash_identical": true,
+      "prediction_hash_identical": true,
+      "view": "flip"
+    },
+    {
+      "frame": "nyu_0020",
+      "input_tensor_hash_identical": true,
+      "prediction_hash_identical": true,
+      "view": "gamma"
+    },
+    {
+      "frame": "nyu_0034",
+      "input_tensor_hash_identical": true,
+      "prediction_hash_identical": true,
+      "view": "original"
+    },
+    {
+      "frame": "nyu_0034",
+      "input_tensor_hash_identical": true,
+      "prediction_hash_identical": true,
+      "view": "flip"
+    },
+    {
+      "frame": "nyu_0034",
+      "input_tensor_hash_identical": true,
+      "prediction_hash_identical": true,
+      "view": "gamma"
+    }
+  ],
+  "truth_outside_range_or_nonfinite": 0,
+  "truth_valid_pixels": 36126720,
+  "truth_zero": 0
+}

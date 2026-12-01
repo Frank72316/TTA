@@ -2,7 +2,7 @@
 
 这个项目围绕决策级测试时增强（TTA）机制，在图像偏好评分（HPS v2.1 / CLIP）、米制深度估计（Depth Anything V2 Metric）与低照度语义分割（LISU）等“从 RGB 估计额外信息”的视觉任务上，考察光度、几何与局部采样变换何时抵消误差、何时引入偏差，以及同一增强视图的预测分歧或校准偏移如何用于错误定位与输出恢复。
 
-**本轮主问题是翻转带来的第二次预测能否帮助找出原图错误。** 语义分割先在独立场景检验相对单图置信度的增益，并用同预算对照衡量分歧自身的贡献。米制深度检验同一问题在连续误差上是否成立。执行顺序、停止条件与交付物见[下一轮双轨实验细则](doc/下一轮双轨实验细则.md)。
+**P4 双轨方向已废弃，结果已归档。** 分割和米制深度的冻结主比较区间均跨零，已有证据和复算入口保留在 P4。[P4 结果归档](P4/README.md) · [历史双轨设计](doc/下一轮双轨实验细则.md)
 
 历史结果、冻结输入和离线复算命令见[研究交接](handoff.md)。P1/P2 交接报告第 5–7 页可查看真实候选的原图、扰动图与分数。[P1/P2 报告](tta_project_handoff/TTA阶段交接报告.pdf) · [重建说明](tta_project_handoff/README.md) · [P3 历史报告](tta_project_handoff/P3交接报告.md)
 
@@ -11,6 +11,7 @@
 | [P1 · 亮度与提示词](P1/README.md) | 在 64 对图上比较夜景提示词对调亮响应的影响，分解两张图共有和不同的变化，再用跨提示词重配检验同步性 | [单图分解](P1/decomposition/report.md) · [重配对照](P1/pairing/report.md) |
 | [P2 · 增强互补性与线索机制](P2/README.md) | 64 对发现与 256 对平移复验；400 对独立测试集检验第三视图边际价值；附配对符号、几何/压缩机制及 COCO 空间方位、CUB 细粒度部位控制实验（共 15 个子目录） | [64 对发现](P2/report.md) · [256 对复验](P2/translation/report.md) · [400 对测试集](P2/third_view_value/report.md) |
 | [P3 · 采样预算、深度机制与跨任务先导](P3/README.md) | 单张 L4 上比较 1、2、4、8 次推理的准确率与耗时，88 对留出提示词与 64 帧 NYU 深度复验；附 NYU/Middlebury 深度机制（13 个子目录，含模拟阴影深度），以及**多曝光深度、低照度分割错误定位与 HPS 校准分差恢复** 3 项新先导 | [P3 实验报告](P3/report.md) · [深度曝光](P3/depth_exposure/report.md) · [语义分割](P3/segmentation_lighting/report.md) · [HPS 分差恢复](P3/hps_margin_recovery/report.md) · [模拟阴影](P3/depth_shadow_cue/report.md) |
+| [P4 · 双轨错误定位归档](P4/README.md) | BDD100K 语义分割与 NYU 米制深度的冻结留出评测，研究方向已废弃 | [分割报告](P4/seg_bdd/report.md) · [深度报告](P4/depth_nyu/report.md) |
 
 各阶段的编号、设计假设及当时考虑过的跨任务扩展可在历史设计中查阅。[P1–P4 研究框架](doc/TTA%20idea.md) · [跨任务背景](doc/TTA跨任务实验.md)
 

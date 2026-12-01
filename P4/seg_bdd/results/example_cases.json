@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "role": "Largest gain",
+      "frame": "57671c58-6f118aeb",
+      "cluster": "57671c58",
+      "weather": "rain",
+      "gain_aurc": 0.05383363329382959,
+      "valid_pixels": 369585,
+      "original_errors": 145274,
+      "high_confidence_errors": 36531,
+      "high_confidence_errors_guaranteed_retained_by_both_at_70": 30189,
+      "metrics": {
+        "entropy": {
+          "aurc": 0.23607330708577387,
+          "risk70": 0.30981021220671795
+        },
+        "support_flip": {
+          "aurc": 0.18223967379194428,
+          "risk70": 0.22857639828379267
+        }
+      }
+    },
+    {
+      "role": "Median gain",
+      "frame": "bd1e4e5b-2a9ffc3f",
+      "cluster": "bd1e4e5b",
+      "weather": "night",
+      "gain_aurc": 0.000612750593214988,
+      "valid_pixels": 602980,
+      "original_errors": 55423,
+      "high_confidence_errors": 4171,
+      "high_confidence_errors_guaranteed_retained_by_both_at_70": 676,
+      "metrics": {
+        "entropy": {
+          "aurc": 0.011264280472656086,
+          "risk70": 0.0031107404652132506
+        },
+        "support_flip": {
+          "aurc": 0.010651529879441098,
+          "risk70": 0.005221684680373194
+        }
+      }
+    },
+    {
+      "role": "Smallest gain",
+      "frame": "7b47f738-08d66ead",
+      "cluster": "7b47f738",
+      "weather": "snow",
+      "gain_aurc": -0.048461799757880564,
+      "valid_pixels": 650899,
+      "original_errors": 452213,
+      "high_confidence_errors": 422983,
+      "high_confidence_errors_guaranteed_retained_by_both_at_70": 336340,
+      "metrics": {
+        "entropy": {
+          "aurc": 0.6738422938758543,
+          "risk70": 0.7524153370059039
+        },
+        "support_flip": {
+          "aurc": 0.7223040936337348,
+          "risk70": 0.7573041722450233
+        }
+      }
+    },
+    {
+      "role": "First held-out ID",
+      "frame": "0096bcca-c2027ec4",
+      "cluster": "0096bcca",
+      "weather": "night",
+      "gain_aurc": 0.0006995021947332979,
+      "valid_pixels": 332143,
+      "original_errors": 18611,
+      "high_confidence_errors": 418,
+      "high_confidence_errors_guaranteed_retained_by_both_at_70": 0,
+      "metrics": {
+        "entropy": {
+          "aurc": 0.00340604698884805,
+          "risk70": 0.0
+        },
+        "support_flip": {
+          "aurc": 0.0027065447941147522,
+          "risk70": 0.0
+        }
+      }
+    }
+  ],
+  "selection": "AURC gain order, ID tie-break, first val ID fixed"
+}

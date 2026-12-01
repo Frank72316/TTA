@@ -1,0 +1,293 @@
+{
+  "cpu_reference_forwards": 6,
+  "device_memory_bytes": 17095983104,
+  "environment": {
+    "archive_sha256": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+    "batch": 1,
+    "common_window_xyxy": [
+      26,
+      0,
+      614,
+      480
+    ],
+    "cuda": null,
+    "dependencies": {
+      "huggingface-hub": "0.36.2",
+      "safetensors": "0.8.0",
+      "scipy": "1.16.3"
+    },
+    "device": "cuda:0",
+    "device_name": "AMD Radeon RX 9060 XT",
+    "fingerprints": {
+      "infer.py": "140348999d4b286d8fa04e74e360cd7462f68b783d3e4a36c93c218eadd4a2c2",
+      "inputs.py": "a8ad7a78b7334737fc39157d01b6ebdc4c37818f66befaf1985f94c1f9c6f053",
+      "protocol.md": "45009fc84dcf6847f90123af578e2397a326f692fe58f8989cc70e237f1290cd",
+      "source_lock.json": "6b0f4489ab03c3489bc102b9c7e4700bad5b5ef31ad70e277aeb72a08b3d3c9a"
+    },
+    "flip": "preprocessed tensor and native depth horizontal reversal",
+    "gamma": 0.6,
+    "gamma_quantization": "round-to-nearest uint8 before processor",
+    "hip": "7.2.53211-158bd99533",
+    "manifest_sha256": "765a7b3661a9efadff8e58cc88468b87029b7bd8b2dcf3f73b644482978596aa",
+    "minimum_finite_depth_m": 1e-06,
+    "model": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+    "model_dtype": "float32",
+    "model_files": {
+      "config.json": "0b1d9fc591693d16b864249a9cfcf5264c8c00be999c1643fa1c64dc105d55f8",
+      "model.safetensors": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+      "preprocessor_config.json": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063"
+    },
+    "model_max_depth_m": 20,
+    "model_mode": "eval",
+    "native_shape": [
+      480,
+      640
+    ],
+    "numpy": "2.4.6",
+    "pillow": "12.3.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "DPTImageProcessor",
+    "python": "3.12.14",
+    "revision": "8078d68a9c75a972131914f6afd0c1723be0da7f",
+    "split_sha256": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "tf32": false,
+    "threads": 4,
+    "torch": "2.9.1+rocm7.2.1",
+    "transformers": "4.46.0"
+  },
+  "frames": [
+    {
+      "cpu_gpu_difference": {
+        "flip": {
+          "exact_pixels": 15492,
+          "max_abs_m": 2.5987625122070312e-05,
+          "mean_abs_m": 1.5225223436647532e-06,
+          "p99_abs_m": 6.198883056640625e-06
+        },
+        "gamma": {
+          "exact_pixels": 15934,
+          "max_abs_m": 3.62396240234375e-05,
+          "mean_abs_m": 1.5084595839723168e-06,
+          "p99_abs_m": 6.198883056640625e-06
+        },
+        "original": {
+          "exact_pixels": 18617,
+          "max_abs_m": 2.4318695068359375e-05,
+          "mean_abs_m": 1.258273395686463e-06,
+          "p99_abs_m": 4.76837158203125e-06
+        }
+      },
+      "frame": "nyu_0020",
+      "same_device_repeat": {
+        "flip": {
+          "exact_pixels": 282240,
+          "max_abs_m": 0.0,
+          "mean_abs_m": 0.0,
+          "p99_abs_m": 0.0
+        },
+        "gamma": {
+          "exact_pixels": 282240,
+          "max_abs_m": 0.0,
+          "mean_abs_m": 0.0,
+          "p99_abs_m": 0.0
+        },
+        "original": {
+          "exact_pixels": 282240,
+          "max_abs_m": 0.0,
+          "mean_abs_m": 0.0,
+          "p99_abs_m": 0.0
+        }
+      },
+      "valid_truth_pixels": 282240
+    },
+    {
+      "cpu_gpu_difference": {
+        "flip": {
+          "exact_pixels": 22430,
+          "max_abs_m": 1.621246337890625e-05,
+          "mean_abs_m": 1.7150484718162728e-06,
+          "p99_abs_m": 7.152557373046875e-06
+        },
+        "gamma": {
+          "exact_pixels": 14741,
+          "max_abs_m": 1.5735626220703125e-05,
+          "mean_abs_m": 2.275214291889381e-06,
+          "p99_abs_m": 7.62939453125e-06
+        },
+        "original": {
+          "exact_pixels": 20213,
+          "max_abs_m": 2.0742416381835938e-05,
+          "mean_abs_m": 1.9115005153106723e-06,
+          "p99_abs_m": 8.58306884765625e-06
+        }
+      },
+      "frame": "nyu_0034",
+      "same_device_repeat": {
+        "flip": {
+          "exact_pixels": 282240,
+          "max_abs_m": 0.0,
+          "mean_abs_m": 0.0,
+          "p99_abs_m": 0.0
+        },
+        "gamma": {
+          "exact_pixels": 282240,
+          "max_abs_m": 0.0,
+          "mean_abs_m": 0.0,
+          "p99_abs_m": 0.0
+        },
+        "original": {
+          "exact_pixels": 282240,
+          "max_abs_m": 0.0,
+          "mean_abs_m": 0.0,
+          "p99_abs_m": 0.0
+        }
+      },
+      "valid_truth_pixels": 282240
+    }
+  ],
+  "latencies": {
+    "all_three": {
+      "median_ms": 537.0857000016258,
+      "p90_ms": 539.4117000032566
+    },
+    "one_view": {
+      "median_ms": 186.45745000139868,
+      "p90_ms": 189.400050002223
+    },
+    "two_view_flip": {
+      "median_ms": 353.3977000024606,
+      "p90_ms": 355.5602600037673
+    },
+    "two_view_gamma": {
+      "median_ms": 370.14545000056387,
+      "p90_ms": 373.2514900017122
+    }
+  },
+  "peak_allocated_bytes": 410291200,
+  "peak_reserved_bytes": 482344960,
+  "primary_device_forwards": 13,
+  "signature": "31277f323c07d50920e369574f2a29f30a25fc055edb0cf4fb87750e2d02d1e1",
+  "stage": "smoke",
+  "timings": [
+    {
+      "above_10_m": 0,
+      "below_minimum": 0,
+      "end_to_end_ms": 190.13570000242908,
+      "forward_calls": 1,
+      "frame": "nyu_0020",
+      "gradient_energy": 0.006167749902086638,
+      "input_height": 518,
+      "input_sha256": "72cad1258018c52fb24acffdae6af88076322503533d86bd2fb503c4ce714ece",
+      "input_width": 686,
+      "mean_luma": 0.45853429060968137,
+      "mean_rgb_range": 0.12321101409313727,
+      "model_height": 518,
+      "model_to_native_ms": 175.96039999989443,
+      "model_width": 686,
+      "nonfinite": 0,
+      "prediction_sha256": "2ed316e3998f89ebadc40f0d1985fd5d2e73053d136d511c41f35534fd13c03b",
+      "view": "original",
+      "window_fraction": 0.91875
+    },
+    {
+      "above_10_m": 0,
+      "below_minimum": 0,
+      "end_to_end_ms": 165.96520000166493,
+      "forward_calls": 1,
+      "frame": "nyu_0020",
+      "gradient_energy": 0.006167749902086638,
+      "input_height": 518,
+      "input_sha256": "0d54f0ca05718f5e1750b6567eac787bcc406573a4c0ab57a611f541142a3c01",
+      "input_width": 686,
+      "mean_luma": 0.45853429060968137,
+      "mean_rgb_range": 0.12321101409313727,
+      "model_height": 518,
+      "model_to_native_ms": 164.1310999984853,
+      "model_width": 686,
+      "nonfinite": 0,
+      "prediction_sha256": "628afbb89b98271a705b13eef82e676b551a249807560580131e0eb77ac3a6fc",
+      "view": "flip",
+      "window_fraction": 0.91875
+    },
+    {
+      "above_10_m": 0,
+      "below_minimum": 0,
+      "end_to_end_ms": 183.89229999957024,
+      "forward_calls": 1,
+      "frame": "nyu_0020",
+      "gradient_energy": 0.0045381830036416,
+      "input_height": 518,
+      "input_sha256": "ef1c04b3772d1dfdb1af07aa0ec9bae757f23de61bd51bf72072718a769da772",
+      "input_width": 686,
+      "mean_luma": 0.5944020955831292,
+      "mean_rgb_range": 0.12688092320261438,
+      "model_height": 518,
+      "model_to_native_ms": 169.3182999988494,
+      "model_width": 686,
+      "nonfinite": 0,
+      "prediction_sha256": "f75db679eb0483ba43f69726c8147cc1b0304d3591f6b2b0b94fec9e54fec66b",
+      "view": "gamma",
+      "window_fraction": 0.91875
+    },
+    {
+      "above_10_m": 0,
+      "below_minimum": 0,
+      "end_to_end_ms": 182.7792000003683,
+      "forward_calls": 1,
+      "frame": "nyu_0034",
+      "gradient_energy": 0.004568250188034296,
+      "input_height": 518,
+      "input_sha256": "b76773be8a28f8f73f69b0a2171d6082a6675e9e21e8ecfc022b3f98ee6f334f",
+      "input_width": 686,
+      "mean_luma": 0.47344388225592315,
+      "mean_rgb_range": 0.14550790185866014,
+      "model_height": 518,
+      "model_to_native_ms": 170.56740000043646,
+      "model_width": 686,
+      "nonfinite": 0,
+      "prediction_sha256": "5624fa745f665dc283435bf249aac3678a908a1d71698dee61a75b4363ed02a5",
+      "view": "original",
+      "window_fraction": 0.91875
+    },
+    {
+      "above_10_m": 0,
+      "below_minimum": 0,
+      "end_to_end_ms": 167.91530000045896,
+      "forward_calls": 1,
+      "frame": "nyu_0034",
+      "gradient_energy": 0.004568250188034296,
+      "input_height": 518,
+      "input_sha256": "0aa5cd0dc9029727a64e4bd0fae86e59ddd33d38c7a1f4eda4c63b0ba7707da9",
+      "input_width": 686,
+      "mean_luma": 0.47344388225592315,
+      "mean_rgb_range": 0.14550790185866014,
+      "model_height": 518,
+      "model_to_native_ms": 167.5775000003341,
+      "model_width": 686,
+      "nonfinite": 0,
+      "prediction_sha256": "6e8fa1983413a53d957e860789b0091359fd619ee529d21175337b0264b62469",
+      "view": "flip",
+      "window_fraction": 0.91875
+    },
+    {
+      "above_10_m": 0,
+      "below_minimum": 0,
+      "end_to_end_ms": 183.48369999876013,
+      "forward_calls": 1,
+      "frame": "nyu_0034",
+      "gradient_energy": 0.0034536408476345893,
+      "input_height": 518,
+      "input_sha256": "f6b401b2d7c3698700393100c6ad44f1e9a3ed730ba349dc18450b631711c374",
+      "input_width": 686,
+      "mean_luma": 0.5952795909237132,
+      "mean_rgb_range": 0.15003464562908495,
+      "model_height": 518,
+      "model_to_native_ms": 167.85209999943618,
+      "model_width": 686,
+      "nonfinite": 0,
+      "prediction_sha256": "f1aa9a75836487cda0f0037b0082002d41138d7f713542c18c799dcccf7d00f4",
+      "view": "gamma",
+      "window_fraction": 0.91875
+    }
+  ]
+}

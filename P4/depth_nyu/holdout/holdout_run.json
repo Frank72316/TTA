@@ -1,0 +1,37 @@
+{
+  "cache_and_image_io_seconds": 7.802016999998159,
+  "cache_bytes": 1233292180,
+  "cache_hit_views": 0,
+  "device_memory_bytes": 17095983104,
+  "frames": 218,
+  "latencies": {
+    "all_three": {
+      "median_ms": 536.9963999983156,
+      "p90_ms": 541.2368400022388
+    },
+    "one_view": {
+      "median_ms": 184.68299999949522,
+      "p90_ms": 186.31937999998627
+    },
+    "two_view_flip": {
+      "median_ms": 352.98970000076224,
+      "p90_ms": 356.0379200025636
+    },
+    "two_view_gamma": {
+      "median_ms": 368.3539999965433,
+      "p90_ms": 371.75689000250713
+    }
+  },
+  "logical_views": 654,
+  "new_forwards": 654,
+  "peak_allocated_bytes": 410291200,
+  "peak_reserved_bytes": 482344960,
+  "prediction_failures": [],
+  "prediction_files_sha256": "96a29b5fc23adfb5c1968d54d2a402bc62d1f03256a426282b5d634763bcf8ff",
+  "review_lock_sha256": "766ae23ff1dacd6a576e742b34de3d3e545a0aa2b6678a29e6fb03dc7c4e3e46",
+  "signature": "31277f323c07d50920e369574f2a29f30a25fc055edb0cf4fb87750e2d02d1e1",
+  "split": "holdout",
+  "view_audit_sha256": "73d77ee331a4e1faa53c4037ff62a4fe84548cdaf5511d146e4fd42f168633a1",
+  "wall_seconds": 148.06622219999917,
+  "warmup_forwards": 1
+}

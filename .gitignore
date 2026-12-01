@@ -8,3 +8,6 @@ __pycache__/
 **/runtime/
 .DS_Store
 Thumbs.db
+/OpenDataLab___BDD100K/
+/P4/seg_bdd/figures/error_localization.png
+/P4/depth_nyu/figures/error_localization.png

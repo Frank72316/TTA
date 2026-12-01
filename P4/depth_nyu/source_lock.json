@@ -1,0 +1,22 @@
+{
+  "model": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+  "revision": "8078d68a9c75a972131914f6afd0c1723be0da7f",
+  "model_files": {
+    "config.json": "0b1d9fc591693d16b864249a9cfcf5264c8c00be999c1643fa1c64dc105d55f8",
+    "model.safetensors": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+    "preprocessor_config.json": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063"
+  },
+  "archive_url": "https://github.com/ultralytics/assets/releases/download/v0.0.0/nyu-depth-png.zip",
+  "archive_sha256": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "split_url": "https://horatio.cs.nyu.edu/mit/silberman/indoor_seg_sup/splits.mat",
+  "split_sha256": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+  "scene_source": "https://horatio.cs.nyu.edu/mit/silberman/nyu_depth_v2/nyu_depth_v2_labeled.mat#scenes",
+  "development_manifest": "P3/depth_adaptive_budget/frames.csv",
+  "holdout_manifest": "P3/depth_pairing_scene_holdout/frames.csv",
+  "official_scene_manifest": "P3/depth_pairing_scene_holdout/official_test_scenes.csv",
+  "source_files": {
+    "P3/depth_adaptive_budget/frames.csv": "c42dba48b09730f87f4081f6d039492f7c432154a3b7f397b4620df997eddc94",
+    "P3/depth_pairing_scene_holdout/frames.csv": "9f6ef82bfe7e771ef1acc4ab1ea6a0a6e0a4e72ed8d28ee36f094d1c9235f773",
+    "P3/depth_pairing_scene_holdout/official_test_scenes.csv": "ea1a728df4c6a24de1f03026837f1bf440d9c607f760c42383d4bcd79fc2ff10"
+  }
+}

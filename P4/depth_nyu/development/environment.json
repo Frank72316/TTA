@@ -1,0 +1,54 @@
+{
+  "archive_sha256": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "batch": 1,
+  "common_window_xyxy": [
+    26,
+    0,
+    614,
+    480
+  ],
+  "cuda": null,
+  "dependencies": {
+    "huggingface-hub": "0.36.2",
+    "safetensors": "0.8.0",
+    "scipy": "1.16.3"
+  },
+  "device": "cuda:0",
+  "device_name": "AMD Radeon RX 9060 XT",
+  "fingerprints": {
+    "infer.py": "140348999d4b286d8fa04e74e360cd7462f68b783d3e4a36c93c218eadd4a2c2",
+    "inputs.py": "a8ad7a78b7334737fc39157d01b6ebdc4c37818f66befaf1985f94c1f9c6f053",
+    "protocol.md": "45009fc84dcf6847f90123af578e2397a326f692fe58f8989cc70e237f1290cd",
+    "source_lock.json": "6b0f4489ab03c3489bc102b9c7e4700bad5b5ef31ad70e277aeb72a08b3d3c9a"
+  },
+  "flip": "preprocessed tensor and native depth horizontal reversal",
+  "gamma": 0.6,
+  "gamma_quantization": "round-to-nearest uint8 before processor",
+  "hip": "7.2.53211-158bd99533",
+  "manifest_sha256": "765a7b3661a9efadff8e58cc88468b87029b7bd8b2dcf3f73b644482978596aa",
+  "minimum_finite_depth_m": 1e-06,
+  "model": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+  "model_dtype": "float32",
+  "model_files": {
+    "config.json": "0b1d9fc591693d16b864249a9cfcf5264c8c00be999c1643fa1c64dc105d55f8",
+    "model.safetensors": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+    "preprocessor_config.json": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063"
+  },
+  "model_max_depth_m": 20,
+  "model_mode": "eval",
+  "native_shape": [
+    480,
+    640
+  ],
+  "numpy": "2.4.6",
+  "pillow": "12.3.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "DPTImageProcessor",
+  "python": "3.12.14",
+  "revision": "8078d68a9c75a972131914f6afd0c1723be0da7f",
+  "split_sha256": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+  "tf32": false,
+  "threads": 4,
+  "torch": "2.9.1+rocm7.2.1",
+  "transformers": "4.46.0"
+}

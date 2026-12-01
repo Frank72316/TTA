@@ -1,0 +1,338 @@
+{
+  "attempts": [
+    {
+      "short_edge": 768,
+      "status": "passed"
+    }
+  ],
+  "cpu_gpu": {
+    "F": {
+      "argmax_different_pixels": 1,
+      "max_probability_abs_delta": 6.079673767089844e-06,
+      "run": {
+        "alignment_seconds": 0.016020000002754387,
+        "forward_seconds": 19.91324859999804,
+        "logit_height": 192,
+        "logit_width": 342,
+        "native_height": 720,
+        "native_width": 1280,
+        "network_calls": 1,
+        "padding_tblr": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_bytes": null,
+        "prepare_seconds": 0.021120699999300996,
+        "resize_seconds": 0.0,
+        "resized_height": 768,
+        "resized_width": 1365,
+        "wall_seconds": 19.950389300000097
+      }
+    },
+    "G": {
+      "argmax_different_pixels": 1,
+      "max_probability_abs_delta": 6.318092346191406e-06,
+      "run": {
+        "alignment_seconds": 0.024773699999059318,
+        "forward_seconds": 21.989359800001694,
+        "logit_height": 192,
+        "logit_width": 342,
+        "native_height": 720,
+        "native_width": 1280,
+        "network_calls": 1,
+        "padding_tblr": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_bytes": null,
+        "prepare_seconds": 0.03371829999741749,
+        "resize_seconds": 0.0,
+        "resized_height": 768,
+        "resized_width": 1365,
+        "wall_seconds": 22.04785179999817
+      }
+    },
+    "O": {
+      "argmax_different_pixels": 1,
+      "max_probability_abs_delta": 6.377696990966797e-06,
+      "run": {
+        "alignment_seconds": 0.017116600000008475,
+        "forward_seconds": 19.82235149999906,
+        "logit_height": 192,
+        "logit_width": 342,
+        "native_height": 720,
+        "native_width": 1280,
+        "network_calls": 1,
+        "padding_tblr": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_bytes": null,
+        "prepare_seconds": 0.016235899998719105,
+        "resize_seconds": 0.00788000000102329,
+        "resized_height": 768,
+        "resized_width": 1365,
+        "wall_seconds": 19.86358399999881
+      }
+    }
+  },
+  "dataset": "bdd100k",
+  "environment": {
+    "cuda": null,
+    "device": "cuda:0",
+    "device_name": "AMD Radeon RX 9060 XT",
+    "hip": "7.2.53211-158bd99533",
+    "numpy": "2.4.6",
+    "pillow": "12.3.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14",
+    "torch": "2.9.1+rocm7.2.1",
+    "torch_threads": 4,
+    "transformers": "4.46.0"
+  },
+  "geometry_smoke": "passed",
+  "inference_latency": {
+    "O": {
+      "median_seconds": 1.196856899998238,
+      "network_calls_per_frame": 1,
+      "p90_seconds": 1.1968732999979692,
+      "peak_bytes": 2280217088,
+      "warm_runs": 2
+    },
+    "OF": {
+      "median_seconds": 2.4043535999971937,
+      "network_calls_per_frame": 2,
+      "p90_seconds": 2.4345839199962938,
+      "peak_bytes": 2280217088,
+      "warm_runs": 2
+    },
+    "OG": {
+      "median_seconds": 2.4042541999988316,
+      "network_calls_per_frame": 2,
+      "p90_seconds": 2.406419479999022,
+      "peak_bytes": 2280217088,
+      "warm_runs": 2
+    }
+  },
+  "input_id": "synthetic-720x1280",
+  "input_sha256": "ca49c4d5ce03607a8b620758385cb7921033ae9e2f9d024945e4d4ee948cb76d",
+  "manifest_sha256": null,
+  "model": {
+    "files": {
+      "config.json": "ae4f8cf860df088dc5565a45dd8b309b140bfc6a14ac51f403a4bc6b1e992b24",
+      "preprocessor_config.json": "697d92c83640ee381065f575ebdaef42d00d44483a827b92265026c0173dcbbf",
+      "pytorch_model.bin": "bdefc7b5bf4b548d347e6bcbe3ab1a0ff4370047211ae9e56c9e53dfb1f78033"
+    },
+    "host": "https://huggingface.co",
+    "mirrors": {
+      "modelscope": {
+        "host": "https://www.modelscope.cn/models",
+        "repository": "nv-community/segformer-b5-finetuned-cityscapes-1024-1024",
+        "revision": "70dcfadd3e3ade93dcee48cc5124754546c06c00"
+      }
+    },
+    "repository": "nvidia/segformer-b5-finetuned-cityscapes-1024-1024",
+    "revision": "2c6f153e4c23c229e2fa2b188eb250607e030cd8"
+  },
+  "preprocess": {
+    "alignment": "bilinear logits directly to native grid, align_corners=False, then softmax",
+    "attention": "eager",
+    "dtype": "float32",
+    "flip": "horizontal reversal of resized grid; reverse logits before native resize",
+    "gamma": 0.6,
+    "gamma_order": "after resize and RGB scaling, before channel normalization",
+    "image_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "image_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "padding": "none; network whole frame",
+    "resize": "Pillow bilinear, preserve aspect ratio, positive half-up rounding",
+    "rgb_scale": 255.0,
+    "short_edge": 768,
+    "source_sha256": "798910418bece1fb095a686b2ed66e24d9562ee6cbc8e176a175af519160c37d",
+    "tf32": false,
+    "views": [
+      "O",
+      "F",
+      "G"
+    ]
+  },
+  "recorded_views": {
+    "F": {
+      "alignment_seconds": 0.06463040000016917,
+      "forward_seconds": 1.1573580999975093,
+      "logit_height": 192,
+      "logit_width": 342,
+      "native_height": 720,
+      "native_width": 1280,
+      "network_calls": 1,
+      "padding_tblr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_bytes": 2280217088,
+      "prepare_seconds": 0.02327560000048834,
+      "resize_seconds": 0.0,
+      "resized_height": 768,
+      "resized_width": 1365,
+      "wall_seconds": 1.2452640999981668
+    },
+    "G": {
+      "alignment_seconds": 0.01310630000079982,
+      "forward_seconds": 1.1603184000014153,
+      "logit_height": 192,
+      "logit_width": 342,
+      "native_height": 720,
+      "native_width": 1280,
+      "network_calls": 1,
+      "padding_tblr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_bytes": 2280217088,
+      "prepare_seconds": 0.036658699998952216,
+      "resize_seconds": 0.0,
+      "resized_height": 768,
+      "resized_width": 1365,
+      "wall_seconds": 1.2100834000011673
+    },
+    "O": {
+      "alignment_seconds": 0.014041999998880783,
+      "forward_seconds": 1.1560762000008253,
+      "logit_height": 192,
+      "logit_width": 342,
+      "native_height": 720,
+      "native_width": 1280,
+      "network_calls": 1,
+      "padding_tblr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_bytes": 2280217088,
+      "prepare_seconds": 0.018665799998416333,
+      "resize_seconds": 0.008093399999779649,
+      "resized_height": 768,
+      "resized_width": 1365,
+      "wall_seconds": 1.196877399997902
+    }
+  },
+  "same_device_repeat": {
+    "F": {
+      "argmax_different_pixels": 0,
+      "max_probability_abs_delta": 0.0,
+      "run": {
+        "alignment_seconds": 0.014235400001780363,
+        "forward_seconds": 1.1332175999996252,
+        "logit_height": 192,
+        "logit_width": 342,
+        "native_height": 720,
+        "native_width": 1280,
+        "network_calls": 1,
+        "padding_tblr": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_bytes": 2280217088,
+        "prepare_seconds": 0.0222762999983388,
+        "resize_seconds": 0.0,
+        "resized_height": 768,
+        "resized_width": 1365,
+        "wall_seconds": 1.1697292999997444
+      }
+    },
+    "G": {
+      "argmax_different_pixels": 0,
+      "max_probability_abs_delta": 0.0,
+      "run": {
+        "alignment_seconds": 0.01351779999822611,
+        "forward_seconds": 1.154528900002333,
+        "logit_height": 192,
+        "logit_width": 342,
+        "native_height": 720,
+        "native_width": 1280,
+        "network_calls": 1,
+        "padding_tblr": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_bytes": 2280217088,
+        "prepare_seconds": 0.03666449999946053,
+        "resize_seconds": 0.0,
+        "resized_height": 768,
+        "resized_width": 1365,
+        "wall_seconds": 1.2047112000000197
+      }
+    },
+    "O": {
+      "argmax_different_pixels": 0,
+      "max_probability_abs_delta": 0.0,
+      "run": {
+        "alignment_seconds": 0.012045200001011835,
+        "forward_seconds": 1.1578429000001051,
+        "logit_height": 192,
+        "logit_width": 342,
+        "native_height": 720,
+        "native_width": 1280,
+        "network_calls": 1,
+        "padding_tblr": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_bytes": 2280217088,
+        "prepare_seconds": 0.018696999999519903,
+        "resize_seconds": 0.008251299997937167,
+        "resized_height": 768,
+        "resized_width": 1365,
+        "wall_seconds": 1.196836399998574
+      }
+    }
+  },
+  "scope": "synthetic",
+  "warmup": [
+    {
+      "alignment_seconds": 0.011850999999296619,
+      "forward_seconds": 35.25146700000187,
+      "logit_height": 192,
+      "logit_width": 342,
+      "native_height": 720,
+      "native_width": 1280,
+      "network_calls": 1,
+      "padding_tblr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_bytes": 2281232896,
+      "prepare_seconds": 0.020700400000350783,
+      "resize_seconds": 0.009405300002981676,
+      "resized_height": 768,
+      "resized_width": 1365,
+      "wall_seconds": 35.293423700004496
+    }
+  ]
+}
