@@ -1,10 +1,12 @@
 # TTA 研究交接
 
-2026-11-30 · 当前实验入口与已完成阶段的复算索引。
+2026-12-01 · 当前实验入口与已完成阶段的复算索引。
 
 ## 当前实验
 
 后续代理按双轨细则推进。第一问是在独立驾驶场景中，第二次翻转推理能否改善原分割输出的风险排序。第二问是这一增量能否在米制深度任务上复现。文中列有各自的基线、比较单位和继续条件。[下一轮双轨实验细则](doc/下一轮双轨实验细则.md) · [交接用 PDF](doc/下一轮双轨实验细则.pdf)
+
+下一轮细则中的 P4 指阶段目录（`P4/seg_acdc/`、`P4/depth_nyu/`）；历史框架中的“P4 聚合空间”问题并入深度轨的正向聚合副实验，不再单列阶段。
 
 ## 历史验收与设计归档
 
@@ -28,6 +30,7 @@
 | --- | --- |
 | Middlebury 单目米制深度 | 27 个布景、17 个场景簇，同一视角固定照明改变曝光时长。短曝光减参考曝光的 TTA 收益差为 +0.01418 m²，95% 区间跨零，去掉贡献最大的布景后接近零。按整图亮度关闭 TTA 节省推理，留出误差点估计高于全开启和全关闭。[深度报告](P3/depth_exposure/report.md) |
 | LLRGBD-real 语义分割 | LISU 在 100 对低照度和正常照度图上，翻转的 mIoU 增益分别为 +0.42 和 +0.78 个百分点，Gamma 提亮分别为 −3.22 和 −4.24。低照度图中，翻转分歧处的原图错误率为 57.7%，一致处为 20.9%。该验证集也用于作者选择权重，公开归档缺少房间 ID。[分割报告](P3/segmentation_lighting/report.md) |
+| NYU 模拟阴影深度 | 95 个开发场景、3,935 个近等深点位。固定几何、互换明暗条带后，预测落差平均改变 22.43 mm（同亮度均匀调暗对照 1.25 mm）；Gamma TTA 在条带下的额外收益为 −0.395 mm（95% 区间 [−0.790, +0.022]），未支持“提亮主要通过消除阴影假落差改善深度”的解释。[阴影报告](P3/depth_shadow_cue/report.md) · [协议](P3/depth_shadow_cue/protocol.md) |
 
 LLRGBD-real 的配对文件已核验，发布的 8 位深度图尚缺可核实的米制比例。Skoltech3D 已核验一个视角的多灯光图和对齐的结构光参考深度。[数据核验记录](P3/depth_exposure/report.md#独立光照数据的接入核验)
 
@@ -35,8 +38,9 @@ LLRGBD-real 的配对文件已核验，发布的 8 位深度图尚缺可核实�
 
 - CUB 实验使用 `codex/part-margin-calibration`，包含五折离线结果、AMD 先导验收、全量评分和物种留出确认。原始 JPEG、模型与依赖存入 Git 忽略的 `runtime/`。
 - `codex/hps-margin-recovery` 分支（`5108913` 冻结协议、`4da0886` 代码/结果/报告）已快进合并入 `main`，`P3/hps_margin_recovery/` 现位于主分支。
-- 本轮归档的深度曝光（`P3/depth_exposure/`）、语义分割（`P3/segmentation_lighting/`）、`P3/score_gpu.py` 延迟导入修复、更新后的研究文档（`doc/`、`README.md`、`P3/README.md`）以及本文均已合入 `main`。
-- HPS 两份结果文件已通过重复运行的逐字节比对；深度汇总与留出决策、分割汇总均可通过归档数据在 CPU 上离线复算。原始归档及权重放在各自被 Git 忽略的 `runtime/` 目录。
+- 本轮归档的深度曝光（`P3/depth_exposure/`）、语义分割（`P3/segmentation_lighting/`）、模拟阴影深度（`P3/depth_shadow_cue/`）、`P3/score_gpu.py` 延迟导入修复、更新后的研究文档（`doc/`、`README.md`、`P3/README.md`）以及本文均已合入 `main`。
+- 模拟阴影实验由 `d54b4c5` 合入；95 个场景、760 次前向在 Asus RTX 4090 上完成，逐点结果与场景级区间已归档。原始预测缓存留在 `/home/data/users/shenc/tta_shadow_cue_v1/`。
+- HPS 两份结果文件已通过重复运行的逐字节比对；深度汇总与留出决策、分割汇总、模拟阴影逐点表均可通过归档数据在 CPU 上离线复算。原始归档及权重放在各自被 Git 忽略的 `runtime/` 目录。
 
 从主仓库根目录执行以下离线复算命令：
 
@@ -46,4 +50,5 @@ python -B P3/segmentation_lighting/run.py analyze
 python -B P3/hps_margin_recovery/run.py --out P3/hps_margin_recovery/runtime/recompute
 python -B P3/part_margin_calibration/run.py --out P3/part_margin_calibration/runtime/recompute
 python -B P3/part_margin_calibration/compare_views.py --input P3/part_margin_calibration/results/gpu_full --out P3/part_margin_calibration/runtime/same_part_recompute
+python -B P3/depth_shadow_cue/verify.py  # 会重画 P3/depth_shadow_cue/intervals.png
 ```

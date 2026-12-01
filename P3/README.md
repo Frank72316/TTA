@@ -4,6 +4,7 @@
 - **CUB 部位条件分差恢复**。归档异质三窗按物种五折留出，并在 RX 9060 XT 上对比同部位三窗。异质三窗原始均值的恢复 MAE 最低，同部位窗的属性准确率差区间跨零。[实验报告](part_margin_calibration/report.md) · [复算入口](part_margin_calibration/README.md)
 - **HPS 分差恢复（TransDiff 校准反推边界）**：用四个 3% 平移视图恢复隐藏的原图 HPS 分差，固定 70 组视图组合比较原始均值、偏差校正、高斯与经验偏移。[分差恢复报告](hps_margin_recovery/report.md) · [冻结协议](hps_margin_recovery/protocol.md)
 - **同场景多曝光米制深度**：在 Middlebury 27 布景 / 17 场景簇上比较短曝光与参考曝光下的平移 TTA，并在留出场景检验亮度阈值启停规则。[同场景曝光报告](depth_exposure/report.md) · [协议](depth_exposure/protocol.md)
+- **模拟阴影与局部深度落差**：在 NYU 95 个开发场景上固定几何、加入明暗条带，比较单视图与 Gamma TTA；未支持“提亮主要通过消除阴影假落差改善深度”的解释。[阴影报告](depth_shadow_cue/report.md) · [协议](depth_shadow_cue/protocol.md)
 - **低照度与正常照度语义分割**：在 LLRGBD-real 100 对图上评估翻转与 Gamma 提亮 TTA，并用增强前后的预测分歧定位原图错误。[语义分割报告](segmentation_lighting/report.md) · [跨任务实验与理论路线](../doc/TTA跨任务实验.md)
 
 **状态：完成。** 已在单张 NVIDIA L4 上完成预算、幅度、留出策略、第二评分器和米制深度复验。原始评分、计时、深度误差矩与校验和均已归档，现有结果可在 CPU 上复算。[实验报告](report.md) · [预算曲线](results/budget_curves.png) · [冻结协议](protocol.md)
@@ -100,7 +101,7 @@ python -B P3/depth.py --out P3/runtime/depth/results
 
 ## 深度采样、配对与遮挡边界子实验（`depth_*`）
 
-在完成单卡预算主实验后，`P3/` 在多卡环境（RTX 4090）上进一步围绕 NYU Depth V2 与 Middlebury 立体遮挡数据集开展了 12 项深度机制实验，分为两条证据链（注：这批实验仍在线性米制深度空间算术聚合，尚未开展 P4 跨聚合空间对照；部分脚本复跑像素级校验需访问生成该批缓存的服务器目录，汇总与逐场 CSV 已全部归档入库）：
+在完成单卡预算主实验后，`P3/` 在多卡环境（RTX 4090）上进一步围绕 NYU Depth V2 与 Middlebury 立体遮挡数据集开展了 13 项深度机制实验，分为三组（注：这批实验仍在线性米制深度空间算术聚合，尚未开展跨聚合空间对照；该问题现并入双轨深度轨的正向聚合副实验。部分脚本复跑像素级校验需访问生成该批缓存的服务器目录，汇总与逐场 CSV 已全部归档入库）：
 
 ### 1. NYU Depth V2 自适应调度、正反向平移配对与网格相位
 | 子目录 | 样本与划分 | 核心问题与主要结论 | 入口 |
@@ -121,3 +122,9 @@ python -B P3/depth.py --out P3/runtime/depth/results
 | [depth_jump_conditional_assignment](depth_jump_conditional_assignment/README.md) | 50 场（495 档） | 控制扫描轴向与基线落差五分位后的档内置换：剩余局部位置对应收益在 2014 为 +13.61 mm、2005/06 为 +3.50 mm `[+0.33, +7.34]` | [报告](depth_jump_conditional_assignment/report.md) · [协议](depth_jump_conditional_assignment/protocol.md) |
 | [depth_jump_detail_intervention](depth_jump_detail_intervention/README.md) | 50 场核心低通干预 | 原生高频核心（H）对比低通核心（L）：位置收益差 `ΔP` 两批均跨零（证伪高频细节假说）；2005/06 上低通落差 MAE 反低 54.18 mm | [报告](depth_jump_detail_intervention/report.md) · [协议](depth_jump_detail_intervention/protocol.md) |
 | [depth_jump_value_rank](depth_jump_value_rank/README.md) | 50 场分位重配归因 | 数值平移 vs 边界排序分解：2005/06 上低通 54.18 mm 优势的 91.9%（+49.78 mm）仅来自每档均值平移，排序贡献跨零（+1.27 mm），且两批符号相反 | [报告](depth_jump_value_rank/report.md) · [协议](depth_jump_value_rank/protocol.md) |
+
+### 3. 成像线索干预（NYU）
+
+| 子目录 | 样本与划分 | 核心问题与主要结论 | 入口 |
+|---|---|---|---|
+| [depth_shadow_cue](depth_shadow_cue/README.md) | 95 场景 / 3,935 近等深点，760 次前向 | 固定几何、互换模拟明暗条带：预测落差平均改变 22.43 mm（均匀对照 1.25 mm）；Gamma TTA 的额外收益 −0.395 mm（95% 区间 `[−0.790, +0.022]`），未支持“提亮主要通过消除阴影假落差改善深度”的解释 | [报告](depth_shadow_cue/report.md) · [协议](depth_shadow_cue/protocol.md) |
