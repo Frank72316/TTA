@@ -1,5 +1,7 @@
 # P2 · 固定三次评分预算的增强互补性
 
+> **冻结历史存储（不是研究阶段）。** 本目录保留 P2 实验，供报告、脚本和哈希引用。方向入口见 [`directions/preference-ranking/`](../directions/preference-ranking/README.md)、[`directions/spatial-relations/`](../directions/spatial-relations/README.md)、[`directions/fine-grained-hps/`](../directions/fine-grained-hps/README.md)。不要移动本目录。
+
 [中文报告](report.md) · [策略对比图](figures/strategies.png) · [策略汇总](strategy_summary.csv) · [混合与单类的配对比较](mix_comparisons.csv)
 
 本目录对应飞书 P2 及围绕图像偏好评分展开的机制与线索控制实验。在 64 对图上发现平移既能补错也会改错后，我们在 [translation/](translation/README.md) 的 256 个新提示词上进行了独立复验，并在 [third_view_value/](third_view_value/README.md) 的 400 对独立测试集上检验了第三视图的边际价值与替代性；其余子目录进一步拆解光度/几何/压缩机制，以及空间方位（COCO）与细粒度部位颜色（CUB）的局部线索控制。

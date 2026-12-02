@@ -1,6 +1,11 @@
 # P4 双轨实验归档
 
-**2026-12-01 · 方向已废弃。** 留出结果、代码、汇总图表和复算记录归档于此。
+> **状态：`retired`** · 2026-12-01
+> **原因**：分割与深度的冻结主比较区间均跨零；显式翻转分歧没有可靠独立贡献。
+> **替代**：[`directions/depth-metric/`](../directions/depth-metric/README.md)（绝对精度）与 [`directions/spatial-cues/`](../directions/spatial-cues/README.md)（线索干预）。
+> **保留**：留出结果、代码、汇总图表和复算记录；不再扩展。
+
+> **冻结历史存储（不是研究阶段）。** 方向入口见 [`directions/_retired/error-localization/`](../directions/_retired/error-localization/README.md)。不要移动本目录。
 
 本轮检验额外一次水平翻转推理能否改善原图预测的错误排序。原图预测定义误差，两视图得分排序风险，概率或深度融合单独评价。两轨共享逐图、同分期望和整簇配对复算。[双轨细则](../doc/下一轮双轨实验细则.md)
 

@@ -1,29 +1,46 @@
 # 测试时增强如何改变图像偏好排序、深度与跨任务预测
 
-这个项目围绕决策级测试时增强（TTA）机制，在图像偏好评分（HPS v2.1 / CLIP）、米制深度估计（Depth Anything V2 Metric）与低照度语义分割（LISU）等“从 RGB 估计额外信息”的视觉任务上，考察光度、几何与局部采样变换何时抵消误差、何时引入偏差，以及同一增强视图的预测分歧或校准偏移如何用于错误定位与输出恢复。
+这个项目围绕决策级测试时增强（TTA）机制，在图像偏好评分、米制深度估计、语义分割、空间线索和图像质量等“从 RGB 估计额外信息”的视觉任务上，考察光度、几何与局部采样变换何时抵消误差、何时引入偏差，以及同一增强视图的预测分歧或校准偏移如何用于错误定位与输出恢复。
 
-**图像质量 TTA。** 在 106 个参考内容的 1,060 张人评失真图上，固定细节改变量，比较修改连贯轮廓和杂乱细节对质量排序的影响。预设主比较在外部库未复现。[中型实验报告](quality_tta/distortion_cues/report.md)
+**先读 [`AGENTS.md`](AGENTS.md)**。研究方向见 [`docs/research-map.md`](docs/research-map.md)，当前状态与复算入口见 [`handoff.md`](handoff.md)，文件规范见 [`docs/structure.md`](docs/structure.md)。
 
-**空间 TTA。** 在同一张有双重标注的照片上，检验明暗或颜色边缘分别携带多少类别边界、深度跳变信息，再测加强该线索能否让冻结模型在对应任务上超过原图。首项实验使用 84 个 NYU 房间。[研究依据](spatial_tta/cue_selectivity/research.md) · [实验报告](spatial_tta/cue_selectivity/report.md)
+## 研究方向
 
-**绝对深度精度。** 在同一批 84 个 NYU 房间中，原图与削弱方向杂乱细节的视图融合，整幅图平均绝对深度误差降低 8.97 mm，房间配对 95% 区间为 [5.17, 12.74] mm。[米制深度实验](P3/depth_detail_accuracy/report.md)
+| 方向 | 状态 | 一句话问题 | 当前答案 | 入口 |
+|---|---|---|---|---|
+| 偏好排序 | `completed` | 多视图 TTA 能否改善人评偏好排序？ | 单图原图仍最好；通用 TTA 无稳定净收益 | [`preference-ranking`](directions/preference-ranking/README.md) |
+| 细粒度 HPS | `retired` / `paused` | 题型/部位裁窗能否恢复整图分差或颜色属性？ | 题型条件空；同部位更差；颜色待验 | [`fine-grained-hps`](directions/fine-grained-hps/README.md) |
+| 米制深度 | `active` | 第二次视图或细节干预能否改善深度？ | 细节削弱 MAE −8.97 mm；边界/反向有小正信号 | [`depth-metric`](directions/depth-metric/README.md) |
+| 语义分割 | `retired` / `paused` | 翻转能否定位原图分割错误？ | 主比较跨零；显式 TV 无贡献 | [`segmentation`](directions/segmentation/README.md) |
+| 左右方位 | `paused` | 奖励模型能否判断左右关系？ | 全图盲视；裁图+名词 52/64 vs 20/64 | [`spatial-relations`](directions/spatial-relations/README.md) |
+| 空间线索 | `active` | 明暗/色度/T 交点对边界任务各有多少信息？ | 预设通道选择失败；色度削弱跨任务相反 | [`spatial-cues`](directions/spatial-cues/README.md) |
+| 图像质量 | `completed` | 细节位置能否改善人评质量排序？ | 未跨库复现 | [`image-quality`](directions/image-quality/README.md) |
 
-**P4 双轨方向已废弃，结果已归档。** 分割和米制深度的冻结主比较区间均跨零，已有证据和复算入口保留在 P4。[P4 结果归档](P4/README.md) · [历史双轨设计](doc/下一轮双轨实验细则.md)
+已废弃方向：[错误定位（P4 双轨）](directions/_retired/error-localization/README.md) · [HPS 分差恢复](directions/_retired/hps-margin-recovery/README.md)。
 
-历史结果、冻结输入和离线复算命令见[研究交接](handoff.md)。P1/P2 交接报告第 5–7 页可查看真实候选的原图、扰动图与分数。[P1/P2 报告](tta_project_handoff/TTA阶段交接报告.pdf) · [重建说明](tta_project_handoff/README.md) · [P3 历史报告](tta_project_handoff/P3交接报告.md)
+## 结构
 
-| 实验阶段 | 样本与问题 | 主入口 |
-|---|---|---|
-| [P1 · 亮度与提示词](P1/README.md) | 在 64 对图上比较夜景提示词对调亮响应的影响，分解两张图共有和不同的变化，再用跨提示词重配检验同步性 | [单图分解](P1/decomposition/report.md) · [重配对照](P1/pairing/report.md) |
-| [P2 · 增强互补性与线索机制](P2/README.md) | 64 对发现与 256 对平移复验；400 对独立测试集检验第三视图边际价值；附配对符号、几何/压缩机制及 COCO 空间方位、CUB 细粒度部位控制实验（共 15 个子目录） | [64 对发现](P2/report.md) · [256 对复验](P2/translation/report.md) · [400 对测试集](P2/third_view_value/report.md) |
-| [P3 · 采样预算、深度机制与跨任务先导](P3/README.md) | 单张 L4 上比较 1、2、4、8 次推理的准确率与耗时，88 对留出提示词与 64 帧 NYU 深度复验；附 NYU/Middlebury 深度机制（13 个子目录，含模拟阴影深度），以及**多曝光深度、低照度分割错误定位与 HPS 校准分差恢复** 3 项新先导 | [P3 实验报告](P3/report.md) · [深度曝光](P3/depth_exposure/report.md) · [语义分割](P3/segmentation_lighting/report.md) · [HPS 分差恢复](P3/hps_margin_recovery/report.md) · [模拟阴影](P3/depth_shadow_cue/report.md) |
-| [P4 · 双轨错误定位归档](P4/README.md) | BDD100K 语义分割与 NYU 米制深度的冻结留出评测，研究方向已废弃 | [分割报告](P4/seg_bdd/report.md) · [深度报告](P4/depth_nyu/report.md) |
+```text
+directions/      研究方向入口；每个方向一个 README
+docs/            全局协议、状态、方向地图、历史索引
+P1/ P2/ P3/ P4/  冻结历史存储；不是研究阶段，不要移动
+doc/             历史设计与旧交接；不要移动
+tta_project_handoff/  历史打印版与验收报告
+```
 
-各阶段的编号、设计假设及当时考虑过的跨任务扩展可在历史设计中查阅。[P1–P4 研究框架](doc/TTA%20idea.md) · [跨任务背景](doc/TTA跨任务实验.md)
+- **方向文档**：`directions/<direction>/README.md`，写问题、结论、证据、下一步。
+- **实验文档**：旧实验在 `P1-P4` 冻结路径；新实验只放 `directions/<direction>/experiments/`。
+- **全局文档**：`README.md`、`handoff.md`、`AGENTS.md`、`docs/`。
+- **历史文档**：`docs/history/` 索引 `doc/` 与 `tta_project_handoff/`。
 
-- **偏好排序主线**：P1 与 P2 发现样本共用 64 对图，P2 平移复验与多项机制剖析使用 256 对，P3 留出验证与 HPS 校准分差恢复使用独立的 88 对，第三视图非劣效与替代检验使用 ImageRewardDB test 独立的 400 对。人工排名适用于原提示词 P0 和原图，Q0、Q1 用于分析模型自身的响应；空间方位与部位颜色控制实验另用公开 COCO 2017 val（64 对）与 CUB-200-2011（96 对）。
-- **米制深度与跨任务主线**：P3 主报告使用 NYU Depth V2 抽样 64 帧，后续机制实验扩展至 128 帧开发集、95 个场景的模拟阴影干预、84 个未见场景（218 帧）严格场景级留出集，以及 Middlebury 2014（23 场）与 2005/2006（27 场/17 簇）高精遮挡边界与多曝光配对集；跨任务分割先导使用 LLRGBD-real val 100 对图。
+旧路径不能搬家：仓库里有 480+ 处代码、清单和哈希引用 `P1-P4`。原因见 [`docs/structure.md`](docs/structure.md)。
 
-各实验目录保留冻结清单、原始评分、逐对结果、分析代码和图表。从缓存复算请使用相应 README 中的离线分析命令；部分在多卡服务器上完成的深度边界中间像素缓存保留校验和与汇总 CSV，详见各子目录说明。
+## 状态
 
-实验报告统一使用 Markdown，需要打印或交接时另附 PDF，不生成 HTML 报告。
+状态码：`active`、`paused`、`completed`、`retired`、`archived`、`superseded`。定义与登记见 [`docs/status.md`](docs/status.md)。每个方向 README 开头都有统一状态块。
+
+## 数据与复算
+
+各实验目录保留冻结清单、原始评分、逐对结果、分析代码和图表。从缓存复算使用相应 `README.md` 中的命令；部分多卡深度实验的中间像素缓存保留校验和与汇总 CSV，详见各子目录说明。原始数据、权重和依赖放在 Git 忽略的 `runtime/`。
+
+实验报告统一使用 Markdown；需要打印或交接时另附 PDF，不生成 HTML 报告。
