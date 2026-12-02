@@ -1,0 +1,58 @@
+{
+  "source": "https://raw.githubusercontent.com/chaofengc/IQA-PyTorch/a1ea1472e500e78014d69d08efbfd256deaa7cd1/pyiqa/archs/paq2piq_arch.py",
+  "source_sha256": "8fec4a4a11a84d17b7e13bb6bd108242f4973858ba1c736d59da869a1a1dc757",
+  "threshold": 1e-05,
+  "cases": [
+    {
+      "shape": [
+        384,
+        512
+      ],
+      "upstream": [
+        76.8857650756836,
+        77.2039794921875,
+        77.03123474121094
+      ],
+      "local": [
+        76.8857650756836,
+        77.2039794921875,
+        77.03123474121094
+      ],
+      "max_absolute_difference": 0.0
+    },
+    {
+      "shape": [
+        421,
+        325
+      ],
+      "upstream": [
+        76.70907592773438,
+        76.80846405029297,
+        76.70750427246094
+      ],
+      "local": [
+        76.70907592773438,
+        76.80846405029297,
+        76.70750427246094
+      ],
+      "max_absolute_difference": 0.0
+    },
+    {
+      "shape": [
+        159,
+        161
+      ],
+      "upstream": [
+        75.6695327758789,
+        75.95512390136719,
+        75.8786849975586
+      ],
+      "local": [
+        75.6695327758789,
+        75.95512390136719,
+        75.8786849975586
+      ],
+      "max_absolute_difference": 0.0
+    }
+  ]
+}

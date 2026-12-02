@@ -1,0 +1,20 @@
+{
+  "rows": 10125,
+  "files": 10206,
+  "ref_count": 81,
+  "dist_count": 25,
+  "quality_min": 1.0,
+  "quality_max": 4.93,
+  "all_files_decoded": true,
+  "dimensions": {
+    "(512, 384)": 10206
+  },
+  "manifest_sha": "9aeb2e4de0613988db8e0aa83bc44dd1116dde51bedf98d7dfec81a5c7e4953e",
+  "labels_name": "dmos.csv",
+  "labels_sha": "573e2ed98fdaa2a5aed7b50ad716906e125e1001ed0e97c8e93e79d7b997ba99",
+  "input_root": "/home/data/users/shenc/tta_quality_cues_v1/kadid",
+  "archive_name": "kadid10k.zip",
+  "archive_bytes": 3067408471,
+  "archive_sha": "fe59ace86a2525d5785ff011a2119fa88839e0329f5029f7b23994727efd185c",
+  "file_ledger_sha": "63b7f6582cabcfb67f879a4d5095aa3c6cc07d76e381e56f9084be99bd27074d"
+}

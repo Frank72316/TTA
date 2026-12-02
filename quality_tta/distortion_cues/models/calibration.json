@@ -1,0 +1,38 @@
+{
+  "shape": [
+    384,
+    512,
+    3
+  ],
+  "hardware": "Asus CPU",
+  "hashes": {
+    "brisque_model_live.yml": "4c44c7eec9e5139830c0bb0e4a044c9cd351ba5bbc9e3798beca3243e2782ff4",
+    "brisque_range_live.yml": "a18427f4f7ad087524bd0d63389649a3899b51ca6d44a4d5f8d8171f1f914a9c",
+    "P2P_RoIPoolModel-fit.10.bs.120-ca69882e.pth": "ca69882e78760890ee4cb2c0097e941d5441579d6d7740519507a509c9e92bc6"
+  },
+  "torch": "2.5.1+cu124",
+  "torchvision": "0.20.1+cu124",
+  "opencv": "4.10.0",
+  "brisque": {
+    "scores": [
+      97.9694550037384,
+      22.080238342285156,
+      63.8917236328125,
+      64.45364379882812,
+      97.9694550037384
+    ],
+    "repeat_max_delta": 0.0,
+    "seconds_per_view": 0.014399671213080485
+  },
+  "secondary": {
+    "scores": [
+      43.209842681884766,
+      44.14248275756836,
+      43.503116607666016,
+      44.25054168701172,
+      43.209842681884766
+    ],
+    "repeat_max_delta": 0.0,
+    "seconds_per_view": 0.12543785901119311
+  }
+}

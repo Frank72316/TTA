@@ -1,0 +1,20 @@
+{
+  "rows": 3000,
+  "files": 3025,
+  "ref_count": 25,
+  "dist_count": 24,
+  "quality_min": 0.24242,
+  "quality_max": 7.21429,
+  "all_files_decoded": true,
+  "dimensions": {
+    "(512, 384)": 3025
+  },
+  "manifest_sha": "0f06ece3b010180e5429a9d9a10a6564aab2245295709fbcaf74a11cbf797d97",
+  "labels_name": "mos_with_names.txt",
+  "labels_sha": "531a1c4d9bafb7aa85c6affd86cc0e5a39bafe9bb5ede8750cdd13f9ec6cd674",
+  "input_root": "/home/data/users/shenc/tta_quality_cues_v1/tid",
+  "archive_name": "tid2013.rar",
+  "archive_bytes": 957680241,
+  "archive_sha": "5e35cb0065f96e2b7ba69006c79d91529fe74e16076e96fa3837ff2b770d8edb",
+  "file_ledger_sha": "f0f02ec6f02622968db8037a1ae01a73f6dc32e5c326a860dccf5b12c7810309"
+}

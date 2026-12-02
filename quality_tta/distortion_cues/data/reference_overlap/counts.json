@@ -1,0 +1,18 @@
+{
+  "KADID_TID": {
+    "compared": 2025,
+    "matched": 0
+  },
+  "KADID_LIVE_refs": {
+    "compared": 2349,
+    "matched": 0
+  },
+  "TID_LIVE_refs": {
+    "compared": 725,
+    "matched": 19
+  },
+  "positive_controls": {
+    "compared": 24,
+    "matched": 24
+  }
+}

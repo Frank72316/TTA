@@ -1,0 +1,9 @@
+{
+  "images": 1060,
+  "models": 2,
+  "views_per_image": 5,
+  "unique_scores": 10600,
+  "primary_pair_strategy_decisions_checked": 21080,
+  "zero_input_changes": 0,
+  "fully_matched": true
+}
