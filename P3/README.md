@@ -2,6 +2,8 @@
 
 > **冻结历史存储（不是研究阶段）。** 本目录保留 P3 实验，供报告、脚本和哈希引用。方向入口见 [`directions/depth-metric/`](../directions/depth-metric/README.md)、[`directions/segmentation/`](../directions/segmentation/README.md)、[`directions/fine-grained-hps/`](../directions/fine-grained-hps/README.md)。不要移动本目录。
 
+> **2026-12-02 新增：** 绝对深度精度的细节削弱实验见 [`depth_detail_accuracy`](depth_detail_accuracy/report.md)；方向入口 [`directions/depth-metric`](../directions/depth-metric/README.md)。
+
 后续先导与跨任务试验已归档入本目录：
 - **CUB 部位条件分差恢复**。归档异质三窗按物种五折留出，并在 RX 9060 XT 上对比同部位三窗。异质三窗原始均值的恢复 MAE 最低，同部位窗的属性准确率差区间跨零。[实验报告](part_margin_calibration/report.md) · [复算入口](part_margin_calibration/README.md)
 - **HPS 分差恢复（TransDiff 校准反推边界）**：用四个 3% 平移视图恢复隐藏的原图 HPS 分差，固定 70 组视图组合比较原始均值、偏差校正、高斯与经验偏移。[分差恢复报告](hps_margin_recovery/report.md) · [冻结协议](hps_margin_recovery/protocol.md)

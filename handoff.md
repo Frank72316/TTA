@@ -4,7 +4,7 @@
 
 ## 0. 怎么读
 
-先读 [`AGENTS.md`](AGENTS.md) 和 [`docs/research-map.md`](docs/research-map.md)。研究方向在 [`directions/`](directions/README.md)；`P1-P4` 是冻结历史存储，**不是研究阶段**，不要移动。
+先读 [`AGENTS.md`](AGENTS.md) 和 [`doc/research-map.md`](doc/research-map.md)。研究方向在 [`directions/`](directions/README.md)；`P1-P4` 是冻结历史存储，**不是研究阶段**，不要移动。
 
 ## 1. 当前状态
 
@@ -72,8 +72,8 @@ LLRGBD-real 的配对文件已核验，发布的 8 位深度图尚缺可核实�
 
 ## 6. Git 状态与复算
 
-- 最新远端提交：`e9a3f07`（2026-12-02，细节削弱与绝对深度）；前一阶段 `660eb53`（P4 双轨归档）。
-- 2026-12-02 结构调整：`458ae04` 建立 `directions/` + `docs/`，`64c0ce5` 给废弃实验补状态块；`P1-P4` 冻结为历史存储，不再作为阶段结构。
+- 结构合并前：`0e27411`（方向结构与交接）；更早：`e9a3f07`（细节削弱与绝对深度）、`660eb53`（P4 双轨归档）。
+- 2026-12-02 结构调整：`458ae04` 建立 `directions/`，`64c0ce5` 补状态块，`0e27411` 更新交接；本轮把 `doc/` 合并为唯一全局文档目录。
 - CUB 实验使用 `codex/part-margin-calibration`，包含五折离线结果、AMD 先导验收、全量评分和物种留出确认。原始 JPEG、模型与依赖存入 Git 忽略的 `runtime/`。
 - `codex/hps-margin-recovery` 分支（`5108913` 冻结协议、`4da0886` 代码/结果/报告）已快进合并入 `main`。
 - HPS 两份结果文件已通过重复运行的逐字节比对；深度汇总与留出决策、分割汇总、模拟阴影逐点表、细节削弱逐房间表均可通过归档数据在 CPU 上离线复算。原始归档及权重放在各自被 Git 忽略的 `runtime/` 目录。

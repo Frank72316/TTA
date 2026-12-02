@@ -33,6 +33,8 @@
 - NYU40 标签常在物体轮廓旁留下未标注带；分割只评两侧都有标签的直接交界。
 - 色度削弱的分裂是事后观察，不是预注册主比较；不能直接写成确认。
 
+完整实验索引：[cue_selectivity](../../spatial_tta/cue_selectivity/README.md) · [junction_ownership](../../spatial_tta/junction_ownership/README.md)。
+
 ## 下一步
 
 1. **色度分裂的独立复验**：找边界标注完整的独立 RGB-D 图集，先冻结“削弱色度对分割有正作用、对深度有负作用”的主比较。

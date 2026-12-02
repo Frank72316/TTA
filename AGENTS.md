@@ -1,13 +1,13 @@
 # AGENTS.md · TTA 研究仓库协议
 
-本文件是人和 AI 代理进入仓库的第一份操作说明。研究方向见 [`docs/research-map.md`](docs/research-map.md)，当前状态见 [`handoff.md`](handoff.md)，文件规范见 [`docs/structure.md`](docs/structure.md)。
+本文件是人和 AI 代理进入仓库的第一份操作说明。研究方向见 [`doc/research-map.md`](doc/research-map.md)，当前状态见 [`handoff.md`](handoff.md)，文件规范见 [`doc/structure.md`](doc/structure.md)。
 
 ## 1. 阅读顺序
 
 1. `README.md`
-2. `docs/research-map.md`
+2. `doc/research-map.md`
 3. `handoff.md`
-4. `docs/status.md`
+4. `doc/status.md`
 5. `directions/<direction>/README.md`
 6. 具体实验的 `protocol.md` / `report.md`
 
@@ -15,9 +15,9 @@
 
 - `directions/`：**唯一的研究方向入口**。每个方向一个文件夹；方向文档是该文件夹的 `README.md`。
 - `directions/<direction>/experiments/`：该方向的新实验。新实验只在这里创建。
-- `docs/`：全局文档与协议。`docs/history/` 放历史设计、旧交接和废弃方案。
+- `doc/`：**唯一的全局文档目录**，放协议、状态、方向地图和历史索引。`doc/history/` 是历史索引；旧设计文件仍在 `doc/` 根。
 - `P1/ P2/ P3/ P4/`：**冻结的历史存储路径，不是研究阶段**。不要移动、重命名或删除；报告、脚本和哈希引用这些路径。
-- `doc/`、`tta_project_handoff/`：历史文档与打印版。保持原路径；新全局文档写入 `docs/`。
+- `tta_project_handoff/`：历史打印版，保持原路径。
 - `P4/` 已废弃；不要在其中新增实验。
 
 ## 3. 文件角色
@@ -36,7 +36,7 @@
 
 ## 4. 状态标记
 
-所有方向 README 和废弃实验报告开头必须使用统一状态块：
+所有方向 README 和 `directions/_retired/` 下的方向 README 开头必须使用统一状态块；历史实验报告的状态以 `doc/status.md` 为准，主废弃报告也应有块。
 
 ```markdown
 > **状态：`active`** · YYYY-MM-DD
@@ -56,7 +56,7 @@
 | `archived` | 历史阶段，仅保留复算与引用 |
 | `superseded` | 被新方向或新方法替代 |
 
-改状态时同时更新 [`docs/status.md`](docs/status.md)。
+改状态时同时更新 [`doc/status.md`](doc/status.md)。
 
 ## 5. 实验协议
 
@@ -82,7 +82,7 @@
 - 修改文档后运行链接检查：
 
 ```bash
-python -B docs/check_links.py
+python -B doc/check_links.py
 ```
 
 ## 8. Git

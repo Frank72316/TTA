@@ -1,6 +1,6 @@
 # TTA 项目交接材料
 
-当前方向见[研究方向地图](../directions/README.md)与[根目录交接](../handoff.md)。[细粒度 TTA 阶段验收与研究进展（PDF）](细粒度TTA阶段验收与研究进展.pdf)是历史 CUB 细粒度实验的验收与设计归档；[Markdown 原稿](细粒度TTA阶段验收与研究进展.md)保留可点击的数据、协议与复算入口。历史文档索引见 [`docs/history/`](../docs/history/README.md)。下文为早期 P1/P2 交接材料的重建说明。
+当前方向见[研究方向地图](../directions/README.md)与[根目录交接](../handoff.md)。[细粒度 TTA 阶段验收与研究进展（PDF）](细粒度TTA阶段验收与研究进展.pdf)是历史 CUB 细粒度实验的验收与设计归档；[Markdown 原稿](细粒度TTA阶段验收与研究进展.md)保留可点击的数据、协议与复算入口。历史文档索引见 [`doc/history/`](../doc/history/README.md)。下文为早期 P1/P2 交接材料的重建说明。
 
 P3 完成后的接手入口为 [P3 实验交接报告](P3交接报告.md)，包含单卡实验结论、归档文件和 CPU 复查路径。
 
