@@ -2,7 +2,7 @@
 
 这个项目围绕决策级测试时增强（TTA）机制，在图像偏好评分、米制深度估计、语义分割、空间线索和图像质量等“从 RGB 估计额外信息”的视觉任务上，考察光度、几何与局部采样变换何时抵消误差、何时引入偏差，以及同一增强视图的预测分歧或校准偏移如何用于错误定位与输出恢复。
 
-**先读 [`AGENTS.md`](AGENTS.md)**。研究方向见 [`docs/research-map.md`](docs/research-map.md)，当前状态与复算入口见 [`handoff.md`](handoff.md)，文件规范见 [`docs/structure.md`](docs/structure.md)。
+**先读 [`AGENTS.md`](AGENTS.md)**。研究方向见 [`doc/research-map.md`](doc/research-map.md)，当前状态与复算入口见 [`handoff.md`](handoff.md)，文件规范见 [`doc/structure.md`](doc/structure.md)。
 
 ## 研究方向
 
@@ -22,22 +22,21 @@
 
 ```text
 directions/      研究方向入口；每个方向一个 README
-docs/            全局协议、状态、方向地图、历史索引
+doc/             全局协议、状态、方向地图、历史索引（含旧设计）
 P1/ P2/ P3/ P4/  冻结历史存储；不是研究阶段，不要移动
-doc/             历史设计与旧交接；不要移动
 tta_project_handoff/  历史打印版与验收报告
 ```
 
 - **方向文档**：`directions/<direction>/README.md`，写问题、结论、证据、下一步。
 - **实验文档**：旧实验在 `P1-P4` 冻结路径；新实验只放 `directions/<direction>/experiments/`。
-- **全局文档**：`README.md`、`handoff.md`、`AGENTS.md`、`docs/`。
-- **历史文档**：`docs/history/` 索引 `doc/` 与 `tta_project_handoff/`。
+- **全局文档**：`README.md`、`handoff.md`、`AGENTS.md`、`doc/`。
+- **历史文档**：`doc/history/` 索引旧设计与 `tta_project_handoff/`；旧设计文件仍在 `doc/` 根。
 
-旧路径不能搬家：仓库里有 480+ 处代码、清单和哈希引用 `P1-P4`。原因见 [`docs/structure.md`](docs/structure.md)。
+旧路径不能搬家：仓库里有 480+ 处代码、清单和哈希引用 `P1-P4`。原因见 [`doc/structure.md`](doc/structure.md)。
 
 ## 状态
 
-状态码：`active`、`paused`、`completed`、`retired`、`archived`、`superseded`。定义与登记见 [`docs/status.md`](docs/status.md)。每个方向 README 开头都有统一状态块。
+状态码：`active`、`paused`、`completed`、`retired`、`archived`、`superseded`。定义与登记见 [`doc/status.md`](doc/status.md)。每个方向 README 开头都有统一状态块。
 
 ## 数据与复算
 

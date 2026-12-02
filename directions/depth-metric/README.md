@@ -38,6 +38,8 @@
 | 模拟阴影 | Gamma 额外收益 −0.395 mm [−0.790, +0.022] | [阴影](../../P3/depth_shadow_cue/report.md) |
 | 聚合空间（探索） | O+G 调和 AbsRel 0.23420 vs 原图 0.23813；尚无 CI | [P4 深度](../../P4/depth_nyu/report.md) |
 
+完整实验索引：[P3](../../P3/README.md) · [P4](../../P4/README.md)。
+
 ## 未决问题
 
 - 两批房间都来自 NYU，模型均为 Depth Anything V2 Metric Indoor Small。新的传感器或深度模型能否受益仍待检验。

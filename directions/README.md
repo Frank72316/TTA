@@ -15,7 +15,7 @@
 | 图像质量 | `completed` | 细节位置能否改善人评质量排序？ | [`image-quality/`](image-quality/README.md) |
 | 已废弃 | `retired` | 错误定位、HPS 分差恢复 | [`_retired/`](_retired/README.md) |
 
-状态定义见 [`docs/status.md`](../docs/status.md)。
+状态定义见 [`doc/status.md`](../doc/status.md)。
 
 ## 目录约定
 
@@ -31,16 +31,16 @@ directions/<direction>/
         └── ...
 ```
 
-旧实验不搬家，仍放在 `P1-P4` 冻结路径；方向 README 直接链接过去。原因见 [`docs/structure.md`](../docs/structure.md#7-为什么-p1-p4-不物理搬家)。
+旧实验不搬家，仍放在 `P1-P4` 冻结路径；方向 README 直接链接过去。原因见 [`doc/structure.md`](../doc/structure.md)。
 
 ## 新增方向
 
 1. 复制 [`_template/README.md`](_template/README.md)。
 2. 用 kebab-case 命名目录，例如 `depth-metric`。
 3. 填状态块、问题、当前结论、证据、下一步。
-4. 在 [`docs/status.md`](../docs/status.md) 登记。
+4. 在 [`doc/status.md`](../doc/status.md) 登记。
 5. 在根 [`README.md`](../README.md) 的方向表加一行。
-6. 运行 `python -B docs/check_links.py`。
+6. 运行 `python -B doc/check_links.py`。
 
 ## 状态块
 

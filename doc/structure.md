@@ -16,13 +16,15 @@
 ├── AGENTS.md                 # 代理/人类操作协议
 ├── README.md                 # 全局入口：方向表 + 状态
 ├── handoff.md                # 全局交接：当前状态、复算索引
-├── docs/                     # 全局文档
+├── doc/                      # 全局文档（含历史索引）
 │   ├── README.md             # 全局文档索引
 │   ├── structure.md          # 本文件
 │   ├── status.md             # 状态登记表
 │   ├── research-map.md       # 方向地图与关键结果
 │   ├── check_links.py        # 链接 + 状态块检查
-│   └── history/              # 历史设计、旧交接、废弃方案
+│   ├── history/README.md     # 历史设计、旧交接、废弃方案索引
+│   ├── TTA idea.md ...       # 旧设计，保留原路径
+│   └── archive/TTA.md
 ├── directions/               # 唯一的方向入口
 │   ├── README.md             # 方向索引与模板说明
 │   ├── _template/README.md   # 新方向模板
@@ -35,7 +37,6 @@
 │   ├── image-quality/        # 盲图像质量
 │   └── _retired/             # 已废弃方向
 ├── P1/ P2/ P3/ P4/           # 冻结历史存储（不可移动）
-├── doc/                      # 历史设计与旧交接（不可移动）
 └── tta_project_handoff/      # 历史打印版与验收报告（不可移动）
 ```
 
@@ -73,8 +74,8 @@
 规则：
 
 - 状态值只能是 `active`、`paused`、`completed`、`retired`、`archived`、`superseded`。
-- 每个方向 README 和每个废弃实验的 `report.md` 开头都要有。
-- `docs/status.md` 是唯一登记表；改状态必须同时改那里。
+- 每个方向 README 和 `directions/_retired/` 下的方向 README 必须有状态块；历史实验报告的状态以 `doc/status.md` 为准，主废弃报告也应有块。
+- `doc/status.md` 是唯一登记表；改状态必须同时改那里。
 - 不用“已完成/已废弃/已停止”等自由文本代替状态码。
 
 ## 6. 旧路径映射
@@ -96,7 +97,7 @@
 | `P4/` | `directions/_retired/error-localization/`；分割/深度结果分别归入 `segmentation/`、`depth-metric/` | 双轨错误定位已废弃 |
 | `spatial_tta/` | `directions/spatial-cues/` | 空间线索/T 交点 |
 | `quality_tta/` | `directions/image-quality/` | 盲 IQA |
-| `doc/`、`tta_project_handoff/` | `docs/history/` | 历史设计与打印版；文件保持在原路径 |
+| `doc/` 下的旧设计文件、`tta_project_handoff/` | `doc/history/` | 历史设计与打印版；文件保持在原路径 |
 
 ## 7. 为什么 `P1-P4` 不物理搬家
 
@@ -120,23 +121,23 @@
 - 修改文档后运行：
 
 ```bash
-python -B docs/check_links.py
+python -B doc/check_links.py
 ```
 
 检查内容：
 
 1. 所有 Markdown 相对链接可解析；
 2. `directions/*/README.md` 和 `directions/_retired/*/README.md` 有合法状态块；
-3. `docs/status.md` 存在且包含所有方向名。
+3. `doc/status.md` 存在且包含所有方向名。
 
 ## 9. 文档分层
 
 | 层 | 位置 | 内容 |
 |---|---|---|
 | 全局入口 | `README.md`、`handoff.md`、`AGENTS.md` | 项目定位、当前状态、操作协议 |
-| 全局协议 | `docs/` | 结构、状态、方向地图、历史索引 |
+| 全局协议 | `doc/` | 结构、状态、方向地图、历史索引 |
 | 方向文档 | `directions/<direction>/README.md` | 问题、结论、证据、下一步 |
 | 实验文档 | 旧路径或 `directions/<direction>/experiments/<experiment>/` | `protocol.md`、`report.md`、结果表 |
-| 历史 | `docs/history/`、`doc/`、`tta_project_handoff/` | 旧设计、旧交接、打印版 |
+| 历史 | `doc/history/`、`doc/` 旧文件、`tta_project_handoff/` | 旧设计、旧交接、打印版 |
 
 方向 README 不复制实验的全部数字；只保留一句话结论和入口。实验报告不重复全局方向叙述。

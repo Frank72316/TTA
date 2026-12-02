@@ -28,6 +28,8 @@
 | 名词身份控制 | 真名词 − 替代词 +35.94 pp [+20.31, +51.56] | [报告](../../P2/crop_noun_controls/report.md) |
 | 同图分区控制 | 真实分界相对灰遮挡 +0.03632 [+0.02224, +0.05068] | [报告](../../P2/within_image_partition/report.md) |
 
+完整实验索引：[P2](../../P2/README.md)。
+
 ## 未决问题
 
 - 只有 64 对 COCO、一个 HPS v2.1、一个手工规则；需要 Winoground / ARO / VL-Checklist 等更大 benchmark。

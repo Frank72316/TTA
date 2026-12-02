@@ -28,7 +28,7 @@
 ## 不再维护的旧结构
 
 - `P1/ P2/ P3/ P4/`：冻结实验的存储路径，不是研究阶段；不要移动。
-- `doc/`、`tta_project_handoff/`：历史文档；新全局文档写入 `docs/`。
+- `doc/` 根下的旧设计文件、`tta_project_handoff/`：历史文档；新全局文档写入 `doc/`（本索引所在目录的上一级）。
 - 旧文档中的“P4 聚合空间”与“P4 双轨错误定位”是两个不同的问题：
   - 聚合空间问题并入 [`depth-metric`](../../directions/depth-metric/README.md) 的正向聚合副实验；
   - 双轨错误定位已废弃，见 [`_retired/error-localization`](../../directions/_retired/error-localization/README.md)。

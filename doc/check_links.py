@@ -2,7 +2,7 @@
 
 Run from the repository root:
 
-    python -B docs/check_links.py
+    python -B doc/check_links.py
 
 Exit code 1 means a broken relative link or a direction README without a
 valid status block.

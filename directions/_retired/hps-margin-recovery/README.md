@@ -23,6 +23,8 @@
 | 88 对留出 | MAE 差 +0.0000133 [−0.0000334, +0.0000594]；网格减半反转 | [报告](../../../P3/hps_margin_recovery/report.md) |
 | 冻结协议 | 4 视图、70 组合、匹配预算 | [协议](../../../P3/hps_margin_recovery/protocol.md) |
 
+完整实验索引：[HPS 分差恢复](../../../P3/hps_margin_recovery/report.md)。
+
 ## 未决问题
 
 - TransDiff 的机制在受损/对抗输入或明确条件分组下是否有效；普通干净平移上没有证据。
