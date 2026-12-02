@@ -2,6 +2,8 @@
 
 这个项目围绕决策级测试时增强（TTA）机制，在图像偏好评分（HPS v2.1 / CLIP）、米制深度估计（Depth Anything V2 Metric）与低照度语义分割（LISU）等“从 RGB 估计额外信息”的视觉任务上，考察光度、几何与局部采样变换何时抵消误差、何时引入偏差，以及同一增强视图的预测分歧或校准偏移如何用于错误定位与输出恢复。
 
+**当前空间 TTA 方向。** 在同一张有双重标注的照片上，检验明暗或颜色边缘分别携带多少类别边界、深度跳变信息，再测加强该线索能否让冻结模型在对应任务上超过原图。首项实验使用 84 个 NYU 房间。[研究依据](spatial_tta/cue_selectivity/research.md) · [实验报告](spatial_tta/cue_selectivity/report.md)
+
 **P4 双轨方向已废弃，结果已归档。** 分割和米制深度的冻结主比较区间均跨零，已有证据和复算入口保留在 P4。[P4 结果归档](P4/README.md) · [历史双轨设计](doc/下一轮双轨实验细则.md)
 
 历史结果、冻结输入和离线复算命令见[研究交接](handoff.md)。P1/P2 交接报告第 5–7 页可查看真实候选的原图、扰动图与分数。[P1/P2 报告](tta_project_handoff/TTA阶段交接报告.pdf) · [重建说明](tta_project_handoff/README.md) · [P3 历史报告](tta_project_handoff/P3交接报告.md)

@@ -1,0 +1,13 @@
+{
+  "model": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+  "revision": "8078d68a9c75a972131914f6afd0c1723be0da7f",
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.0",
+  "device": "ASUS CPU / Intel Xeon Platinum 8460Y+",
+  "precision": "FP32",
+  "seconds": 147.1847200607881,
+  "new_forwards": 336,
+  "original_cache_hits": 84,
+  "resumed_hits": 0,
+  "cache_directory": "/home/data/users/shenc/tta_cue_selectivity_depth_v1/85c0a3de5c4810ad977d5eddb42c6864253d92ea7eaafccef087458cc34ab10a"
+}

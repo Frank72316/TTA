@@ -1,0 +1,18 @@
+{
+  "sha": {
+    "frames.csv": "482234c0fe4c244e291cc85906f01c0b34f9775537899bfc1f0ff9d58ff5978b",
+    "run.py": "0a9ee7a18f1e21754a595ef4df481751b3e11b2ecf9c8133b9a29f1b7e9ac126",
+    "protocol.md": "53f12ac2be49448075d7fd7ff3c0d033743fc8d15dcfeb5f7322da1e889be379",
+    "../cue_views.py": "2e0c97c18371b29108fcdfe6b8f3064abe6a76fd886754a1a8df749b0de0d639"
+  },
+  "model": "nvidia/segformer-b0-finetuned-ade-512-512",
+  "revision": "489d5cd81a0b59fab9b7ea758d3548ebe99677da",
+  "weights": {
+    "config.json": "209caa9091e4632f7c8883c11170cd08ad29af68b23c09590aa4a5befb1a2a7f",
+    "model.safetensors": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+    "preprocessor_config.json": "8039d1d210abaa7117ad78e58cdfd6141a2ec72c03dae891b3cd76737e422c6c"
+  },
+  "labels_sha": "41ca93a5ea89b950062d76b2292abc7cdf2035b21ee0754fc00e8fe10e6daeb3",
+  "rgb_zip_sha": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "rooms": 84
+}

@@ -1,0 +1,11 @@
+{
+  "shard": 4,
+  "shards": 6,
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.0",
+  "threads": 4,
+  "device": "Asus CPU FP32",
+  "forwards": 70,
+  "hits": 0,
+  "seconds": 44.367834999226034
+}

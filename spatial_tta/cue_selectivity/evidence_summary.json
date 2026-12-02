@@ -1,0 +1,52 @@
+{
+  "scenes": 83,
+  "total": 84,
+  "labels_sha256": "41ca93a5ea89b950062d76b2292abc7cdf2035b21ee0754fc00e8fe10e6daeb3",
+  "archive_sha256": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "frames_sha256": "71727af4afee47c809d372b1f4cfc442f021c6a5cf629b79115f2f5f08881cf5",
+  "source": "ankurhanda/nyuv2-meta-data/labels40.mat",
+  "sem_only": 89732,
+  "depth_only": 93870,
+  "sem_Y": {
+    "mean": 76.7535159278937,
+    "lo": 74.62428516498511,
+    "hi": 78.7960409110642,
+    "positive": 83
+  },
+  "sem_C": {
+    "mean": 70.9710321352738,
+    "lo": 68.67280295739148,
+    "hi": 73.21835811293226,
+    "positive": 83
+  },
+  "depth_Y": {
+    "mean": 80.45200575754416,
+    "lo": 78.19038430205683,
+    "hi": 82.51140560196141,
+    "positive": 83
+  },
+  "depth_C": {
+    "mean": 70.60528235995655,
+    "lo": 68.06940087207094,
+    "hi": 72.86635823433933,
+    "positive": 83
+  },
+  "sem_CminusY": {
+    "mean": -5.7824837926199,
+    "lo": -7.260902886548837,
+    "hi": -4.3312521278724025,
+    "positive": 15
+  },
+  "depth_CminusY": {
+    "mean": -9.846723397587612,
+    "lo": -11.220993026503425,
+    "hi": -8.485971827347148,
+    "positive": 5
+  },
+  "association_interaction": {
+    "mean": 4.0642396049677085,
+    "lo": 2.304358173808526,
+    "hi": 5.791230240362799,
+    "positive": 58
+  }
+}

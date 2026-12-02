@@ -1,0 +1,18 @@
+{
+  "model": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+  "revision": "8078d68a9c75a972131914f6afd0c1723be0da7f",
+  "weights": {
+    "model.safetensors": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+    "config.json": "0b1d9fc591693d16b864249a9cfcf5264c8c00be999c1643fa1c64dc105d55f8",
+    "preprocessor_config.json": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063"
+  },
+  "archive_sha": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "old_frames_sha": "71727af4afee47c809d372b1f4cfc442f021c6a5cf629b79115f2f5f08881cf5",
+  "n": 84,
+  "files": {
+    "frames.csv": "880a7e5213f7e2d2785bb86faf78672db0b3c7b7da8fb7a5e5407b54fe5b40b1",
+    "protocol.md": "c2556d1dc031f23b0cbc4a14af25b9b855067c91c273fb717488559506368c53",
+    "../cue_views.py": "2e0c97c18371b29108fcdfe6b8f3064abe6a76fd886754a1a8df749b0de0d639",
+    "run.py": "50553b052297baa2b0441562b06e9f5501eb77f07ddae60ddea958089bd25da7"
+  }
+}
