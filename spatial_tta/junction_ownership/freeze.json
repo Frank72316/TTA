@@ -1,0 +1,17 @@
+{
+  "base": "660eb537a5cde1d6fc20ad6c193824aa41421add",
+  "hashes": {
+    "inputs.csv": "0cade017704d362a6321182942cac6862f1883f8bf0c65c53ec289c228ebf79b",
+    "sites.csv": "1a0fd30de54a494351306b7a37cdc6141e08599ea63ba3d871459fd0015fc42f",
+    "frames.csv": "71727af4afee47c809d372b1f4cfc442f021c6a5cf629b79115f2f5f08881cf5",
+    "layouts.csv": "bed3db0ed571dac5adfedd9e0d394c503d41f6b0cf09c08452cf9c8db8c8e31c",
+    "protocol.md": "d331be5819cc4522eacb62b3602481621423abba84e0b877815c32ed73d019d8",
+    "junction.py": "f95611a80b0ccdfe2976bc4e6b4f745f6eb9caae95aa8f3446426dbc97e4a1af",
+    "run.py": "5773957885a0f1da6d27028ce0ca570dc03895b7d93d2b42b5bb2ff2a6b365d9"
+  },
+  "archive": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "opencv": "4.10.0",
+  "layouts": 48,
+  "frames": 84,
+  "rules": "fixed before model scores"
+}

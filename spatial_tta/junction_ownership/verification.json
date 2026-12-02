@@ -1,0 +1,36 @@
+{
+  "two_d_transitions": {
+    "O": {
+      "wrong_to_wrong": 20,
+      "correct_to_correct": 28
+    },
+    "cap": {
+      "wrong_to_wrong": 20,
+      "correct_to_correct": 28
+    }
+  },
+  "depth_site_transitions": {
+    "O": {
+      "correct_to_correct": 220,
+      "wrong_to_wrong": 15
+    },
+    "cap": {
+      "correct_to_correct": 218,
+      "wrong_to_wrong": 15,
+      "wrong_to_correct": 2
+    }
+  },
+  "depth_rooms_with_any_change": {
+    "O": 0,
+    "cap": 2
+  },
+  "geometry_correct_sites": 156,
+  "geometry_total_sites": 235,
+  "two_d_topology_exploratory": {
+    "consistent": 108,
+    "reversed": 0,
+    "other": 74
+  },
+  "zero_changed_48_upper95": 0.06050340934889431,
+  "zero_changed_71_upper95": 0.04131565870690945
+}
