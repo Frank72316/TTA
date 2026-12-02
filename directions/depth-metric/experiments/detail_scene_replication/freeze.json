@@ -1,0 +1,36 @@
+{
+  "model": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+  "revision": "8078d68a9c75a972131914f6afd0c1723be0da7f",
+  "weights": {
+    "model.safetensors": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+    "config.json": "0b1d9fc591693d16b864249a9cfcf5264c8c00be999c1643fa1c64dc105d55f8",
+    "preprocessor_config.json": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063"
+  },
+  "archive_sha": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "seed": 20261202,
+  "prior_commit": "e9a3f0783d1693d8f3965b4111b4f6b421496062",
+  "official_frames": 654,
+  "official_rooms": 215,
+  "excluded_rooms": 84,
+  "eligible_frames": 436,
+  "selected_rooms": 131,
+  "selected_in_early64_or_later128": 70,
+  "prior_room_overlap": [],
+  "prior_key_overlap": [],
+  "files": {
+    "protocol.md": "768bcfcca8118786ee9e4c2582739b1434abe3ef91302c0b3dca7be4d55c68f4",
+    "frames.csv": "e1256f6a6e95420292896cb18dcf01dd0da51cd37cc4da4dfbc52e2262bc2120",
+    "freeze.py": "86c4ef93c7a6487055281d5402c468e19a064a39c439777bc4def03cd0c317e4",
+    "infer.py": "29485b9d1fda94374843b3764011eb60e175e8f98c95f301bdf116c9c09949db",
+    "asus.sh": "d79a9367905ebffc62917c23d18a419d5990ffc8b6ff65c119f852f68427f9cf",
+    "analyze.py": "03a7aaa0dd8d41641565f5e6da0e6d817374fd6c87007fe7d86d95c23581baa6",
+    "../../../../P3/depth_detail_accuracy/frames.csv": "880a7e5213f7e2d2785bb86faf78672db0b3c7b7da8fb7a5e5407b54fe5b40b1",
+    "../../../../P3/depth_detail_accuracy/freeze.json": "651020f29e88be08334fd97c97ea10dd7415099cbd496f80134dce2f259a0702",
+    "../../../../P3/depth_detail_accuracy/run.py": "1c3962e23d65b8f34314b4ce3e4d7cc936378b07190eb9d6c8a7ae4fc32e7477",
+    "../../../../P3/depth_detail_accuracy/analyze.py": "cefeddae091d052223aecb9b6d4597af79839557655a907998f8b59f8bbf28c0",
+    "../../../../P3/depth_detail_accuracy/runtime.json": "fbaaec2c52488befa9e8363e5580d8df99ee3228b227efc2bc2e0b509dc492e4",
+    "../../../../P3/depth_pairing_scene_holdout/official_test_scenes.csv": "ea1a728df4c6a24de1f03026837f1bf440d9c607f760c42383d4bcd79fc2ff10",
+    "../../../../P3/depth_pairing_scene_holdout/history.csv": "39233ab745b2c231434b6035059f77d85be63b1014f56f9cb3ca9033348bb590",
+    "../../../../quality_tta/distortion_cues/intervention.py": "765533b8fde3e177a2164a3ace7aa22cd43523cae1cbcace5abdb934021ca15c"
+  }
+}
