@@ -41,5 +41,6 @@
 | P3 多曝光深度门控 | `completed` | 2026-11-30 | +0.01418 m²，区间跨零；亮度门控留出更差 | 无 |
 | P3 模拟阴影 Gamma | `completed` | 2026-12-01 | 额外收益 −0.395 mm [−0.790, +0.022] | 无 |
 | P3 深度细节削弱 | `active` | 2026-12-02 | MAE −8.97 mm [5.17, 12.74]；待外部复验 | 米制深度 |
+| 深度细节削弱换房间复验 | `active` | 2026-12-02 | 131 个与上轮 84 房间互斥的房间；协议冻结，结果未读 | [`protocol`](../directions/depth-metric/experiments/detail_scene_replication/protocol.md) |
 | 图像质量细节位置 | `completed` | 2026-12-02 | 未跨库复现；BRISQUE TID 0/25 | 仅新失真族重启 |
 | T 形交点 TTA | `completed` | 2026-12-02 | 线索 71.54%，但 TTA 无增益 | 线索测量保留 |
