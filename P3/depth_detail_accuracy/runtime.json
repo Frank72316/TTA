@@ -1,0 +1,11 @@
+{
+  "device": "Asus CPU FP32",
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.0",
+  "rooms": 84,
+  "new_forwards": 168,
+  "original_cache": 84,
+  "resume_hits": 0,
+  "seconds": 77.78687189798802,
+  "cache": "/home/data/users/shenc/tta_depth_detail_accuracy_v1/651020f29e88be08334fd97c97ea10dd7415099cbd496f80134dce2f259a0702"
+}

@@ -1,0 +1,11 @@
+{
+  "rooms": 84,
+  "frame_policy_cells": 252,
+  "unique_valid_pixels": 25804800,
+  "matched_historical_baselines": 84,
+  "max_baseline_mae_difference_mm": 2.2737367544323206e-13,
+  "per_frame_sha256": "eb844a540fbac4b571fe8558f723b3ad11524deb5024f7ac7f4cda56a433b8da",
+  "bootstrap_unit": "room",
+  "bootstrap_samples": 10000,
+  "seed": 20261202
+}

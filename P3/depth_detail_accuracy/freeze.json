@@ -1,0 +1,19 @@
+{
+  "model": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+  "revision": "8078d68a9c75a972131914f6afd0c1723be0da7f",
+  "weights": {
+    "model.safetensors": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+    "config.json": "0b1d9fc591693d16b864249a9cfcf5264c8c00be999c1643fa1c64dc105d55f8",
+    "preprocessor_config.json": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063"
+  },
+  "archive_sha": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "files": {
+    "protocol.md": "c7cda874af1e6d89293d4723f6b7e3a52a89c4dfc369d0cad01aac087df947cc",
+    "frames.csv": "880a7e5213f7e2d2785bb86faf78672db0b3c7b7da8fb7a5e5407b54fe5b40b1",
+    "run.py": "1c3962e23d65b8f34314b4ce3e4d7cc936378b07190eb9d6c8a7ae4fc32e7477",
+    "../../quality_tta/distortion_cues/intervention.py": "765533b8fde3e177a2164a3ace7aa22cd43523cae1cbcace5abdb934021ca15c",
+    "../../spatial_tta/junction_ownership/depth_audit.csv": "631fb5d9542b1e9234f85003bd886c5cb6b55ca7710245ceaee6f873aab0c7af",
+    "../../spatial_tta/junction_ownership/depth_run.json": "5f301e2092dcbcd3271204e64fed39d93c2595befbce0c975c4fbb6861c7731b",
+    "../../spatial_tta/cue_selectivity/depth/per_frame.csv": "4cf3faa98c69813b8bd6ae12354e9beb296e294efcdc7120b0b264315fc6e0f4"
+  }
+}

@@ -6,6 +6,8 @@
 
 **空间 TTA。** 在同一张有双重标注的照片上，检验明暗或颜色边缘分别携带多少类别边界、深度跳变信息，再测加强该线索能否让冻结模型在对应任务上超过原图。首项实验使用 84 个 NYU 房间。[研究依据](spatial_tta/cue_selectivity/research.md) · [实验报告](spatial_tta/cue_selectivity/report.md)
 
+**绝对深度精度。** 在同一批 84 个 NYU 房间中，原图与削弱方向杂乱细节的视图融合，整幅图平均绝对深度误差降低 8.97 mm，房间配对 95% 区间为 [5.17, 12.74] mm。[米制深度实验](P3/depth_detail_accuracy/report.md)
+
 **P4 双轨方向已废弃，结果已归档。** 分割和米制深度的冻结主比较区间均跨零，已有证据和复算入口保留在 P4。[P4 结果归档](P4/README.md) · [历史双轨设计](doc/下一轮双轨实验细则.md)
 
 历史结果、冻结输入和离线复算命令见[研究交接](handoff.md)。P1/P2 交接报告第 5–7 页可查看真实候选的原图、扰动图与分数。[P1/P2 报告](tta_project_handoff/TTA阶段交接报告.pdf) · [重建说明](tta_project_handoff/README.md) · [P3 历史报告](tta_project_handoff/P3交接报告.md)
