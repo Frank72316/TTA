@@ -1,5 +1,10 @@
 # P4 · NYU 米制深度错误定位复验
 
+> **状态：`retired`** · 2026-12-01
+> **原因**：同预算主比较 B→C +0.00426 [−0.00123, +0.00999] 跨零；显式分歧没有可靠独立贡献。
+> **替代**：[`directions/_retired/error-localization/`](../../directions/_retired/error-localization/README.md)；S→C/边界信号归入 [`directions/depth-metric/`](../../directions/depth-metric/README.md)。
+> **保留**：结果、逐图风险表、CPU 复算；不再扩展。
+
 2026-12-01 · Depth Anything V2 Metric Indoor Small · 冻结留出评测
 
 **第二张翻转图改善了相对强单图基线的错误排序。** 完整双视图 C 相对单图 S 的 AURC 增益为 **0.00877**，场景配对 95% 区间为 **[0.00388, 0.01355]**。在同为两次推理的主比较中，加入显式翻转差使 AURC 从 0.23377 降至 0.22951，增益为 **0.00426**，区间为 **[−0.00123, 0.00999]**。主区间跨零，按冻结规则在本次室内复验处收束。室外扩展要求主增益的区间下限大于零且相对单图方向为正。[冻结条件](../../doc/下一轮双轨实验细则.md) · [留出汇总](holdout/summary.json)
