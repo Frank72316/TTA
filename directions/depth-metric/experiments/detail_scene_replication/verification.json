@@ -1,0 +1,27 @@
+{
+  "rooms": 131,
+  "scenes_in_previous": 84,
+  "shared_rooms": 0,
+  "shared_frames": 0,
+  "official_test_rooms": 215,
+  "rows": 655,
+  "shared_valid_counts": true,
+  "pixel_mask_hashes_compared": true,
+  "unique_valid_pixels": 40243200,
+  "convexity_policy_pairs_checked": 262,
+  "metric_units": {
+    "mae_mm": "mm",
+    "rmse_mm": "mm",
+    "absrel": "ratio",
+    "delta1_percent": "percent"
+  },
+  "bootstrap_unit": "room",
+  "bootstrap_samples": 10000,
+  "seed": 20261202,
+  "sha256": {
+    "frames.csv": "e1256f6a6e95420292896cb18dcf01dd0da51cd37cc4da4dfbc52e2262bc2120",
+    "per_frame.csv": "222f0ae7969179502d3e9e917ab15d6493098d2a5cb0cf9503534731e8fe3ad1",
+    "room_metrics.csv": "1b922881144e6c3e6016e3adaf0b4d344d4f3fbf7cf04f56ae147a8630ebff10",
+    "summary.csv": "c912d726b86d52e35810d9abe1e60e00e4005601c473f99a3ff13cddbc0bc46a"
+  }
+}

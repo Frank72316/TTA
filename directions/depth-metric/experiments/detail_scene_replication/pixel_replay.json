@@ -1,0 +1,18 @@
+{
+  "rooms": 131,
+  "predicted_views_checked": 393,
+  "room_policies_checked": 655,
+  "unique_valid_pixels": 40243200,
+  "ensemble_identities_checked_per_metric": 262,
+  "largest_absolute_discrepancies": {
+    "mae_mm": 0.0,
+    "mse_m2": 0.0,
+    "absrel": 0.0,
+    "delta1_count": 0,
+    "ensemble_mse_identity_m2": 4.157264810178418e-15,
+    "ensemble_mae_identity_mm": 4.99708781298569e-13
+  },
+  "archive_sha256": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "per_frame_sha256": "222f0ae7969179502d3e9e917ab15d6493098d2a5cb0cf9503534731e8fe3ad1",
+  "added_model_forwards": 0
+}

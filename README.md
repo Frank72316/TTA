@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | 偏好排序 | `completed` | 多视图 TTA 能否改善人评偏好排序？ | 单图原图仍最好；通用 TTA 无稳定净收益 | [`preference-ranking`](directions/preference-ranking/README.md) |
 | 细粒度 HPS | `retired` / `paused` | 题型/部位裁窗能否恢复整图分差或颜色属性？ | 题型条件空；同部位更差；颜色待验 | [`fine-grained-hps`](directions/fine-grained-hps/README.md) |
-| 米制深度 | `active` | 第二次视图或细节干预能否改善深度？ | 细节削弱 MAE −8.97 mm；边界/反向有小正信号 | [`depth-metric`](directions/depth-metric/README.md) |
+| 米制深度 | `active` | 第二次视图或细节干预能否改善深度？ | 两批 NYU 房间均有改善，单用处理图在复验批少错 15.33 mm | [`depth-metric`](directions/depth-metric/README.md) |
 | 语义分割 | `retired` / `paused` | 翻转能否定位原图分割错误？ | 主比较跨零；显式 TV 无贡献 | [`segmentation`](directions/segmentation/README.md) |
 | 左右方位 | `paused` | 奖励模型能否判断左右关系？ | 全图盲视；裁图+名词 52/64 vs 20/64 | [`spatial-relations`](directions/spatial-relations/README.md) |
 | 空间线索 | `active` | 明暗/色度/T 交点对边界任务各有多少信息？ | 预设通道选择失败；色度削弱跨任务相反 | [`spatial-cues`](directions/spatial-cues/README.md) |

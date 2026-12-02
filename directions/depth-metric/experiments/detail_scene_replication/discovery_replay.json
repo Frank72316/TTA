@@ -1,0 +1,19 @@
+{
+  "analysis": "retrospective secondary",
+  "scene_overlap": 0,
+  "rooms": 84,
+  "verified_maps": 252,
+  "verified_published_MAE": 252,
+  "maximum_abs_difference_mm": 2.2737367544323206e-13,
+  "valid_pixels": 25804800,
+  "added_forwards": 0,
+  "bootstrap_draws": 10000,
+  "seed": 20261202,
+  "archive_sha256": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "source_sha256": {
+    "audit.csv": "db94fadbe6719e03afb429b608b145e3e464d447b866e1d3896d87cc72d62af4",
+    "frames.csv": "880a7e5213f7e2d2785bb86faf78672db0b3c7b7da8fb7a5e5407b54fe5b40b1",
+    "per_frame.csv": "eb844a540fbac4b571fe8558f723b3ad11524deb5024f7ac7f4cda56a433b8da",
+    "freeze.json": "651020f29e88be08334fd97c97ea10dd7415099cbd496f80134dce2f259a0702"
+  }
+}

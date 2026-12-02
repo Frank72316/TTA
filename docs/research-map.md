@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 偏好排序 | `completed` | 多视图 TTA 能否改善人评偏好排序？ | 单图原图仍最好；增加视图没有稳定净收益 | [`preference-ranking`](../directions/preference-ranking/README.md) |
 | 细粒度 HPS | `retired` / `paused` | 知道题型或部位，能否更好地恢复整图分差？ | 题型条件为空；同部位窗更差；颜色属性未确认 | [`fine-grained-hps`](../directions/fine-grained-hps/README.md) |
-| 米制深度 | `active` | 第二次视图或细节干预能否改善米制深度？ | 细节削弱视图使 MAE 降低 8.97 mm；边界/反向有小正信号 | [`depth-metric`](../directions/depth-metric/README.md) |
+| 米制深度 | `active` | 第二次视图或细节干预能否改善米制深度？ | 两批房间上的改善方向一致，复验批单用处理图比双视图少错 7.18 mm | [`depth-metric`](../directions/depth-metric/README.md) |
 | 语义分割 | `retired` / `paused` | 翻转能否定位原图分割错误？ | 主比较跨零；显式 TV 无独立贡献 | [`segmentation`](../directions/segmentation/README.md) |
 | 左右方位 | `paused` | 奖励模型能否判断物体左右关系？ | 全图盲视；裁半图 + 名词评分可修复到 52/64 | [`spatial-relations`](../directions/spatial-relations/README.md) |
 | 空间线索 | `active` | 明暗/色度/T 交点对类别边界和深度跳变各有多少信息？ | 预设通道选择失败；色度削弱出现跨任务相反效应 | [`spatial-cues`](../directions/spatial-cues/README.md) |
@@ -39,6 +39,7 @@
 | 结果 | 数值 | 范围 | 入口 |
 |---|---:|---|---|
 | 深度细节削弱，绝对 MAE | **−8.97 mm [5.17, 12.74]**，相对 −1.41% | 84 NYU 房间，2 倍推理 | [`P3/depth_detail_accuracy`](../P3/depth_detail_accuracy/report.md) |
+| 同方案跨房间复验 | **少错 8.15 mm [4.87, 11.35]**；单用处理图少错 15.33 mm | 131 个互斥的 NYU 房间 | [复验报告](../directions/depth-metric/experiments/detail_scene_replication/report.md) |
 | 深度反向平移配对 | **+0.001088 m² [+0.000390, +0.002255]** | 84 独立场景 / 218 帧 | [`P3/depth_pairing_scene_holdout`](../P3/depth_pairing_scene_holdout/report.md) |
 | 左右方位裁图 + 名词评分 | **52/64 vs 20/64，+50 pp [+32.81, +65.62]** | COCO 64 对，HPS v2.1 | [`P2/spatial_crop_tta`](../P2/spatial_crop_tta/report.md) |
 | 深度边界第二视图（探索） | B→C **+0.00466 [0.00071, 0.00892]** | NYU 2 步边界，218 帧 | [`P4/depth_nyu`](../P4/depth_nyu/report.md) |

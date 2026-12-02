@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | 偏好排序 | `completed` | 2026-11-30 | TTA 能否改善人评偏好排序 | 单图原图仍最好；通用 TTA 无净收益 | [`directions/preference-ranking/`](../directions/preference-ranking/README.md) |
 | 细粒度 HPS | `retired` / `paused` | 2026-11-30 | 题型/部位裁窗能否恢复全图分差或颜色属性 | 题型条件空；同部位更差；颜色待验 | [`directions/fine-grained-hps/`](../directions/fine-grained-hps/README.md) |
-| 米制深度 | `active` | 2026-12-02 | 第二次视图/细节干预能否改善深度 | 细节削弱 MAE −8.97 mm；边界/反向有小正信号 | [`directions/depth-metric/`](../directions/depth-metric/README.md) |
+| 米制深度 | `active` | 2026-12-02 | 测试时细节干预能否改善米制深度 | 双视图在两批房间少错 8.97、8.15 mm，单用处理图在复验批少错 15.33 mm | [`directions/depth-metric/`](../directions/depth-metric/README.md) |
 | 语义分割 | `retired` / `paused` | 2026-12-01 | 翻转能否定位原图错误 | 主比较跨零；显式 TV 无贡献；夜间/边界待验 | [`directions/segmentation/`](../directions/segmentation/README.md) |
 | 左右方位 | `paused` | 2026-11-30 | 奖励模型能否判断左右；裁图能否修复 | 全图盲视；裁图+名词 52/64 vs 20/64 | [`directions/spatial-relations/`](../directions/spatial-relations/README.md) |
 | 空间线索 | `active` | 2026-12-02 | 明暗/色度/T 交点对边界任务的选择性 | 预设通道选择失败；色度削弱分割/深度相反 | [`directions/spatial-cues/`](../directions/spatial-cues/README.md) |
@@ -41,5 +41,6 @@
 | P3 多曝光深度门控 | `completed` | 2026-11-30 | +0.01418 m²，区间跨零；亮度门控留出更差 | 无 |
 | P3 模拟阴影 Gamma | `completed` | 2026-12-01 | 额外收益 −0.395 mm [−0.790, +0.022] | 无 |
 | P3 深度细节削弱 | `active` | 2026-12-02 | MAE −8.97 mm [5.17, 12.74]；待外部复验 | 米制深度 |
+| 细节削弱的跨房间复验 | `completed` | 2026-12-02 | 131 间双视图少错 8.15 mm [4.87, 11.35]，单用处理图比双视图再少错 7.18 mm | [报告](../directions/depth-metric/experiments/detail_scene_replication/report.md) |
 | 图像质量细节位置 | `completed` | 2026-12-02 | 未跨库复现；BRISQUE TID 0/25 | 仅新失真族重启 |
 | T 形交点 TTA | `completed` | 2026-12-02 | 线索 71.54%，但 TTA 无增益 | 线索测量保留 |
