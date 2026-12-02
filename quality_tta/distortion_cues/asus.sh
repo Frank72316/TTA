@@ -10,13 +10,13 @@ case "$1" in
     dataset=$3
     workers=$4
     for ((i=0;i<workers;i++)); do
-        "$PY" -B run.py score --model "$model" --dataset "$dataset" --shard "$i" --workers "$workers" &
+        "$PY" -B medium.py score --model "$model" --dataset "$dataset" --shard "$i" --workers "$workers" &
         pids[i]=$!
     done
     status=0
     for pid in "${pids[@]}"; do wait "$pid" || status=1; done
     exit "$status" ;;
-  export) "$PY" -B run.py export ;;
+  export) "$PY" -B medium.py export ;;
   check) "$PY" -B intervention.py ;;
   analyze) "$PY" -B analyze.py ;;
   *) echo "use: score <brisque|secondary> <kadid|tid> <workers>, export, check or analyze" >&2; exit 2 ;;
