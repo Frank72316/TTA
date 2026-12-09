@@ -1,0 +1,29 @@
+{
+  "rooms": 215,
+  "recomputed_source_view_hashes": 1720,
+  "depth_jump_band_pixels": 4045387,
+  "verified_mask_band_overlaps": 1075,
+  "all_five_actual_signed_histograms_match_in_every_room": true,
+  "opposite_sharpening_verified": 430,
+  "added_model_forwards": 0,
+  "slic_low_mask_overlap_fraction": {
+    "shifted_low": {
+      "mean": 0.7160108203576235,
+      "median": 0.7122441590526697,
+      "q25": 0.6891652091596012,
+      "q75": 0.7445446251366246
+    },
+    "grid_low": {
+      "mean": 0.7375971489611198,
+      "median": 0.7396991003250926,
+      "q25": 0.7143602851516173,
+      "q75": 0.7588666537570462
+    },
+    "pixel_low": {
+      "mean": 0.6434117742729578,
+      "median": 0.6452219714070729,
+      "q25": 0.6224657089917567,
+      "q75": 0.6634733855303577
+    }
+  }
+}

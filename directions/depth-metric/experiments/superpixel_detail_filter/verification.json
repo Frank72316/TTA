@@ -1,0 +1,48 @@
+{
+  "verified_room_count": 215,
+  "verified_depth_metric_rows": 1720,
+  "verified_boundary_count_rows": 1075,
+  "source_rgb_hash_matches": 1075,
+  "mask_dose_count_checks": 1075,
+  "verified_frozen_files": 15,
+  "primary_interval": {
+    "rooms": 215,
+    "point": -1.948433161051222,
+    "low": -4.169514756514774,
+    "high": 0.23454912196200992
+  },
+  "secondary_segmentation_interval": {
+    "rooms": 215,
+    "point": 0.09856355221024804,
+    "low": -0.0011172266965892657,
+    "high": 0.19761098012596318
+  },
+  "segmentation_missing_reference_edges": [],
+  "baseline_original_processor_hash_matches": 215,
+  "baseline_GPU_minus_prior_CPU_MAE_mm": {
+    "mean": 0.0005496321247234878,
+    "median_abs": 0.0006523526583919192,
+    "max_abs": 0.0037038322849411998
+  },
+  "actual_runs": {
+    "depth": {
+      "unique_predictions": 1720,
+      "added_forwards": 1720,
+      "smoke_cache_hits": 0,
+      "full_cache_hits": 16,
+      "other_preexisting_hits": 0,
+      "verified_smoke_hashes": 16,
+      "gpu_uuid": "GPU-eff704a9-58a2-0aba-670d-6267c5a7381d"
+    },
+    "segmentation": {
+      "unique_predictions": 1075,
+      "added_forwards": 1075,
+      "smoke_cache_hits": 0,
+      "full_cache_hits": 10,
+      "other_preexisting_hits": 0,
+      "verified_smoke_hashes": 10,
+      "gpu_uuid": "GPU-f7738e57-b66d-e630-5ab4-ae0afd8e84d3"
+    }
+  },
+  "added_model_forwards_in_replay": 0
+}

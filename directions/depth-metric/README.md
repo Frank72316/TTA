@@ -1,6 +1,6 @@
 # 米制深度
 
-> **状态：`active`** · 2026-12-02
+> **状态：`active`** · 2026-12-10
 > **原因**：细节削弱的双视图方案在两批互斥的 NYU 房间使 MAE 分别降低 8.97 和 8.15 mm，单用处理图的改善更大。跨数据集复验待完成。
 > **替代**：不替代；通用翻转错误定位已拆到 [`_retired/error-localization`](../_retired/error-localization/README.md)。
 > **保留**：所有深度预测缓存、逐图误差、场景级区间和 CPU 复算。
@@ -27,6 +27,7 @@
 
 | 实验 | 结果 | 入口 |
 |---|---|---|
+| 真实超像素选区对错位分区 | 215 间中，真实分区轮廓更贴近深度跳变，但区域内削弱细节的深度额外收益为 −1.95 mm [−4.17, +0.23] | [报告](experiments/superpixel_detail_filter/report.md) · [协议](experiments/superpixel_detail_filter/protocol.md) |
 | 细节削弱的跨房间复验 | 新 131 间中 93 间双视图改善，单用处理图的平均 MAE 最低 | [报告](experiments/detail_scene_replication/report.md) · [复算](experiments/detail_scene_replication/README.md) |
 | 细节削弱与绝对精度 | MAE −8.97 mm [5.17, 12.74]；61/84 改善 | [报告](../../P3/depth_detail_accuracy/report.md) · [协议](../../P3/depth_detail_accuracy/protocol.md) |
 | 反向平移配对（218 帧留出） | +0.001088 m² [+0.000390, +0.002255] | [报告](../../P3/depth_pairing_scene_holdout/report.md) |

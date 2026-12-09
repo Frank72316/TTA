@@ -20,7 +20,9 @@
 
 已废弃：[错误定位（P4 双轨）](directions/_retired/error-localization/README.md) · [HPS 分差恢复](directions/_retired/hps-margin-recovery/README.md)。
 
-## 2. 最新结果（2026-12-02）
+## 2. 最新结果（2026-12-10）
+
+同一批 215 张 NYU 照片上，真实超像素的轮廓比错位分区更贴近真值边界。按整区亮度连贯度选位置削弱细节时，真实超像素相对原图少错 7.72 mm，相对错位分区的额外深度收益为 −1.95 mm [−4.17, +0.23]。同图分割预测相对原图的边界 F1 变化为 −0.014 个百分点 [−0.137, +0.108]。[实验报告](directions/depth-metric/experiments/superpixel_detail_filter/report.md)
 
 **选择性削弱亮度细节的深度精度改善已在同库的另一批房间复现。** 原图与处理图各推理一次再平均，在首批 84 间少错 **8.97 mm [5.17, 12.74]**，在另 131 间少错 **8.15 mm [4.87, 11.35]**。后一批单用处理图，比原图少错 **15.33 mm [8.76, 21.79]**。跨数据集与跨模型有待验证。[首批报告](P3/depth_detail_accuracy/report.md) · [复验报告](directions/depth-metric/experiments/detail_scene_replication/report.md)
 
