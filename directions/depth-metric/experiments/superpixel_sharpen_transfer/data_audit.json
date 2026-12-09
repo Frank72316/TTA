@@ -1,0 +1,27 @@
+{
+  "dataset": "iBims-1 official core MAT VGA",
+  "version": "MediaTUM 1455541",
+  "archive_sha512": "cae479ad99ca57f358ab46af496a36634e52cbde6aa0c140bae1a46b7cdbcb1f16578b560e500bb48947eae9e83eed4eb1abd1366ea2e99a5cc1359d4cfc0ae1",
+  "imagelist_sha512": "45d62faf9055cb68ce52182104486cf2fde9bf5b94da7ffac2ac7697b99d9b6c192dbe15f7d7b581841c05f6be535079c5975dbd197d1d2b8e299347f94fd2f4",
+  "frames_sha256": "c8fc5e1420070983c53f0fd2457ffe1bcbd0212c06f7efcb1e04bc9705766f9e",
+  "core_images": 100,
+  "valid_pixel_sum": 28530051,
+  "scene_type_counts": {
+    "corridor": 10,
+    "factory": 8,
+    "kitchen": 8,
+    "lab": 11,
+    "lectureroom": 10,
+    "livingroom": 15,
+    "meetingroom": 8,
+    "office": 8,
+    "restaurant": 12,
+    "restroom": 2,
+    "storageroom": 8
+  },
+  "cluster_definition": "filename prefix; physical room identifiers unavailable",
+  "depth_unit": "metre",
+  "evaluation_range_m": "finite 0 < depth <= 10",
+  "included_where": "mask_transp == 1 and mask_invalid == 1",
+  "duplicate_rgb_images": 0
+}
