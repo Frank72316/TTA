@@ -1,0 +1,37 @@
+{
+  "rooms": 215,
+  "depth_cells": 1935,
+  "seg_cells": 1935,
+  "cross_task_rgb_matches": 1935,
+  "valid_depth_pixels": 66048000,
+  "no_depth_jump_rooms": [],
+  "no_semantic_edge_rooms": [],
+  "bootstrap": {
+    "unit": "whole room",
+    "replicates": 10000,
+    "seed": 20261210
+  },
+  "primary": {
+    "cohort": "all",
+    "rooms": 215,
+    "metric": "mae_mm",
+    "kind": "paired_gain",
+    "term": "core_advantage_true_soft",
+    "role": "primary",
+    "positive_favors": "true_core_soft",
+    "unit": "mm",
+    "estimate": 1.7287340779194023,
+    "ci_low": -1.3185785698106078,
+    "ci_high": 4.923952361229971,
+    "improved": 115,
+    "worsened": 100,
+    "tied": 0
+  },
+  "checked": "Room identity, RGB equality, valid pixel and boundary support, 4 depth metrics and BF1 from counts",
+  "files": {
+    "frames.csv": "707abe463dfd373c8f333119f782d09291d8d832861672a4d4da442166be5e7d",
+    "per_depth.csv": "45e7889d37fd72e4c94f8204dc462e05d479dfba5001540e9deec66d2c995eed",
+    "per_seg.csv": "98136d27777d08ec5a9028b3fb897f46f879493df8b722b29a4dd5feb7bcb7c4",
+    "summary.csv": "0fd46e742a6e6e544c89158b77a08545bf2ed9e6dc6f92294655693d42cf3714"
+  }
+}

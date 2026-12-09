@@ -1,0 +1,12 @@
+{
+  "rooms": 215,
+  "matched_rgb_hashes_per_task": 1935,
+  "signed_histogram_matched_rooms": 215,
+  "sharp_soft_reversals_checked": 860,
+  "true_rim_core_shared_pixels": 0,
+  "shifted_rim_core_shared_pixels": 0,
+  "mean_modified_pixels_per_arm": 34281.158139534884,
+  "min_modified_pixels": 18925,
+  "max_modified_pixels": 46929,
+  "model_forwards": 0
+}

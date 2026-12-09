@@ -28,6 +28,7 @@
 | 实验 | 结果 | 入口 |
 |---|---|---|
 | 真实超像素选区对错位分区 | 215 间中，真实分区轮廓更贴近深度跳变，但区域内削弱细节的深度额外收益为 −1.95 mm [−4.17, +0.23] | [报告](experiments/superpixel_detail_filter/report.md) · [协议](experiments/superpixel_detail_filter/protocol.md) |
+| 修改超像素内部或轮廓 | 215 间中，内部削弱比轮廓削弱少错 1.73 mm [−1.32, 4.92]。探索性内部锐化比轮廓锐化少错 8.71 mm [5.29, 12.13] | [报告](experiments/superpixel_rim_core/report.md) · [协议](experiments/superpixel_rim_core/protocol.md) |
 | 细节削弱的跨房间复验 | 新 131 间中 93 间双视图改善，单用处理图的平均 MAE 最低 | [报告](experiments/detail_scene_replication/report.md) · [复算](experiments/detail_scene_replication/README.md) |
 | 细节削弱与绝对精度 | MAE −8.97 mm [5.17, 12.74]；61/84 改善 | [报告](../../P3/depth_detail_accuracy/report.md) · [协议](../../P3/depth_detail_accuracy/protocol.md) |
 | 反向平移配对（218 帧留出） | +0.001088 m² [+0.000390, +0.002255] | [报告](../../P3/depth_pairing_scene_holdout/report.md) |
@@ -51,6 +52,7 @@
 ## 下一步
 
 1. 在另一套有米制真值的 RGB-D 数据上冻结“单用处理图对单用原图”的 MAE 主比较，同预算检验这项增益。
+   超像素位置的候选干预为内部锐化，可在独立样本上匹配模型缩放后的实际扰动强度，并与轮廓锐化比较。
 2. 在独立数据上预注册“边界感知第二视图”，全窗作非劣效。
 3. 用现有缓存补 O/F/G × 算术/几何/调和的场景簇区间；只作为方法注记。
 

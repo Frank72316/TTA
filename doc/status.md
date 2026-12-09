@@ -43,5 +43,6 @@
 | P3 深度细节削弱 | `active` | 2026-12-02 | MAE −8.97 mm [5.17, 12.74]；待外部复验 | 米制深度 |
 | 细节削弱的跨房间复验 | `completed` | 2026-12-02 | 131 间双视图少错 8.15 mm [4.87, 11.35]，单用处理图比双视图再少错 7.18 mm | [报告](../directions/depth-metric/experiments/detail_scene_replication/report.md) |
 | 超像素选区与细节操作 | `completed` | 2026-12-10 | 215 间真实超像素削弱相对错位方案的深度收益 −1.95 mm [−4.17, +0.23]，真实分区贴合标签边界的程度更高 | [报告](../directions/depth-metric/experiments/superpixel_detail_filter/report.md) |
+| 超像素轮廓与内部 | `completed` | 2026-12-10 | 215 间的主比较中，内部削弱比轮廓削弱少错 1.73 mm [−1.32, 4.92]。探索性内部锐化相对原图少错 8.28 mm [5.85, 10.74] | [报告](../directions/depth-metric/experiments/superpixel_rim_core/report.md) |
 | 图像质量细节位置 | `completed` | 2026-12-02 | 未跨库复现；BRISQUE TID 0/25 | 仅新失真族重启 |
 | T 形交点 TTA | `completed` | 2026-12-02 | 线索 71.54%，但 TTA 无增益 | 线索测量保留 |
