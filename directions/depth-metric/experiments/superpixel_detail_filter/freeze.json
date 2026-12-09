@@ -1,0 +1,38 @@
+{
+  "base": "265c6c4",
+  "rooms": 215,
+  "theory_pdf_sha256": "c706bd4d15db9812f9d5d96a018023617139dd7a4d47ea686ea7156e8b617215",
+  "archive_sha": "860b5afa33b86fb74a7b65035338e8d443f10ef04419cd2f435947adbbb0aa7f",
+  "model": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+  "revision": "8078d68a9c75a972131914f6afd0c1723be0da7f",
+  "weights": {
+    "model.safetensors": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+    "config.json": "0b1d9fc591693d16b864249a9cfcf5264c8c00be999c1643fa1c64dc105d55f8",
+    "preprocessor_config.json": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063"
+  },
+  "seg_model": "nvidia/segformer-b0-finetuned-ade-512-512",
+  "seg_revision": "489d5cd81a0b59fab9b7ea758d3548ebe99677da",
+  "seg_weights": {
+    "config.json": "209caa9091e4632f7c8883c11170cd08ad29af68b23c09590aa4a5befb1a2a7f",
+    "model.safetensors": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+    "preprocessor_config.json": "8039d1d210abaa7117ad78e58cdfd6141a2ec72c03dae891b3cd76737e422c6c"
+  },
+  "labels_sha": "41ca93a5ea89b950062d76b2292abc7cdf2035b21ee0754fc00e8fe10e6daeb3",
+  "files": {
+    "../../../../P3/depth_detail_accuracy/frames.csv": "880a7e5213f7e2d2785bb86faf78672db0b3c7b7da8fb7a5e5407b54fe5b40b1",
+    "../detail_scene_replication/frames.csv": "e1256f6a6e95420292896cb18dcf01dd0da51cd37cc4da4dfbc52e2262bc2120",
+    "../../../../P3/depth_detail_accuracy/freeze.json": "651020f29e88be08334fd97c97ea10dd7415099cbd496f80134dce2f259a0702",
+    "../../../../spatial_tta/cue_selectivity/seg/freeze.json": "b0160451f4858066402250f0297001561a3e292eeceb3cb7a8952ef5e356ee83",
+    "../../../../spatial_tta/cue_selectivity/seg/run.py": "0a9ee7a18f1e21754a595ef4df481751b3e11b2ecf9c8133b9a29f1b7e9ac126",
+    "../../../../spatial_tta/cue_selectivity/cue_views.py": "2e0c97c18371b29108fcdfe6b8f3064abe6a76fd886754a1a8df749b0de0d639",
+    "../../../../P3/depth_bias_regions/measure.py": "89cf657444b19ad5e8ef09c99797be7bf3624049ff2d289de92e3cc1e8817453",
+    "frames.csv": "707abe463dfd373c8f333119f782d09291d8d832861672a4d4da442166be5e7d",
+    "protocol.md": "8c171e9c21d8d9e85abc455cf4455d31186fb9b730960ca627c11b83a3622c96",
+    "freeze.py": "524e6fd2198b9ccc70820a61a627e184fc65c16e105530591711b3040c557564",
+    "views.py": "57e0cd1bbe76e448f48c59ea143a292a176de613db6e7058893f2bb2a341941f",
+    "run.py": "d8be0013a78303279073f0d0481f7f12cbed70bc8aeeb940b66391d6866f907f",
+    "seg_run.py": "03e1b022b5c78d456f21720b4d95a094d79137eb94e5d58270c5987b55a5b029",
+    "analyze.py": "5ad16d7bdfba155d862afb02a1159cd99de68e86d1e91734032a156181ae8135",
+    "asus.sh": "fae2d7db7cc151880b91ea0901c752c327ae8aad94ef1caebe2eb47ee42dde41"
+  }
+}
